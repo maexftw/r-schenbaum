@@ -97,10 +97,8 @@ export function About() {
             {/* Michael Giesenkirchen */}
             <FadeIn delay={0.1}>
               <div className="bg-card border border-border rounded-3xl overflow-hidden group hover:border-primary/30 hover:shadow-[0_8px_32px_rgba(0,156,223,0.08)] transition-all duration-300">
-                <div className="h-52 bg-gradient-to-br from-primary/10 via-sky-100/60 to-slate-100 flex items-center justify-center">
-                  <div className="w-24 h-24 rounded-full bg-primary/15 border-2 border-primary/20 flex items-center justify-center">
-                    <span className="text-3xl font-heading font-bold text-primary">MG</span>
-                  </div>
+                <div className="h-64 overflow-hidden">
+                  <img src="/img-team-michael.webp" alt="Michael Giesenkirchen" className="w-full h-full object-cover object-top" />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-heading font-bold text-foreground mb-1">Michael Giesenkirchen</h3>
@@ -115,10 +113,8 @@ export function About() {
             {/* Frau Voß */}
             <FadeIn delay={0.2}>
               <div className="bg-card border border-border rounded-3xl overflow-hidden group hover:border-primary/30 hover:shadow-[0_8px_32px_rgba(0,156,223,0.08)] transition-all duration-300">
-                <div className="h-52 bg-gradient-to-br from-sky-50 via-primary/5 to-slate-100 flex items-center justify-center">
-                  <div className="w-24 h-24 rounded-full bg-primary/15 border-2 border-primary/20 flex items-center justify-center">
-                    <span className="text-3xl font-heading font-bold text-primary">V</span>
-                  </div>
+                <div className="h-64 overflow-hidden">
+                  <img src="/img-team-voss.webp" alt="Frau Voß" className="w-full h-full object-cover object-top" />
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-heading font-bold text-foreground mb-1">Frau Voß</h3>
