@@ -3,7 +3,7 @@ import { FadeIn } from "@/components/ui/animations";
 import {
   Phone, ArrowRight, Home as HomeIcon, Building2, Sun,
   Leaf, ShieldCheck, TrendingDown,
-  Car, Zap, ClipboardCheck, Wifi, Star, Award, Clock, Users
+  Car, Zap, ClipboardCheck, Wifi, Star, Award, Clock, Users, Lightbulb
 } from "lucide-react";
 import { BuildingTech } from "@/components/BuildingTech";
 
@@ -21,6 +21,7 @@ export function Home() {
     { id: "alarmanlagen", icon: ShieldCheck, title: "Alarmanlagen & Kameras", desc: "VdS-zertifizierter Einbruchschutz, HD-Kameras & smarte Zugangskontrolle.", img: "/img-alarmanlagen.jpg", href: "/leistungen/privatkunden/alarmanlagen" },
     { id: "echeck", icon: ClipboardCheck, title: "E-Check", desc: "VDE-Prüfung mit offizieller Prüfplakette. Pflicht für Vermieter & Betriebe.", img: "/img-echeck.jpg", href: "/leistungen/privatkunden/echeck" },
     { id: "zaehler", icon: Zap, title: "Zähleranlage", desc: "Modernisierung auf aktuellem Standard — inklusive Smart-Meter-Vorbereitung.", img: "/img-zaehler.jpg", href: "/leistungen/privatkunden/zaehler" },
+    { id: "lichtplanung", icon: Lightbulb, title: "Lichtplanung & Beleuchtung", desc: "Individuelle Lichtkonzepte mit dimmbarer LED-Technik — stimmungsvoll und energieeffizient.", img: "/img-haus.jpg", href: "/leistungen/privatkunden/lichtplanung" },
   ];
 
   return (

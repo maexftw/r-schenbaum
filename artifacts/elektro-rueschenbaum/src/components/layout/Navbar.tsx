@@ -14,6 +14,7 @@ const privateServices = [
   { id: "alarmanlagen", icon: ShieldCheck,   title: "Alarmanlagen & Kameras" },
   { id: "echeck",       icon: ClipboardCheck,title: "E-Check" },
   { id: "zaehler",      icon: Zap,           title: "Zähleranlage" },
+  { id: "lichtplanung", icon: Lightbulb,     title: "Lichtplanung" },
 ];
 
 const commercialServices = [

@@ -159,11 +159,6 @@ export function ServicesCommercial() {
 
                   {/* Text Side */}
                   <FadeIn delay={0.2} direction={isEven ? "left" : "right"} className={!isEven ? 'lg:order-1' : ''}>
-                    {service.isTop && (
-                      <div className="inline-block px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
-                        Schwerpunkt
-                      </div>
-                    )}
                     <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">{service.title}</h2>
                     <p className="text-lg text-muted-foreground leading-relaxed mb-8">
                       {service.desc}

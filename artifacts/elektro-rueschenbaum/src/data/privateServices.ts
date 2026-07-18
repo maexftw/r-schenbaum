@@ -581,9 +581,52 @@ export const privateServices: ServiceEntry[] = [
         q: "Können Sie auch in einem bestehenden Haus Netzwerkkabel verlegen?",
         a: "Ja. Wir nutzen vorhandene Leerrohre oder verlegen Kabel in Kabelkanälen — mit minimalem Aufwand auch im Bestand.",
       },
+    ],
+  },
+  {
+    id: "lichtplanung",
+    title: "Lichtplanung & Beleuchtung",
+    heroImg: "/img-haus.jpg",
+    tagline: "Stimmungsvolles Licht, das Ihr Zuhause in Szene setzt.",
+    description:
+      "Gutes Licht ist weit mehr als bloße Helligkeit — es schafft Atmosphäre, spart Energie und hebt die Architektur Ihres Hauses hervor. Wir planen Ihr Beleuchtungskonzept von Grund auf: von der funktionalen Arbeitsbeleuchtung in Küche und Bad bis hin zu warmem Ambientelicht im Wohnbereich und eleganter Außenbeleuchtung. Mit modernen LED-Systemen und dimmbaren Lösungen erzielen Sie genau die richtige Stimmung — zu jeder Tageszeit, für jeden Anlass.",
+    benefits: [
+      "Individuelles Lichtkonzept für jeden Raum",
+      "Moderne LED-Technik für maximale Effizienz",
+      "Dimmbare Beleuchtung & individuelle Lichtszenen",
+      "Nahtlose Integration in Gebäudesteuerung möglich",
+      "Außen- und Gartenbeleuchtung integrierbar",
+    ],
+    details: [
       {
-        q: "Was kostet eine Netzwerkinstallation für ein Einfamilienhaus?",
-        a: "Das hängt von der Anzahl der Dose und der Kabelführung ab. Wir erstellen Ihnen gerne ein konkretes Angebot nach einer Besichtigung.",
+        heading: "Beratung & Konzept",
+        text: "Wir analysieren Ihre Räume und entwickeln ein Lichtkonzept, das funktionale Anforderungen mit Ästhetik verbindet — abgestimmt auf Ihre Einrichtung und Ihren persönlichen Stil.",
+      },
+      {
+        heading: "LED-Technik & Auswahl",
+        text: "Von warmweißem Ambientelicht bis zur tageslichtweißen Arbeitsbeleuchtung — wir empfehlen die passenden Leuchtmittel, Lichtfarben und Leuchten für jeden Bereich Ihres Hauses.",
+      },
+      {
+        heading: "Installation & Verdrahtung",
+        text: "Fachgerechte Verlegung aller Zuleitungen, Installation von Schaltern, Dimmern und Unterverteilungen — sauber und dauerhaft ausgeführt.",
+      },
+      {
+        heading: "Smart-Home-Integration",
+        text: "Auf Wunsch integrieren wir Ihre Beleuchtung in Ihr Gebäudesteuerungssystem — für automatische Lichtszenen, Zeitsteuerung und App-Bedienung per Smartphone.",
+      },
+    ],
+    faq: [
+      {
+        q: "Lohnt sich eine Lichtplanung auch im Bestand?",
+        a: "Ja, absolut. Häufig reichen neue LED-Leuchtmittel, Dimmer und eine angepasste Schaltung, um das Raumgefühl komplett zu verändern — auch ohne Umbau.",
+      },
+      {
+        q: "Kann die Beleuchtung später mit meinem Smart Home verbunden werden?",
+        a: "Ja. Wir planen die Installation so, dass eine spätere Integration problemlos möglich ist — oder binden sie direkt ein, wenn Sie das wünschen.",
+      },
+      {
+        q: "Welche Leuchtmittel empfehlen Sie?",
+        a: "Wir setzen ausschließlich auf hochwertige LED-Technik bewährter Hersteller. Diese ist langlebig, energieeffizient und in allen Lichtfarben erhältlich.",
       },
     ],
   },

@@ -74,6 +74,13 @@ export function ServicesPrivate() {
       benefits: ["LED-Technik", "Automatische Steuerung", "Wetterfest IP65+"]
     },
     {
+      id: "lichtplanung",
+      img: "/img-haus.jpg",
+      title: "Lichtplanung & Beleuchtung",
+      desc: "Individuelles Lichtkonzept für jeden Raum — von dimmbarem Ambientelicht bis zur effizienten LED-Arbeitsbeleuchtung. Auf Wunsch direkt mit Ihrer Gebäudesteuerung verbunden.",
+      benefits: ["Individuelles Lichtkonzept", "Dimmbar & Smart-Home-fähig", "LED-Technik für maximale Effizienz"],
+    },
+    {
       id: "sat",
       img: "/img-sat.jpg",
       title: "SAT-Anlagen",
@@ -181,11 +188,6 @@ export function ServicesPrivate() {
 
                   {/* Text Side */}
                   <FadeIn delay={0.2} direction={isEven ? "left" : "right"} className={!isEven ? 'lg:order-1' : ''}>
-                    {service.isTop && (
-                      <div className="inline-block px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
-                        Schwerpunkt
-                      </div>
-                    )}
                     <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">{service.title}</h2>
                     <p className="text-lg text-muted-foreground leading-relaxed mb-8">
                       {service.desc}
