@@ -42,15 +42,22 @@ export function Home() {
 
       {/* ── SECTION 1: HERO ────────────────────────────────── */}
       <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
-        {/* Background image — modern home with EV + solar */}
-        <div
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/img-hero-home.jpg')" }}
+        {/* Background video — looping electrical installation clip */}
+        <video
+          className="absolute inset-0 z-0 w-full h-full object-cover"
+          src="/hero-elektro.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/img-hero-home.jpg"
         />
-        {/* Gradient: strong white on left, fades to transparent on right */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-background via-background/90 to-background/20" />
+        {/* Gradient: strong white on left, fades to semi-transparent on right */}
+        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-background via-background/85 to-background/30" />
         {/* Bottom fade */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-background/50 via-transparent to-transparent" />
+        {/* Subtle top vignette */}
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-background/40 via-transparent to-transparent" />
 
         <div className="container mx-auto px-4 md:px-6 relative z-10 w-full pt-28 pb-20">
           <div className="max-w-2xl">
