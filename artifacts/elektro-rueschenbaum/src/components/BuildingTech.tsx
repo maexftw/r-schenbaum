@@ -26,7 +26,7 @@ function FadeUp({ children, delay = 0, className = "" }: {
 /* ── PRIVAT Card 1: Intelligente Gebäudesteuerung ───────── */
 function SmartCard() {
   return (
-    <FadeUp delay={0.05} className="relative overflow-hidden rounded-3xl group h-full min-h-[520px] flex flex-col">
+    <div className="relative overflow-hidden rounded-3xl group h-full min-h-[520px] flex flex-col" style={{opacity:1}}>
       <img src="/img-smarthome.jpg" alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/30" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#009CDF]/15 to-transparent" />
@@ -57,14 +57,14 @@ function SmartCard() {
           Gebäudesteuerung planen <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
         </Link>
       </div>
-    </FadeUp>
+    </div>
   );
 }
 
 /* ── PRIVAT Card 2: Sicherheitstechnik ──────────────────── */
 function SicherheitCard() {
   return (
-    <FadeUp delay={0.12} className="relative overflow-hidden rounded-3xl group h-full min-h-[520px] flex flex-col">
+    <div className="relative overflow-hidden rounded-3xl group h-full min-h-[520px] flex flex-col">
       <img src="/img-alarmanlagen.jpg" alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-slate-950/30" />
       <div className="absolute inset-0 bg-gradient-to-br from-red-950/25 to-transparent" />
@@ -103,14 +103,14 @@ function SicherheitCard() {
           Sicherheitsberatung anfragen <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
         </Link>
       </div>
-    </FadeUp>
+    </div>
   );
 }
 
 /* ── PRIVAT Card 3: PV & Energie (wide) ─────────────────── */
 function PVCard() {
   return (
-    <FadeUp delay={0.2} className="relative overflow-hidden rounded-3xl group min-h-[320px]">
+    <div className="relative overflow-hidden rounded-3xl group min-h-[320px]">
       <img src="/img-pv.jpg" alt="" className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950/98 via-slate-950/85 to-slate-950/40" />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
@@ -149,14 +149,14 @@ function PVCard() {
           ))}
         </div>
       </div>
-    </FadeUp>
+    </div>
   );
 }
 
 /* ── GEWERBE Card 1: Objektbetreuung ────────────────────── */
 function ObjektCard() {
   return (
-    <FadeUp delay={0.05} className="relative overflow-hidden rounded-3xl group h-full min-h-[520px] flex flex-col">
+    <div className="relative overflow-hidden rounded-3xl group h-full min-h-[520px] flex flex-col">
       <img src="/img-mehrfamilienhaus.jpg" alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-950/30" />
       <div className="absolute inset-0 bg-gradient-to-br from-[#009CDF]/15 to-transparent" />
@@ -187,14 +187,14 @@ function ObjektCard() {
           Objektbetreuung anfragen <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
         </Link>
       </div>
-    </FadeUp>
+    </div>
   );
 }
 
 /* ── GEWERBE Card 2: E-Check & Prüfung ──────────────────── */
 function ECheckCard() {
   return (
-    <FadeUp delay={0.12} className="relative overflow-hidden rounded-3xl group h-full min-h-[520px] flex flex-col">
+    <div className="relative overflow-hidden rounded-3xl group h-full min-h-[520px] flex flex-col">
       <img src="/img-echeck.jpg" alt="" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-slate-950/30" />
       <div className="absolute inset-0 bg-gradient-to-br from-emerald-950/25 to-transparent" />
@@ -233,14 +233,14 @@ function ECheckCard() {
           E-Check buchen <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
         </Link>
       </div>
-    </FadeUp>
+    </div>
   );
 }
 
 /* ── GEWERBE Card 3: Industrie-Installation (wide) ──────── */
 function IndustrieCard() {
   return (
-    <FadeUp delay={0.2} className="relative overflow-hidden rounded-3xl group min-h-[320px]">
+    <div className="relative overflow-hidden rounded-3xl group min-h-[320px]">
       <img src="/img-industrie.jpg" alt="" className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" />
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950/98 via-slate-950/85 to-slate-950/40" />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
@@ -279,7 +279,7 @@ function IndustrieCard() {
           ))}
         </div>
       </div>
-    </FadeUp>
+    </div>
   );
 }
 
