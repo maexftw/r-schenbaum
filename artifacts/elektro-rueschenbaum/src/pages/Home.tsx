@@ -1,13 +1,18 @@
+import { useState } from "react";
 import { Link } from "wouter";
+import { motion, AnimatePresence } from "framer-motion";
 import { FadeIn } from "@/components/ui/animations";
 import {
   Phone, ArrowRight, Home as HomeIcon, Building2, Sun,
   Leaf, ShieldCheck, TrendingDown,
-  Car, Zap, ClipboardCheck, Wifi, Star, Award, Clock, Users, Lightbulb
+  Car, Zap, ClipboardCheck, Wifi, Star, Award, Clock, Users, Lightbulb,
+  Factory, WrenchIcon, Network
 } from "lucide-react";
 import { BuildingTech } from "@/components/BuildingTech";
 
 export function Home() {
+  const [activeTab, setActiveTab] = useState<"privat" | "gewerbe">("privat");
+
   const reviews = [
     { name: "Stefan Graf", text: "Der Monteur hat einwandfrei gearbeitet, war sehr sachkundig und umsichtig. Es wurde alles zur vollsten Zufriedenheit und schnell erledigt.", rating: 5 },
     { name: "Tina Kafol", text: "Sehr kompetente und kundenorientierte, herzliche Hilfe. Sehr zuverlässig und schnell vor Ort. Starke Professionalität.", rating: 5 },
@@ -15,12 +20,21 @@ export function Home() {
   ];
 
   const services = [
-    { id: "wallbox", icon: Car, title: "Wallbox-Installation", desc: "11/22 kW Laden mit PV-Überschussladen & Lastmanagement. BAFA-Förderung möglich.", img: "/img-wallbox.jpg", href: "/leistungen/privatkunden/wallbox" },
-    { id: "pv", icon: Sun, title: "Photovoltaik & Energie", desc: "Individuelle PV-Planung, Speicher & vollständige Netzanmeldung aus einer Hand.", img: "/img-pv.jpg", href: "/leistungen/privatkunden/pv" },
-    { id: "smarthome", icon: Wifi, title: "Intelligente Gebäudesteuerung (Smart Home)", desc: "Licht, Jalousien, Rauchmelder und Türkommunikation — alles vernetzt.", img: "/img-smarthome.jpg", href: "/leistungen/privatkunden/smarthome" },
-    { id: "alarmanlagen", icon: ShieldCheck, title: "Alarmanlagen & Kameras", desc: "VdS-zertifizierter Einbruchschutz, HD-Kameras & smarte Zugangskontrolle.", img: "/img-alarmanlagen.jpg", href: "/leistungen/privatkunden/alarmanlagen" },
-    { id: "zaehler", icon: Zap, title: "Zähleranlage", desc: "Modernisierung auf aktuellem Standard — inklusive Smart-Meter-Vorbereitung.", img: "/img-zaehler.jpg", href: "/leistungen/privatkunden/zaehler" },
-    { id: "lichtplanung", icon: Lightbulb, title: "Lichtplanung & Beleuchtung", desc: "Individuelle Lichtkonzepte mit dimmbarer LED-Technik — stimmungsvoll und energieeffizient.", img: "/img-haus.jpg", href: "/leistungen/privatkunden/lichtplanung" },
+    { id: "wallbox",     icon: Car,        title: "Wallbox-Installation",                    desc: "11/22 kW Laden mit PV-Überschussladen & Lastmanagement. BAFA-Förderung möglich.",               img: "/img-wallbox.jpg",     href: "/leistungen/privatkunden/wallbox" },
+    { id: "pv",         icon: Sun,        title: "Photovoltaik & Energie",                  desc: "Individuelle PV-Planung, Speicher & vollständige Netzanmeldung aus einer Hand.",                 img: "/img-pv.jpg",          href: "/leistungen/privatkunden/pv" },
+    { id: "smarthome",  icon: Wifi,       title: "Gebäudesteuerung (Smart Home)",           desc: "Licht, Jalousien, Rauchmelder und Türkommunikation — alles vernetzt.",                          img: "/img-smarthome.jpg",   href: "/leistungen/privatkunden/smarthome" },
+    { id: "alarmanlagen",icon: ShieldCheck,title: "Alarmanlagen & Kameras",                 desc: "VdS-zertifizierter Einbruchschutz, HD-Kameras & smarte Zugangskontrolle.",                     img: "/img-alarmanlagen.jpg",href: "/leistungen/privatkunden/alarmanlagen" },
+    { id: "zaehler",    icon: Zap,        title: "Zähleranlage",                            desc: "Modernisierung auf aktuellem Standard — inklusive Smart-Meter-Vorbereitung.",                   img: "/img-zaehler.jpg",     href: "/leistungen/privatkunden/zaehler" },
+    { id: "lichtplanung",icon: Lightbulb, title: "Lichtplanung & Beleuchtung",              desc: "Individuelle Lichtkonzepte mit dimmbarer LED-Technik — stimmungsvoll und energieeffizient.",   img: "/img-haus.jpg",        href: "/leistungen/privatkunden/lichtplanung" },
+  ];
+
+  const commercialServices = [
+    { id: "objekt",     icon: Building2,    title: "Objektbetreuung",                         desc: "Zuverlässige Elektrobetreuung für Hausverwaltungen, Gewerbeimmobilien und Wohnanlagen.",       img: "/img-zaehler.jpg",     href: "/leistungen/gewerbe/objekt" },
+    { id: "industrie",  icon: Factory,      title: "Industrie & Gewerbe",                     desc: "Starkstrominstallationen, Maschinenanbindung und komplette Betriebselektrik nach Maß.",        img: "/img-industrie.jpg",   href: "/leistungen/gewerbe/industrie" },
+    { id: "echeck",     icon: ClipboardCheck,title: "E-Check & Geräteprüfung",                desc: "Pflichtprüfung nach DGUV V3 mit Protokoll und Plakette — für Betriebe und Vermieter.",        img: "/img-echeck.jpg",      href: "/leistungen/gewerbe/echeck" },
+    { id: "alarmanlagen-gewerbe",icon: ShieldCheck,title: "Alarmanlagen & Videoüberwachung", desc: "VdS-zertifizierte Einbruchmeldeanlage, 4K-IP-Kameras & 24/7-Leitstellenaufschaltung.",        img: "/img-alarmanlagen.jpg",href: "/leistungen/gewerbe/alarmanlagen-gewerbe" },
+    { id: "netzwerk-gewerbe",icon: Network, title: "Netzwerktechnik",                         desc: "Strukturierte Netzwerkinfrastruktur für Büros, Hallen und Industriegebäude — Glasfaser & Kupfer.", img: "/img-netzwerk.jpg", href: "/leistungen/gewerbe/netzwerk-gewerbe" },
+    { id: "baustrom",   icon: Zap,          title: "Baustromverteiler",                       desc: "Normgerechte Baustromversorgung mit CEE-Steckdosen — Installation, Anschluss und Abnahme.",   img: "/img-elektriker.jpg",  href: "/leistungen/gewerbe/baustrom" },
   ];
 
   return (
@@ -152,10 +166,12 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── SECTION 4: LEISTUNGEN GRID ─────────────────────── */}
+      {/* ── SECTION 4: LEISTUNGEN GRID MIT TAB ─────────────── */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4 md:px-6">
-          <FadeIn className="text-center mb-14">
+
+          {/* Header */}
+          <FadeIn className="text-center mb-10">
             <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Unsere Leistungen</p>
             <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Was wir für Sie tun</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -163,11 +179,56 @@ export function Home() {
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s, i) => (
-              <FadeIn key={s.id} delay={i * 0.07} className="h-full">
-                <Link href={s.href} className="group flex flex-col h-full bg-white rounded-3xl border border-border overflow-hidden hover:border-primary/30 hover:shadow-[0_8px_32px_rgba(0,156,223,0.12)] transition-all duration-300 hover:-translate-y-1">
-                  {/* Image — fixed height so all are identical */}
+          {/* Tab Toggle */}
+          <FadeIn className="flex justify-center mb-12">
+            <div className="relative flex bg-slate-100 border border-border rounded-full p-1.5 gap-1">
+              {/* Sliding background */}
+              <motion.div
+                layoutId="tab-indicator"
+                className="absolute inset-y-1.5 rounded-full bg-white shadow-sm border border-border/60"
+                style={{
+                  left: activeTab === "privat" ? "6px" : "50%",
+                  right: activeTab === "privat" ? "50%" : "6px",
+                }}
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+              />
+              <button
+                onClick={() => setActiveTab("privat")}
+                className={`relative z-10 flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
+                  activeTab === "privat" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <HomeIcon className="w-4 h-4" />
+                Privatkunden
+              </button>
+              <button
+                onClick={() => setActiveTab("gewerbe")}
+                className={`relative z-10 flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
+                  activeTab === "gewerbe" ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Building2 className="w-4 h-4" />
+                Gewerbe & Industrie
+              </button>
+            </div>
+          </FadeIn>
+
+          {/* Cards */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {(activeTab === "privat" ? services : commercialServices).map((s) => (
+                <Link
+                  key={s.id}
+                  href={s.href}
+                  className="group flex flex-col h-full bg-white rounded-3xl border border-border overflow-hidden hover:border-primary/30 hover:shadow-[0_8px_32px_rgba(0,156,223,0.12)] transition-all duration-300 hover:-translate-y-1"
+                >
                   <div className="h-48 overflow-hidden relative shrink-0">
                     <img
                       src={s.img}
@@ -179,27 +240,39 @@ export function Home() {
                       <s.icon className="w-4 h-4 text-white" />
                     </div>
                   </div>
-                  {/* Content — fills remaining height so bottom row aligns */}
                   <div className="p-6 flex flex-col flex-1">
                     <h3 className="font-heading font-bold text-lg mb-2 group-hover:text-primary transition-colors">{s.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">{s.desc}</p>
-                    <div className="flex items-center gap-1 text-primary text-sm font-semibold mt-auto">
+                    <p className="text-muted-foreground text-sm leading-relaxed flex-1">{s.desc}</p>
+                    <div className="flex items-center gap-1 text-primary text-sm font-semibold mt-4">
                       Mehr erfahren <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </Link>
-              </FadeIn>
-            ))}
+              ))}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* CTA — wechselt mit Tab */}
+          <div className="text-center mt-10">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab + "-cta"}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                <Link
+                  href={activeTab === "privat" ? "/leistungen/privatkunden" : "/leistungen/gewerbe"}
+                  className="inline-flex items-center gap-2 border border-border bg-white text-foreground px-8 py-3.5 rounded-full font-semibold hover:border-primary/40 hover:shadow-md transition-all"
+                >
+                  Alle {activeTab === "privat" ? "Privatkunden-" : "Gewerbe-"}Leistungen ansehen
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          <FadeIn className="text-center mt-10">
-            <Link
-              href="/leistungen"
-              className="inline-flex items-center gap-2 border border-border bg-white text-foreground px-8 py-3.5 rounded-full font-semibold hover:border-primary/40 hover:shadow-md transition-all"
-            >
-              Alle Leistungen ansehen <ArrowRight className="w-4 h-4" />
-            </Link>
-          </FadeIn>
         </div>
       </section>
 
