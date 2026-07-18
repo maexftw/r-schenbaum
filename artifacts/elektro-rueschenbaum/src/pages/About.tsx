@@ -47,15 +47,14 @@ export function About() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <FadeIn direction="right">
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-slate-100">
                 <img
-                  src="/img-ueber-uns.jpg"
-                  alt="Elektrotechnik Rüschenbaum — Über uns"
-                  className="w-full h-full object-cover"
+                  src="/img-team-group.jpg"
+                  alt="Das Team von Elektrotechnik Rüschenbaum"
+                  className="w-full object-contain"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent" />
                 <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-sm font-semibold">
-                  Familienunternehmen seit 1974
+                  Das Team — Dortmund
                 </div>
               </div>
             </FadeIn>
@@ -91,21 +90,6 @@ export function About() {
           <FadeIn className="mb-14">
             <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Ihre Ansprechpartner</p>
             <h2 className="text-3xl md:text-4xl font-heading font-bold">Das Team hinter Rüschenbaum</h2>
-          </FadeIn>
-
-          {/* Gruppenfoto */}
-          <FadeIn className="mb-12">
-            <div className="relative rounded-3xl overflow-hidden shadow-xl max-w-3xl">
-              <img
-                src="/img-team-group.jpg"
-                alt="Das Team von Elektrotechnik Rüschenbaum"
-                className="w-full h-72 object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent" />
-              <div className="absolute bottom-5 left-5 text-white text-sm font-semibold bg-white/15 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full">
-                Das Team — Dortmund
-              </div>
-            </div>
           </FadeIn>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl">
