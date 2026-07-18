@@ -1,7 +1,29 @@
 import { Link, useLocation } from "wouter";
 import { motion, useScroll, AnimatePresence } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
-import { Phone, Menu, X, ChevronDown, Building2, Home as HomeIcon, LayoutGrid } from "lucide-react";
+import {
+  Phone, Menu, X, ChevronDown, Building2, Home as HomeIcon, LayoutGrid,
+  Car, Sun, Wifi, ShieldCheck, ClipboardCheck, Zap,
+  BriefcaseBusiness, Factory, Lightbulb, WrenchIcon, Network
+} from "lucide-react";
+
+const privateServices = [
+  { id: "wallbox",      icon: Car,           title: "Wallbox-Installation" },
+  { id: "pv",           icon: Sun,           title: "PV-Anlage & Energie" },
+  { id: "smarthome",    icon: Wifi,          title: "Smart Home" },
+  { id: "alarmanlagen", icon: ShieldCheck,   title: "Alarmanlagen & Kameras" },
+  { id: "echeck",       icon: ClipboardCheck,title: "E-Check" },
+  { id: "zaehler",      icon: Zap,           title: "Zähleranlage" },
+];
+
+const commercialServices = [
+  { id: "objekt",              icon: BriefcaseBusiness, title: "Objektbetreuung" },
+  { id: "industrie",           icon: Factory,           title: "Industrie-Installation" },
+  { id: "beleuchtung",         icon: Lightbulb,         title: "Beleuchtungsplanung" },
+  { id: "alarmanlagen-gewerbe",icon: ShieldCheck,       title: "Alarmanlagen" },
+  { id: "steuerung",           icon: WrenchIcon,        title: "Steuerungstechnik" },
+  { id: "netzwerk-gewerbe",    icon: Network,           title: "Netzwerktechnik" },
+];
 
 export function Navbar() {
   const [location] = useLocation();
@@ -9,227 +31,248 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [leistungenOpen, setLeistungenOpen] = useState(false);
-  
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    return scrollY.onChange((latest) => {
-      setIsScrolled(latest > 50);
-    });
-  }, [scrollY]);
+  useEffect(() => scrollY.on("change", v => setIsScrolled(v > 50)), [scrollY]);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+    const handler = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node))
         setLeistungenOpen(false);
-      }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  useEffect(() => {
-    setLeistungenOpen(false);
-    setIsMobileMenuOpen(false);
-  }, [location]);
+  useEffect(() => { setLeistungenOpen(false); setIsMobileMenuOpen(false); }, [location]);
+
+  const navLink = "text-sm font-medium transition-colors hover:text-primary relative";
+  const activeColor = (path: string) => location === path || (path !== "/" && location.startsWith(path))
+    ? "text-primary" : "text-foreground/70";
 
   return (
     <motion.header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "py-3 bg-white/95 backdrop-blur-md border-b border-border shadow-sm"
-          : "py-5 bg-white/80 backdrop-blur-sm border-b border-border/50"
+          ? "py-2 bg-white/98 backdrop-blur-md border-b border-border shadow-sm"
+          : "py-3 bg-white/90 backdrop-blur-sm border-b border-border/40"
       }`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between relative">
-        <Link href="/" className="flex items-center gap-3 group relative z-50">
-          <img src="/logo-white.png" alt="Elektrotechnik Rüschenbaum" className="h-8 md:h-10 object-contain" />
-          <div className="flex flex-col">
-            <span className="font-heading font-bold text-lg leading-tight tracking-wide">Rüschenbaum</span>
-            <span className="text-xs text-primary font-medium tracking-widest uppercase">Elektrotechnik</span>
+      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
+
+        {/* ── Logo ── */}
+        <Link href="/" className="flex items-center gap-3 group shrink-0">
+          <div className="relative">
+            <img
+              src="/logo.png"
+              alt="Elektrotechnik Rüschenbaum"
+              className="h-10 md:h-12 w-auto object-contain"
+            />
+          </div>
+          <div className="flex flex-col leading-tight">
+            <span className="font-heading font-bold text-base md:text-lg tracking-tight text-foreground group-hover:text-primary transition-colors">
+              Rüschenbaum
+            </span>
+            <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-primary">
+              Elektrotechnik
+            </span>
           </div>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          <Link
-            href="/"
-            className={`text-sm font-medium transition-colors hover:text-primary relative ${
-              location === "/" ? "text-primary" : "text-muted-foreground"
-            }`}
-          >
+        {/* ── Desktop Nav ── */}
+        <nav className="hidden lg:flex items-center gap-7">
+          <Link href="/" className={`${navLink} ${activeColor("/")}`}>
             Startseite
-            {location === "/" && (
-              <motion.div layoutId="navbar-indicator" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full shadow-[0_0_8px_hsl(var(--primary))]" />
-            )}
+            {location === "/" && <motion.div layoutId="nav-bar" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full" />}
           </Link>
 
-          {/* Leistungen Dropdown */}
-          <div 
+          {/* Leistungen Mega-Dropdown */}
+          <div
             ref={dropdownRef}
-            className="relative py-2"
+            className="relative py-3"
             onMouseEnter={() => setLeistungenOpen(true)}
             onMouseLeave={() => setLeistungenOpen(false)}
           >
-            <button 
-              onClick={() => setLeistungenOpen(!leistungenOpen)}
-              className={`flex items-center gap-1 text-sm font-medium transition-colors hover:text-primary relative ${
-                location.startsWith("/leistungen") ? "text-primary" : "text-muted-foreground"
-              }`}
+            <button
+              onClick={() => setLeistungenOpen(v => !v)}
+              className={`${navLink} ${activeColor("/leistungen")} flex items-center gap-1`}
             >
               Leistungen
-              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${leistungenOpen ? "rotate-180" : ""}`} />
-              {location.startsWith("/leistungen") && (
-                <motion.div layoutId="navbar-indicator" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full shadow-[0_0_8px_hsl(var(--primary))]" />
-              )}
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${leistungenOpen ? "rotate-180" : ""}`} />
+              {location.startsWith("/leistungen") && <motion.div layoutId="nav-bar" className="absolute -bottom-1 left-0 right-16 h-0.5 bg-primary rounded-full" />}
             </button>
 
             <AnimatePresence>
               {leistungenOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute top-full left-1/2 -translate-x-1/2 w-80 bg-card border border-border rounded-2xl shadow-xl overflow-hidden mt-1"
+                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                  transition={{ duration: 0.18 }}
+                  className="absolute top-full left-1/2 -translate-x-1/2 w-[600px] bg-white border border-border rounded-2xl shadow-2xl overflow-hidden mt-1"
                 >
-                  <div className="flex flex-col p-2">
-                    <Link href="/leistungen" className="flex items-start gap-4 p-4 rounded-xl hover:bg-muted transition-colors">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                        <LayoutGrid className="w-5 h-5 text-primary" />
+                  {/* Alle Leistungen */}
+                  <Link
+                    href="/leistungen"
+                    className="flex items-center gap-3 px-5 py-3.5 bg-primary/5 border-b border-border hover:bg-primary/10 transition-colors"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
+                      <LayoutGrid className="w-4 h-4 text-primary" />
+                    </div>
+                    <div>
+                      <span className="font-semibold text-sm text-foreground">Alle Leistungen</span>
+                      <span className="text-xs text-muted-foreground ml-2">— Übersicht des gesamten Portfolios</span>
+                    </div>
+                  </Link>
+
+                  {/* Two-column grid */}
+                  <div className="grid grid-cols-2 gap-0">
+                    {/* Privatkunden */}
+                    <div className="p-4 border-r border-border">
+                      <Link
+                        href="/leistungen/privatkunden"
+                        className="flex items-center gap-2 mb-3 hover:text-primary transition-colors group"
+                      >
+                        <div className="w-6 h-6 rounded-md bg-primary/10 flex items-center justify-center">
+                          <HomeIcon className="w-3.5 h-3.5 text-primary" />
+                        </div>
+                        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground group-hover:text-primary">Privatkunden</span>
+                      </Link>
+                      <div className="space-y-0.5">
+                        {privateServices.map(s => (
+                          <Link
+                            key={s.id}
+                            href={`/leistungen/privatkunden/${s.id}`}
+                            className="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-primary/6 hover:text-primary transition-colors text-foreground/80 group"
+                          >
+                            <s.icon className="w-3.5 h-3.5 text-primary/70 shrink-0" />
+                            <span className="text-sm">{s.title}</span>
+                          </Link>
+                        ))}
                       </div>
-                      <div>
-                        <div className="font-semibold text-foreground">Alle Leistungen</div>
-                        <div className="text-xs text-muted-foreground mt-1">Übersicht unseres gesamten Portfolios.</div>
+                    </div>
+
+                    {/* Gewerbe */}
+                    <div className="p-4">
+                      <Link
+                        href="/leistungen/gewerbe"
+                        className="flex items-center gap-2 mb-3 hover:text-primary transition-colors group"
+                      >
+                        <div className="w-6 h-6 rounded-md bg-primary/10 flex items-center justify-center">
+                          <Building2 className="w-3.5 h-3.5 text-primary" />
+                        </div>
+                        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground group-hover:text-primary">Gewerbe & Industrie</span>
+                      </Link>
+                      <div className="space-y-0.5">
+                        {commercialServices.map(s => (
+                          <Link
+                            key={s.id}
+                            href={`/leistungen/gewerbe/${s.id}`}
+                            className="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-primary/6 hover:text-primary transition-colors text-foreground/80"
+                          >
+                            <s.icon className="w-3.5 h-3.5 text-primary/70 shrink-0" />
+                            <span className="text-sm">{s.title}</span>
+                          </Link>
+                        ))}
                       </div>
-                    </Link>
-                    <div className="h-px bg-border my-1 mx-4" />
-                    <Link href="/leistungen/privatkunden" className="flex items-start gap-4 p-4 rounded-xl hover:bg-muted transition-colors">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                        <HomeIcon className="w-5 h-5 text-primary" />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-foreground">Privatkunden</div>
-                        <div className="text-xs text-muted-foreground mt-1">Elektroinstallation, Wallbox, Smart Home, E-Check, PV.</div>
-                      </div>
-                    </Link>
-                    <Link href="/leistungen/gewerbe" className="flex items-start gap-4 p-4 rounded-xl hover:bg-muted transition-colors">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                        <Building2 className="w-5 h-5 text-primary" />
-                      </div>
-                      <div>
-                        <div className="font-semibold text-foreground">Gewerbe</div>
-                        <div className="text-xs text-muted-foreground mt-1">Objektbetreuung, Industrie, Beleuchtungsplanung.</div>
-                      </div>
-                    </Link>
+                    </div>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          <Link
-            href="/ueber-uns"
-            className={`text-sm font-medium transition-colors hover:text-primary relative ${
-              location === "/ueber-uns" ? "text-primary" : "text-muted-foreground"
-            }`}
-          >
+          <Link href="/ueber-uns" className={`${navLink} ${activeColor("/ueber-uns")}`}>
             Über uns
-            {location === "/ueber-uns" && (
-              <motion.div layoutId="navbar-indicator" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full shadow-[0_0_8px_hsl(var(--primary))]" />
-            )}
+            {location === "/ueber-uns" && <motion.div layoutId="nav-bar" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full" />}
           </Link>
-
-          <Link
-            href="/karriere"
-            className={`text-sm font-medium transition-colors hover:text-primary relative ${
-              location === "/karriere" ? "text-primary" : "text-muted-foreground"
-            }`}
-          >
+          <Link href="/karriere" className={`${navLink} ${activeColor("/karriere")}`}>
             Karriere
-            {location === "/karriere" && (
-              <motion.div layoutId="navbar-indicator" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full shadow-[0_0_8px_hsl(var(--primary))]" />
-            )}
+            {location === "/karriere" && <motion.div layoutId="nav-bar" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full" />}
           </Link>
         </nav>
 
-        {/* CTA & Mobile Toggle */}
-        <div className="flex items-center gap-4 z-50">
+        {/* ── CTA + Mobile Toggle ── */}
+        <div className="flex items-center gap-3 shrink-0">
           <a
             href="tel:023048499"
-            className="hidden md:flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full border border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-[0_0_15px_rgba(0,156,223,0.15)] hover:shadow-[0_0_20px_rgba(0,156,223,0.4)]"
+            className="hidden md:flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-[0_2px_12px_rgba(0,156,223,0.3)] hover:shadow-[0_4px_20px_rgba(0,156,223,0.45)] hover:-translate-y-0.5 transition-all duration-200"
           >
             <Phone className="w-4 h-4" />
-            <span className="font-semibold text-sm">02304 / 8499</span>
+            02304 / 8499
           </a>
-          
           <button
-            className="md:hidden text-foreground p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden p-2 text-foreground hover:text-primary transition-colors"
+            onClick={() => setIsMobileMenuOpen(v => !v)}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <motion.div
-        className={`fixed inset-0 bg-background/95 backdrop-blur-xl z-40 flex flex-col items-start justify-center p-8 md:hidden`}
-        initial={{ opacity: 0, x: "100%" }}
-        animate={{ opacity: isMobileMenuOpen ? 1 : 0, x: isMobileMenuOpen ? 0 : "100%" }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        style={{ pointerEvents: isMobileMenuOpen ? "auto" : "none" }}
-      >
-        <nav className="flex flex-col gap-6 w-full max-w-sm mx-auto">
-          <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className={`text-2xl font-heading font-medium transition-colors ${location === "/" ? "text-primary" : "text-foreground"}`}>
-            Startseite
-          </Link>
-
-          <div className="flex flex-col gap-4">
-            <button 
-              onClick={() => setLeistungenOpen(!leistungenOpen)} 
-              className={`flex items-center justify-between text-2xl font-heading font-medium transition-colors ${location.startsWith("/leistungen") ? "text-primary" : "text-foreground"}`}
-            >
-              Leistungen
-              <ChevronDown className={`w-6 h-6 transition-transform ${leistungenOpen ? "rotate-180" : ""}`} />
-            </button>
-            
-            <AnimatePresence>
-              {leistungenOpen && (
-                <motion.div 
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  className="flex flex-col gap-4 pl-4 border-l-2 border-border overflow-hidden"
-                >
-                  <Link href="/leistungen" onClick={() => setIsMobileMenuOpen(false)} className="text-lg text-muted-foreground hover:text-primary">Alle Leistungen</Link>
-                  <Link href="/leistungen/privatkunden" onClick={() => setIsMobileMenuOpen(false)} className="text-lg text-muted-foreground hover:text-primary">Privatkunden</Link>
-                  <Link href="/leistungen/gewerbe" onClick={() => setIsMobileMenuOpen(false)} className="text-lg text-muted-foreground hover:text-primary">Gewerbe</Link>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <Link href="/ueber-uns" onClick={() => setIsMobileMenuOpen(false)} className={`text-2xl font-heading font-medium transition-colors ${location === "/ueber-uns" ? "text-primary" : "text-foreground"}`}>
-            Über uns
-          </Link>
-
-          <Link href="/karriere" onClick={() => setIsMobileMenuOpen(false)} className={`text-2xl font-heading font-medium transition-colors ${location === "/karriere" ? "text-primary" : "text-foreground"}`}>
-            Karriere
-          </Link>
-
-          <a
-            href="tel:023048499"
-            className="mt-8 flex items-center justify-center gap-3 w-full bg-primary text-primary-foreground px-6 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,156,223,0.4)]"
+      {/* ── Mobile Menu ── */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-white border-t border-border overflow-hidden"
           >
-            <Phone className="w-5 h-5" />
-            <span>02304 / 8499</span>
-          </a>
-        </nav>
-      </motion.div>
+            <nav className="container mx-auto px-4 py-6 flex flex-col gap-1">
+              <Link href="/" className="text-lg font-heading font-semibold py-2 border-b border-border/50 text-foreground">Startseite</Link>
+
+              <div>
+                <button
+                  onClick={() => setLeistungenOpen(v => !v)}
+                  className="w-full flex items-center justify-between text-lg font-heading font-semibold py-2 border-b border-border/50"
+                >
+                  Leistungen
+                  <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform ${leistungenOpen ? "rotate-180" : ""}`} />
+                </button>
+                <AnimatePresence>
+                  {leistungenOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="py-3 pl-4 grid grid-cols-2 gap-1">
+                        <div>
+                          <Link href="/leistungen/privatkunden" className="text-xs font-bold uppercase tracking-wider text-primary mb-2 block">Privat</Link>
+                          {privateServices.map(s => (
+                            <Link key={s.id} href={`/leistungen/privatkunden/${s.id}`} className="block text-sm text-muted-foreground py-1 hover:text-primary">{s.title}</Link>
+                          ))}
+                        </div>
+                        <div>
+                          <Link href="/leistungen/gewerbe" className="text-xs font-bold uppercase tracking-wider text-primary mb-2 block">Gewerbe</Link>
+                          {commercialServices.map(s => (
+                            <Link key={s.id} href={`/leistungen/gewerbe/${s.id}`} className="block text-sm text-muted-foreground py-1 hover:text-primary">{s.title}</Link>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <Link href="/ueber-uns" className="text-lg font-heading font-semibold py-2 border-b border-border/50 text-foreground">Über uns</Link>
+              <Link href="/karriere" className="text-lg font-heading font-semibold py-2 border-b border-border/50 text-foreground">Karriere</Link>
+
+              <a
+                href="tel:023048499"
+                className="mt-4 flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-full font-bold shadow-[0_4px_16px_rgba(0,156,223,0.35)]"
+              >
+                <Phone className="w-5 h-5" /> 02304 / 8499
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }

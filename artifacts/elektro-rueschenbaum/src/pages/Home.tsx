@@ -2,8 +2,8 @@ import { Link } from "wouter";
 import { FadeIn } from "@/components/ui/animations";
 import {
   Phone, ArrowRight, Home as HomeIcon, Building2, Sun,
-  TrendingDown, Leaf, ShieldCheck, Camera, Bell, Lock,
-  Car, Zap, ClipboardCheck, Wifi, Star, CheckCircle2, Award, Clock
+  Leaf, ShieldCheck, TrendingDown,
+  Car, Zap, ClipboardCheck, Wifi, Star, Award, Clock, Users
 } from "lucide-react";
 import { BuildingTech } from "@/components/BuildingTech";
 
@@ -57,7 +57,7 @@ export function Home() {
 
             <FadeIn delay={0.2}>
               <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
-                Wallbox, PV-Anlage, Smart Home, Alarmanlage — maßgeschneiderte Elektrolösungen für Ihr Zuhause und Ihren Betrieb. Sauber. Zuverlässig. Mit Festpreis.
+                Wallbox, PV-Anlage, Smart Home, Alarmanlage — maßgeschneiderte Elektrolösungen für Ihr Zuhause und Ihren Betrieb. Sauber. Zuverlässig. Persönlich.
               </p>
             </FadeIn>
 
@@ -135,10 +135,10 @@ export function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <FadeIn className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { icon: Award,       title: "Meisterbetrieb",        desc: "Geprüfte Qualität & Fachkompetenz" },
-              { icon: Clock,       title: "Schneller Einsatz",     desc: "Kurze Reaktionszeiten vor Ort" },
-              { icon: CheckCircle2,title: "Festpreisgarantie",     desc: "Transparent & ohne Überraschungen" },
-              { icon: ShieldCheck, title: "VDE & VdS zertifiziert",desc: "Installation nach neuesten Normen" },
+              { icon: Award,       title: "Meisterbetrieb",              desc: "Geprüfte Qualität & Fachkompetenz" },
+              { icon: Clock,       title: "Schneller Einsatz",           desc: "Kurze Reaktionszeiten vor Ort" },
+              { icon: Users,       title: "Persönlicher Ansprechpartner",desc: "Ein Ansprechpartner für alles" },
+              { icon: ShieldCheck, title: "VDE & VdS zertifiziert",      desc: "Installation nach neuesten Normen" },
             ].map(({ icon: Icon, title, desc }) => (
               <div key={title} className="bg-white rounded-2xl border border-border p-6 flex flex-col items-center text-center gap-3 hover:border-primary/30 hover:shadow-md transition-all duration-300">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
@@ -255,57 +255,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── SECTION 7: SICHERHEITSTECHNIK ──────────────────── */}
-      <section className="relative overflow-hidden py-0">
-        <div
-          className="absolute inset-0 z-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/img-alarmanlagen.jpg')" }}
-        />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-l from-background/96 via-background/85 to-background/30" />
-
-        <div className="container mx-auto px-4 md:px-6 relative z-10 py-24 md:py-32">
-          <div className="max-w-2xl ml-auto text-right">
-            <FadeIn>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-6">
-                <ShieldCheck className="w-4 h-4" /> Schwerpunkt Sicherheitstechnik
-              </div>
-              <h2 className="text-4xl md:text-5xl font-heading font-bold leading-tight mb-6">
-                Sicher.<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-primary">Geschützt. Vernetzt.</span>
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl ml-auto">
-                VdS-zertifizierte Einbruchmeldeanlagen, HD-Kameras und smarte Zugangskontrolle — für Privathaushalt und Gewerbebetrieb.
-              </p>
-            </FadeIn>
-
-            <FadeIn delay={0.1} className="grid grid-cols-2 gap-4 mb-10">
-              {[
-                { icon: ShieldCheck, label: "Einbruchmeldeanlage", sub: "VdS-zertifiziert" },
-                { icon: Camera,      label: "Videoüberwachung",    sub: "HD & 4K, Nachtsicht" },
-                { icon: Bell,        label: "24/7 Alarmierung",    sub: "Optional Leitstelle" },
-                { icon: Lock,        label: "Zugangskontrolle",    sub: "Code, Karte, App" },
-              ].map(({ icon: Icon, label, sub }) => (
-                <div key={label} className="bg-white/80 backdrop-blur-sm border border-border rounded-2xl p-4 flex flex-col gap-1.5 text-left">
-                  <Icon className="w-5 h-5 text-primary" />
-                  <span className="font-heading font-bold text-sm">{label}</span>
-                  <span className="text-xs text-muted-foreground">{sub}</span>
-                </div>
-              ))}
-            </FadeIn>
-
-            <FadeIn delay={0.2} className="flex gap-4 justify-end">
-              <a href="tel:023048499" className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full font-bold shadow-[0_4px_20px_rgba(0,156,223,0.3)] hover:-translate-y-0.5 transition-all">
-                <Phone className="w-4 h-4" /> Sicherheitsberatung
-              </a>
-              <Link href="/leistungen/privatkunden/alarmanlagen" className="inline-flex items-center gap-2 bg-white border border-border px-7 py-3.5 rounded-full font-bold hover:border-primary/40 transition-all">
-                Mehr erfahren <ArrowRight className="w-4 h-4" />
-              </Link>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      {/* ── SECTION 8: PRIVAT / GEWERBE SPLIT ──────────────── */}
+      {/* ── SECTION 7: PRIVAT / GEWERBE SPLIT ──────────────── */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <FadeIn className="text-center mb-12">
