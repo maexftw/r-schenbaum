@@ -193,7 +193,7 @@ export const commercialServices: ServiceEntry[] = [
   {
     id: "beleuchtung",
     title: "Beleuchtungsplanung",
-    heroImg: "/img-garten.jpg",
+    heroImg: "/img-beleuchtung-gewerbe.jpg",
     tagline: "Licht, das wirkt — professionelle Beleuchtungskonzepte für Gewerbe und Industrie.",
     description:
       "Gute Beleuchtung steigert Produktivität, verbessert Arbeitssicherheit und spart erheblich Energiekosten. Wir planen und realisieren Beleuchtungskonzepte für Büros, Produktionshallen, Lagerflächen, Außenanlagen und Verkaufsräume — nach DIN EN 12464 und mit modernster LED-Technologie. Tageslichtsteuerung, Präsenzmelder und DALI-Systeme reduzieren den Energieverbrauch um bis zu 70 % gegenüber veralteter Beleuchtungstechnik.",
@@ -240,7 +240,7 @@ export const commercialServices: ServiceEntry[] = [
   {
     id: "umbau",
     title: "Umbau & Modernisierung",
-    heroImg: "/img-elektriker.jpg",
+    heroImg: "/img-umbau-gewerbe.jpg",
     tagline: "Elektrische Modernisierung Ihrer Gewerbeimmobilie — auch im laufenden Betrieb.",
     description:
       "Gewerbliche Umbaumaßnahmen stellen hohe Anforderungen an Planung und Koordination: Ausfallzeiten müssen minimiert, Normen eingehalten und Terminpläne eingehalten werden. Wir modernisieren Gewerbeimmobilien elektrisch — von der Hauptverteilung über die Gebäudeautomation bis zur neuen Beleuchtungsanlage — und stimmen alle Arbeiten auf Ihren Betriebsablauf ab. Mit uns bekommen Sie einen verlässlichen Partner, der Termine hält.",
@@ -286,55 +286,55 @@ export const commercialServices: ServiceEntry[] = [
   },
   {
     id: "pumpen",
-    title: "Wärmepumpen",
+    title: "Wärmepumpen — Elektrische Vorbereitung",
     heroImg: "/img-waermepumpe.jpg",
-    tagline: "Effizient heizen und kühlen — elektrische Anbindung von Wärmepumpenanlagen.",
+    tagline: "Wir bereiten die elektrische Infrastruktur für Ihre Wärmepumpe vor — normgerecht und zukunftssicher.",
     description:
-      "Wärmepumpen sind die Heiztechnologie der Zukunft — aber nur mit einer fachgerecht geplanten elektrischen Anbindung entfalten sie ihr volles Potenzial. Wir übernehmen die gesamte elektrische Installation von Wärmepumpenanlagen für Gewerbeobjekte: von der dimensionierten Zuleitung über Steuerungseinbindung und Lastmanagement bis zur Netzanmeldung. Mit uns bekommen Sie eine Anlage, die sicher, normkonform und wirtschaftlich betrieben werden kann.",
+      "Wir installieren keine Wärmepumpen — aber die elektrische Grundlage dafür. Die Wärmepumpe braucht eine eigene, dimensionierte Zuleitung, eine korrekt abgesicherte Unterverteilung und in vielen Fällen ein Lastmanagement-System, das sicherstellt, dass die Gesamtanlage nicht überlastet wird. Genau das übernehmen wir: sauber, normkonform und auf Ihr Objekt zugeschnitten — damit Ihr Heizungsinstallateur oder Lieferant die Pumpe einfach anschließen kann.",
     benefits: [
-      "Dimensionierte Zuleitung und Absicherung für Wärmepumpen",
-      "Steuerungseinbindung und Lastmanagement",
-      "Bis zu 75 % Energieeinsparung gegenüber Direktheizung",
-      "Förderberatung: BEG-Bundesförderung und KfW",
-      "Netzanmeldung und Dokumentation vollständig inklusive",
+      "Dimensionierte Zuleitung und korrekte Absicherung",
+      "Unterverteilung mit FI-Schutzschalter und Leitungsschutz",
+      "Lastmanagement-Vorbereitung bei Bedarf",
+      "Netzanmeldung beim Netzbetreiber vollständig inklusive",
+      "Normgerechte Ausführung nach DIN VDE — mit Übergabedokumentation",
     ],
     details: [
       {
-        heading: "Elektrische Anbindung",
-        text: "Berechnung und Installation der Zuleitung, Absicherung und Schutzeinrichtungen nach Herstellervorgaben und VDE-Norm.",
+        heading: "Zuleitung & Absicherung",
+        text: "Berechnung und Verlegung der Zuleitung nach Herstellerangaben — mit passendem Leitungsquerschnitt, FI-Schutz und Sicherungsautomat.",
       },
       {
-        heading: "Steuerungstechnik",
-        text: "Einbindung in die Gebäudeleittechnik oder separate Steuerungseinheit für optimierten Betrieb.",
+        heading: "Unterverteilung",
+        text: "Anpassung oder Erweiterung der Unterverteilung für den neuen Stromkreis der Wärmepumpe — übersichtlich und normgerecht.",
       },
       {
         heading: "Lastmanagement",
-        text: "Abstimmung mit der Gesamtanlage — damit keine Überlastung entsteht und PV-Überschuss genutzt werden kann.",
+        text: "Auf Wunsch bereiten wir die Anlage für ein Lastmanagementsystem vor — sinnvoll bei gleichzeitiger Wallbox oder PV-Anlage.",
       },
       {
-        heading: "Förderberatung",
-        text: "Wir informieren Sie über aktuelle BEG-Förderungen und koordinieren die notwendigen Nachweise.",
+        heading: "Netzanmeldung",
+        text: "Wärmepumpen müssen beim Netzbetreiber angemeldet werden. Wir übernehmen diesen Schritt vollständig für Sie.",
       },
     ],
     faq: [
       {
-        q: "Welche elektrische Anschlussleistung braucht eine Wärmepumpe?",
-        a: "Das hängt von der Pumpenleistung ab. Luft-Wasser-Wärmepumpen benötigen typisch 3–10 kW — wir dimensionieren die Zuleitung passend.",
+        q: "Führen Sie auch die Wärmepumpe selbst ein?",
+        a: "Nein — wir übernehmen die elektrische Vorbereitung (Zuleitung, Verteilung, Netzanmeldung). Den Einbau der Wärmepumpe übernimmt Ihr Heizungsbauer.",
       },
       {
-        q: "Können Wärmepumpen mit PV-Anlagen kombiniert werden?",
-        a: "Ja, sehr effektiv! Mit Lastmanagement kann die Wärmepumpe bevorzugt dann laufen, wenn PV-Überschuss vorhanden ist.",
+        q: "Welche Zuleitungsquerschnitte sind üblich?",
+        a: "Je nach Pumpenleistung 2,5 mm² bis 16 mm² — wir berechnen das auf Basis der Herstellerfreigabe und Ihres Hauses.",
       },
       {
-        q: "Müssen Wärmepumpen beim Netzbetreiber angemeldet werden?",
-        a: "Ja. Wärmepumpen müssen beim Netzbetreiber angezeigt werden. Wir übernehmen diese Anmeldung vollständig für Sie.",
+        q: "Muss ich die Wärmepumpe anmelden?",
+        a: "Ja. Wir übernehmen die Anmeldung beim Netzbetreiber vollständig. Das ist Pflicht und Voraussetzung für die Inbetriebnahme.",
       },
     ],
   },
   {
     id: "steuerung",
     title: "Steuerungstechnik",
-    heroImg: "/img-industrie.jpg",
+    heroImg: "/img-steuerung.jpg",
     tagline: "Automatisierung für Industrie und Gewerbe — maßgefertigt und industrietauglich.",
     description:
       "Moderne Produktions- und Gebäudebetriebstechnik erfordert zuverlässige Steuerungslösungen: von der einfachen Pumpensteuerung bis zur komplexen SPS-basierten Anlagenautomation. Wir planen, bauen und programmieren Steuerungsanlagen für Pumpen, Fördertechnik, Toranlagen, Lüftungssysteme und mehr — industrietauglich, wartungsfreundlich und mit Fernwartungszugang. Jede Anlage wird sorgfältig dokumentiert, damit Ihre Techniker jederzeit eingreifen können.",
@@ -422,6 +422,53 @@ export const commercialServices: ServiceEntry[] = [
       {
         q: "Können Sie bestehende Netzwerke erweitern oder dokumentieren?",
         a: "Ja. Wir nehmen Bestand auf, erstellen fehlende Dokumentation und erweitern vorhandene Strukturen normgerecht.",
+      },
+    ],
+  },
+  {
+    id: "baustrom",
+    title: "Baustromverteiler",
+    heroImg: "/img-baustromverteiler.jpg",
+    tagline: "Normgerechte Baustromversorgung mit CEE-Steckdosen — Installation, Anschluss und Abnahme.",
+    description:
+      "Auf Baustellen gilt: kein Strom, kein Fortschritt. Wir installieren und schließen Baustromverteiler normgerecht an — mit CEE-Steckdosen in den gängigen Stärken (16A, 32A, 63A) und vollständiger Abnahme nach DIN VDE. Ob Neubau, Umbau oder Sanierung — wir versorgen Ihre Baustelle zuverlässig mit Strom und halten alle Vorschriften der DGUV und VDE ein. Der Anschluss durch einen Fachbetrieb ist Pflicht: Wir sind Ihr zertifizierter Partner dafür.",
+    benefits: [
+      "CEE-Steckdosen in 16A, 32A und 63A",
+      "Normgerechte Installation nach DIN VDE 0100-704",
+      "Abnahme und Prüfprotokoll inklusive",
+      "Anschluss durch zugelassenen Fachbetrieb — Pflicht bei Netzbetreiber",
+      "Für Neubau, Umbau, Sanierung und Großbaustellen",
+    ],
+    details: [
+      {
+        heading: "Baustromverteiler",
+        text: "Wir installieren Baustromverteiler nach Ihrem Bedarf — von der kleinen Sanierungsbaustelle bis zur Großbaustelle mit mehreren Anschlussleistungen.",
+      },
+      {
+        heading: "Anschluss durch Fachbetrieb",
+        text: "Der Anschluss an das Niederspannungsnetz darf nur durch zugelassene Elektrofachbetriebe erfolgen. Wir sind eingetragener Fachbetrieb beim Netzbetreiber.",
+      },
+      {
+        heading: "Normgerechte Abnahme",
+        text: "Nach Installation messen und prüfen wir den Verteiler nach DIN VDE 0100-600 — mit vollständigem Prüfprotokoll zur Übergabe.",
+      },
+      {
+        heading: "Rückbau",
+        text: "Nach Fertigstellung der Baustelle übernehmen wir auch den Rückbau und die ordnungsgemäße Abmeldung beim Netzbetreiber.",
+      },
+    ],
+    faq: [
+      {
+        q: "Darf ich den Baustromverteiler selbst anschließen?",
+        a: "Nein. Der Anschluss an das Niederspannungsnetz ist ausschließlich eingetragenen Elektrofachbetrieben erlaubt. Wir übernehmen das für Sie.",
+      },
+      {
+        q: "Welche Leistungen sind für eine typische Baustelle ausreichend?",
+        a: "Für kleine Baustellen reicht oft ein 32A-Anschluss. Für größere Objekte mit Kran oder mehreren Geräten planen wir individuell — sprechen Sie uns an.",
+      },
+      {
+        q: "Wie lange dauert die Installation?",
+        a: "In der Regel wenige Stunden bis ein halber Tag — abhängig von der Entfernung zum Hausanschluss und der erforderlichen Leistung.",
       },
     ],
   },

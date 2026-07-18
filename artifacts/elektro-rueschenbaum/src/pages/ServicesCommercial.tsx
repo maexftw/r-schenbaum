@@ -109,7 +109,7 @@ export function ServicesCommercial() {
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/img-industrie.jpg')" }}
         />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-900/25" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/55 md:to-slate-900/25" />
         
         <div className="container mx-auto px-4 md:px-6 relative z-20 text-center pt-20">
           <FadeIn>

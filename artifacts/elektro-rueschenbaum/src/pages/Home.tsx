@@ -276,7 +276,7 @@ export function Home() {
       </section>
 
       {/* ── SECTION 5: SMART HOME (ANIMATED HOUSE) ─────────── */}
-      <BuildingTech />
+      <BuildingTech activeTab={activeTab} />
 
       {/* ── SECTION 6: PRIVAT / GEWERBE SPLIT ──────────────── */}
       <section className="py-20 bg-background">
