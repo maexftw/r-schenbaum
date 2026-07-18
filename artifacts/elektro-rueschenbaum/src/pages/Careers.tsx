@@ -63,9 +63,10 @@ export function Careers() {
           <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x">
             {[
               { icon: Banknote, text: "Übertarifliche Entlohnung" },
-              { icon: Car, text: "Firmenfahrzeug" },
-              { icon: Gift, text: "Urlaubs- & Weihnachtsgeld" },
-              { icon: Heart, text: "Familienfreundliches Team" }
+              { icon: Car,     text: "Firmenfahrzeug (für Fachkräfte)" },
+              { icon: Gift,    text: "Urlaubs- & Weihnachtsgeld" },
+              { icon: Zap,     text: "Überstundenzuschläge" },
+              { icon: Heart,   text: "Freundliches, kompetentes Team" },
             ].map((b, i) => (
               <div key={i} className="flex items-center gap-3 bg-background border border-border px-6 py-3 rounded-full whitespace-nowrap snap-center shadow-sm">
                  <b.icon className="w-5 h-5 text-primary" /> 
@@ -98,6 +99,12 @@ export function Careers() {
                   </button>
                 </div>
 
+                {/* Zwei Profilvarianten */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  <span className="text-xs font-semibold bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full">Variante A: KNX / SPS — Industrieerfahrung erwünscht</span>
+                  <span className="text-xs font-semibold bg-slate-100 text-slate-600 border border-border px-3 py-1 rounded-full">Variante B: Neu- & Altbausanierung</span>
+                </div>
+
                 <div className="space-y-8 flex-1">
                   <div>
                     <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 mb-4">
@@ -105,9 +112,12 @@ export function Careers() {
                     </h3>
                     <ul className="space-y-3">
                       {[
-                        "Abgeschlossene Ausbildung als Elektrotechniker oder Elektroinstallateur",
+                        "Abgeschlossene Fachausbildung im Elektrobereich (Installateur oder Elektroniker)",
+                        "Mehrjährige Berufserfahrung",
+                        "Baupläne und Stückpläne lesen und danach arbeiten können",
+                        "Gültiger Führerschein Klasse B und eigener PKW",
                         "Teamfähige u. dynamische Person für wechselnde Baustellen",
-                        "Belastbarkeit und Ehrgeiz"
+                        "Belastbarkeit und Ehrgeiz",
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-3 text-muted-foreground">
                           <CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
@@ -124,9 +134,30 @@ export function Careers() {
                     <ul className="space-y-3">
                       {[
                         "Komplette Gebäude-Elektroinstallation",
-                        "Betreuung von Baustellen (privat, öffentlich, gewerblich, industriell)",
-                        "Selbständiges Arbeiten & Organisation",
-                        "Kundenbetreuung"
+                        "Baustellen betreuen auf privatem, öffentlichem, gewerblichem und industriellem Sektor",
+                        "Selbständiges Arbeiten",
+                        "Organisation",
+                        "Kundenbetreuung",
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-3 text-muted-foreground">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary/50 mt-2 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 mb-4">
+                      <Gift className="w-5 h-5 text-primary" /> Das ist dein Benefit:
+                    </h3>
+                    <ul className="space-y-3">
+                      {[
+                        "Attraktives Arbeitsumfeld mit guten Perspektiven",
+                        "Einsatzbegleitung und qualifizierte Beratung",
+                        "Übertarifliche Entlohnung",
+                        "Urlaubs- und Weihnachtsgeld sowie Überstundenzuschläge",
+                        "Firmenfahrzeug",
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-3 text-muted-foreground">
                           <span className="w-1.5 h-1.5 rounded-full bg-primary/50 mt-2 shrink-0" />
@@ -167,9 +198,10 @@ export function Careers() {
                     </h3>
                     <ul className="space-y-3">
                       {[
+                        "Erste Erfahrungen im Zusammenhang mit Elektrotechnik — oder du brennst einfach für die Elektrik und ihre Funktionen",
                         "Handwerkliches Geschick und technisches Interesse",
-                        "Zuverlässigkeit und Motivation Neues zu lernen",
-                        "Teamfähigkeit und Einsatzbereitschaft"
+                        "Zuverlässigkeit und Motivation, Neues zu lernen",
+                        "Teamfähigkeit und Einsatzbereitschaft",
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-3 text-muted-foreground">
                           <CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
@@ -187,7 +219,26 @@ export function Careers() {
                       {[
                         "Unterstützung der Fachkräfte bei Elektroinstallationen",
                         "Vorbereitende Arbeiten auf Baustellen",
-                        "Materialtransport und Werkzeugpflege"
+                        "Materialtransport und Werkzeugpflege",
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-3 text-muted-foreground">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary/50 mt-2 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground flex items-center gap-2 mb-4">
+                      <Gift className="w-5 h-5 text-primary" /> Das ist dein Benefit:
+                    </h3>
+                    <ul className="space-y-3">
+                      {[
+                        "Attraktives Arbeitsumfeld mit guten Perspektiven",
+                        "Einsatzbegleitung und qualifizierte Beratung",
+                        "Übertarifliche Entlohnung",
+                        "Urlaubs- und Weihnachtsgeld sowie Überstundenzuschläge",
                       ].map((item, i) => (
                         <li key={i} className="flex items-start gap-3 text-muted-foreground">
                           <span className="w-1.5 h-1.5 rounded-full bg-primary/50 mt-2 shrink-0" />
