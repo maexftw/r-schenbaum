@@ -78,7 +78,6 @@ export function Home() {
             <FadeIn delay={0.25} className="flex flex-wrap items-center gap-6 mb-10">
               {[
                 { value: "50+", label: "Jahre Erfahrung" },
-                { value: "1.200+", label: "Projekte" },
                 { value: "seit 1974", label: "Familienunternehmen" },
               ].map(({ value, label }, i) => (
                 <div key={i} className="flex items-center gap-3">
