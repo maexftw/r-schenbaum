@@ -46,13 +46,6 @@ export function ServicesPrivate() {
       benefits: ["Verbrauchsanalyse & Einsparpotenziale", "Individuelle Handlungsempfehlungen", "Wirtschaftlichkeitsberechnung", "Begleitung auf dem Weg zur Energieautarkie"]
     },
     {
-      id: "altbau",
-      img: "/img-altbau.jpg",
-      title: "Altbau & Modernisierung",
-      desc: "Elektrische Sanierung für Bestandsimmobilien. Sicherheit auf aktuellem Standard, ohne unnötigen Bauaufwand.",
-      benefits: ["Werterhalt der Immobilie", "Aktuelle Sicherheitsstandards", "Fachgerechte Ausführung"]
-    },
-    {
       id: "schutz",
       img: "/img-ueberspannung.jpg",
       title: "Überspannungsschutz",
@@ -150,7 +143,6 @@ export function ServicesPrivate() {
               { id: "zaehler", label: "Zähleranlage" },
               { id: "pv", label: "PV-Planung" },
               { id: "energieberatung", label: "Energieberatung" },
-              { id: "altbau", label: "Altbau" },
               { id: "schutz", label: "Überspannungsschutz" },
               { id: "garten", label: "Gartenbeleuchtung" },
               { id: "sat", label: "SAT-Anlagen" },

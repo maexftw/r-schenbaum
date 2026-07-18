@@ -13,7 +13,7 @@ export function ServicesOverview() {
     { title: "Zähleranlage", icon: BatteryCharging, href: "/leistungen/privatkunden/zaehler" },
     { title: "PV-Planung & Beratung", icon: Sun, href: "/leistungen/privatkunden/pv" },
     { title: "Energieberatung", icon: TrendingDown, href: "/leistungen/privatkunden/energieberatung" },
-    { title: "Altbau & Modernisierung", icon: Hammer, href: "/leistungen/privatkunden/altbau" },
+    { title: "Installationsarbeiten", icon: Hammer, href: "/leistungen/privatkunden/installation" },
     { title: "Überspannungsschutz", icon: Zap, href: "/leistungen/privatkunden/schutz" },
     { title: "Gartenbeleuchtung", icon: Lightbulb, href: "/leistungen/privatkunden/garten" },
     { title: "SAT-Anlagen", icon: Zap, href: "/leistungen/privatkunden/sat" },

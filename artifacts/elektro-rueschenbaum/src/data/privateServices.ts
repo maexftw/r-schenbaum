@@ -3,6 +3,7 @@ export interface ServiceEntry {
   title: string;
   heroImg: string;
   tagline: string;
+  note?: string;
   description: string;
   benefits: string[];
   details: { heading: string; text: string }[];
@@ -353,53 +354,6 @@ export const privateServices: ServiceEntry[] = [
     ],
   },
   {
-    id: "altbau",
-    title: "Altbau & Modernisierung",
-    heroImg: "/img-elektriker.jpg",
-    tagline: "Sichere Elektrik im Bestand — ohne unnötigen Bauaufwand.",
-    description:
-      "Viele ältere Häuser haben noch Elektroinstallationen aus den 60er, 70er oder 80er Jahren — ohne Schutzleiter, ohne FI-Schutzschalter, mit Schmelzsicherungen und überlasteten Zuleitungen. Das ist nicht nur ineffizient, sondern ein reales Brandrisiko. Wir modernisieren Ihre Elektroinstallation schritt­weise oder vollständig auf den aktuellen Standard — so sauber und wandschonendes wie möglich. Mit uns bekommen Sie Sicherheit auf heutigem Niveau, ohne Ihr Haus in eine Baustelle zu verwandeln.",
-    benefits: [
-      "Vollständige oder abschnittsweise Modernisierung möglich",
-      "Schutzleiter, FI-Schutzschalter und neue Absicherung",
-      "Minimaler Putzschaden durch professionelle Leitungsführung",
-      "Werterhalt und Wertsteigerung der Immobilie",
-      "Dokumentation nach aktuellen VDE-Normen",
-    ],
-    details: [
-      {
-        heading: "Bestandsanalyse",
-        text: "Wir prüfen den aktuellen Zustand der Anlage vollständig und erläutern transparenten den Handlungsbedarf.",
-      },
-      {
-        heading: "Phasenweise Modernisierung",
-        text: "Nicht alles auf einmal: Wir können die Modernisierung auf mehrere Jahre verteilen — priorisiert nach Sicherheit und Budget.",
-      },
-      {
-        heading: "Saubere Ausführung",
-        text: "Wir arbeiten sorgfältig, schützen Bodenbeläge und Mobiliar und hinterlassen die Räume so, wie wir sie vorgefunden haben.",
-      },
-      {
-        heading: "VDE-Dokumentation",
-        text: "Jede Modernisierung erhält eine vollständige VDE-Dokumentation — wichtig für Versicherung, Verkauf oder Vermietung.",
-      },
-    ],
-    faq: [
-      {
-        q: "Muss ich beim Altbau alles auf einmal erneuern?",
-        a: "Nein. Wir planen mit Ihnen eine Reihenfolge nach Sicherheitsrelevanz und Budget. Zunächst werden die kritischsten Punkte behoben.",
-      },
-      {
-        q: "Wie viel Wandschaden entsteht dabei?",
-        a: "Wir versuchen immer, vorhandene Leerrohr­systeme zu nutzen oder neue Leitungen so zu führen, dass minimaler Putzschaden entsteht.",
-      },
-      {
-        q: "Kann ich in meinem Altbau eine Wallbox oder PV-Anlage nachrüsten?",
-        a: "Ja, aber dazu muss die Hauptzuleitung und ggf. der Zählerkasten modernisiert werden. Wir prüfen das im Rahmen der Bestandsanalyse.",
-      },
-    ],
-  },
-  {
     id: "schutz",
     title: "Überspannungsschutz",
     heroImg: "/img-ueberspannung.jpg",
@@ -587,21 +541,28 @@ export const privateServices: ServiceEntry[] = [
     id: "installation",
     title: "Installationsarbeiten",
     heroImg: "/img-installation.jpg",
-    tagline: "Komplette Elektroinstallation für Neubau und Altbau-Sanierung — alles aus einer Hand.",
+    tagline: "Neubau, Anbau, Altbau-Sanierung — komplette Elektroinstallation aus einer Hand.",
+    note: "Nur auf Anfrage — wir erstellen Ihnen gerne ein individuelles Angebot.",
     description:
-      "Ob Neubau, Anbau oder die Sanierung eines älteren Hauses — eine saubere, normgerechte Elektroinstallation ist die Grundlage für alles andere. Wir übernehmen die komplette Elektroinstallation: von der Planung der Stromkreise über die Kabelverlegung und Leitungsführung bis zur Montage von Steckdosen, Schaltern und Unterverteilungen. Dabei arbeiten wir eng mit Bauleitern und anderen Gewerken zusammen und halten jeden Termin ein — damit Ihre Baustelle nicht wartet.",
+      "Ob Neubau, Anbau oder die Sanierung eines älteren Hauses — eine saubere, normgerechte Elektroinstallation ist die Grundlage für alles andere. Wir übernehmen die komplette Elektroinstallation: von der Planung der Stromkreise über die Kabelverlegung und Leitungsführung bis zur Montage von Steckdosen, Schaltern und Unterverteilungen. Im Altbau modernisieren wir schrittweise oder vollständig — so wandschonend wie möglich, ohne Ihr Haus in eine Baustelle zu verwandeln.",
     benefits: [
       "Neubau-Elektroinstallation nach DIN VDE",
       "Altbau-Sanierung & stufenweise Modernisierung",
+      "Schutzleiter, FI-Schutzschalter und neue Absicherung",
       "Kabelverlegung & Leitungsführung — sauber und dokumentiert",
       "Unterverteilungen, Sicherungskästen & FI-Schutzschalter",
-      "Steckdosen, Schalter & Abzweigdosen — vollständig montiert",
+      "Minimaler Putzschaden durch professionelle Leitungsführung",
+      "Werterhalt und Wertsteigerung der Immobilie",
       "Abstimmung mit anderen Gewerken auf Ihrer Baustelle",
     ],
     details: [
       {
         heading: "Planung & Beratung",
         text: "Vor dem ersten Kabel besprechen wir mit Ihnen den Stromlaufplan: Welche Räume brauchen wie viele Stromkreise? Wo kommen Steckdosen, Beleuchtungspunkte und Datendosen hin?",
+      },
+      {
+        heading: "Bestandsanalyse (Altbau)",
+        text: "Wir prüfen den aktuellen Zustand Ihrer Anlage vollständig und erläutern transparent den Handlungsbedarf — priorisiert nach Sicherheit und Budget.",
       },
       {
         heading: "Kabelverlegung",
@@ -612,22 +573,30 @@ export const privateServices: ServiceEntry[] = [
         text: "Montage und Verdrahtung Ihrer Unterverteilung mit Leitungsschutzschaltern, FI-Schutzschaltern und Überspannungsschutz — normgerecht und übersichtlich beschriftet.",
       },
       {
+        heading: "Phasenweise Modernisierung",
+        text: "Nicht alles auf einmal: Wir können die Modernisierung auf mehrere Jahre verteilen — priorisiert nach Sicherheit und Budget.",
+      },
+      {
         heading: "Endmontage & Abnahme",
         text: "Montage aller Steckdosen, Schalter und Abzweigdosen. Abschließende Messung und Prüfung nach DIN VDE 0100-600 mit Übergabedokumentation.",
       },
     ],
     faq: [
       {
-        q: "Muss ich bei einer Altbau-Sanierung die gesamte Elektrik erneuern?",
-        a: "Nicht zwingend. Wir prüfen den Bestand und empfehlen, was erneuert werden muss und was noch sicher ist — stufenweise Sanierung ist oft die wirtschaftlichste Lösung.",
+        q: "Muss ich beim Altbau alles auf einmal erneuern?",
+        a: "Nein. Wir prüfen den Bestand und planen mit Ihnen eine Reihenfolge nach Sicherheitsrelevanz und Budget. Stufenweise Sanierung ist oft die wirtschaftlichste Lösung.",
+      },
+      {
+        q: "Wie viel Wandschaden entsteht bei der Altbau-Sanierung?",
+        a: "Wir versuchen immer, vorhandene Leerrohrsysteme zu nutzen oder Leitungen so zu führen, dass minimaler Putzschaden entsteht. Wir schützen Bodenbeläge und Mobiliar.",
       },
       {
         q: "Wann sollte ich den Elektriker auf der Baustelle einplanen?",
-        a: "Im Rohbau vor dem Verputzen für die Leitungsverlegung (Rauher Putz), danach zur Endmontage nach dem Feinputz. Wir stimmen uns gerne direkt mit Ihrem Bauleiter ab.",
+        a: "Im Rohbau vor dem Verputzen für die Leitungsverlegung, danach zur Endmontage nach dem Feinputz. Wir stimmen uns gerne direkt mit Ihrem Bauleiter ab.",
       },
       {
-        q: "Wie viele Steckdosen sind pro Raum sinnvoll?",
-        a: "Wohnzimmer: 8–12, Küche: 6–10 (davon einige für Geräte gesichert), Schlafzimmer: 4–6, Bad: mindestens 2 (feuchtraumgeeignet). Wir beraten Sie individuell.",
+        q: "Kann ich im Altbau eine Wallbox oder PV-Anlage nachrüsten?",
+        a: "Ja, aber dazu muss die Hauptzuleitung und ggf. der Zählerkasten modernisiert werden. Wir prüfen das im Rahmen der Bestandsanalyse.",
       },
       {
         q: "Erhalte ich eine Dokumentation der installierten Leitungen?",

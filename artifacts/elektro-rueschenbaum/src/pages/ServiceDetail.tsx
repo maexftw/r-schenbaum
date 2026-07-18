@@ -76,6 +76,12 @@ function ServiceDetail({ services, basePath }: ServiceDetailProps) {
               {/* Description + Benefits */}
               <FadeIn>
                 <h2 className="text-3xl md:text-4xl font-heading font-bold mb-6">Leistungsübersicht</h2>
+                {service.note && (
+                  <div className="flex items-start gap-3 bg-primary/8 border border-primary/25 rounded-2xl px-5 py-4 mb-8">
+                    <span className="text-primary mt-0.5 shrink-0 text-lg">ℹ</span>
+                    <p className="text-primary font-semibold text-sm leading-relaxed">{service.note}</p>
+                  </div>
+                )}
                 <p className="text-lg text-muted-foreground leading-relaxed mb-10">
                   {service.description}
                 </p>
