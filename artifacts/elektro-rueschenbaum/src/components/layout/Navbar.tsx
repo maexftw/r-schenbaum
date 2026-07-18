@@ -15,6 +15,7 @@ const privateServices = [
   { id: "zaehler",      icon: Zap,           title: "Zähleranlage" },
   { id: "lichtplanung", icon: Lightbulb,     title: "Lichtplanung" },
   { id: "netzwerk",     icon: Network,       title: "Netzwerktechnik" },
+  { id: "installation", icon: WrenchIcon,    title: "Installationsarbeiten" },
 ];
 
 const commercialServices = [
@@ -25,6 +26,7 @@ const commercialServices = [
   { id: "steuerung",           icon: WrenchIcon,        title: "Steuerungstechnik" },
   { id: "netzwerk-gewerbe",    icon: Network,           title: "Netzwerktechnik" },
   { id: "echeck",              icon: ClipboardCheck,    title: "E-Check & Geräteprüfung" },
+  { id: "baustrom",            icon: Zap,               title: "Baustromverteiler" },
 ];
 
 export function Navbar() {

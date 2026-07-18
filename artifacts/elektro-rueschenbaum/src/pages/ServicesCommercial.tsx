@@ -73,6 +73,13 @@ export function ServicesCommercial() {
       benefits: ["Glasfaser-ready", "Structured Cabling", "Für Büro & Industrie"]
     },
     {
+      id: "baustrom",
+      img: "/img-industrie.jpg",
+      title: "Baustromverteiler",
+      desc: "Normgerechte Baustromversorgung für Neu- und Umbauvorhaben — Installation, Abnahme und Bereitstellung von Baustromverteilern mit CEE-Steckdosen.",
+      benefits: ["CEE-Steckdosen (16A/32A/63A)", "Normgerechte Abnahme nach DIN VDE", "Anschluss durch Fachbetrieb"]
+    },
+    {
       id: "alarmanlagen-gewerbe",
       isTop: true,
       img: "/img-alarmanlagen.jpg",
@@ -131,6 +138,7 @@ export function ServicesCommercial() {
               { id: "pumpen", label: "Wärmepumpen" },
               { id: "steuerung", label: "Steuerungstechnik" },
               { id: "netzwerk-gewerbe", label: "Netzwerktechnik" },
+              { id: "baustrom", label: "Baustromverteiler" },
               { id: "alarmanlagen-gewerbe", label: "Alarmanlagen & Kameras" },
             ].map((s) => (
               <a 

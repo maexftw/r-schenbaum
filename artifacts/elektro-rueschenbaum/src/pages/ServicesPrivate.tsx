@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { FadeIn } from "@/components/ui/animations";
-import { CheckCircle2, Phone, ArrowRight } from "lucide-react";
+import { CheckCircle2, Phone, ArrowRight, Info } from "lucide-react";
 
 export function ServicesPrivate() {
   const [location] = useLocation();
@@ -88,6 +88,14 @@ export function ServicesPrivate() {
       benefits: ["Glasfaser-ready", "Structured Cabling", "Heimnetzwerk-Optimierung"]
     },
     {
+      id: "installation",
+      img: "/img-elektriker.jpg",
+      title: "Installationsarbeiten",
+      note: "Nur auf Anfrage — wir erstellen Ihnen gerne ein individuelles Angebot.",
+      desc: "Komplette Elektroinstallation für Neubau und Altbau-Sanierung — von der Leitungsführung und Kabelverlegung bis zur Unterverteilung und Steckdosenmontage.",
+      benefits: ["Neubau-Elektroinstallation", "Altbau-Sanierung & Modernisierung", "Kabelverlegung & Leitungsführung", "Unterverteilungen & Sicherungskästen"]
+    },
+    {
       id: "alarmanlagen",
       isTop: true,
       img: "/img-alarmanlagen.jpg",
@@ -147,6 +155,7 @@ export function ServicesPrivate() {
               { id: "garten", label: "Gartenbeleuchtung" },
               { id: "sat", label: "SAT-Anlagen" },
               { id: "netzwerk", label: "Netzwerktechnik" },
+              { id: "installation", label: "Installationsarbeiten" },
               { id: "alarmanlagen", label: "Alarmanlagen & Kameras" },
             ].map((s) => (
               <a 
@@ -184,6 +193,11 @@ export function ServicesPrivate() {
 
                   {/* Text Side */}
                   <FadeIn delay={0.2} direction={isEven ? "left" : "right"} className={!isEven ? 'lg:order-1' : ''}>
+                    {service.note && (
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-amber-300 bg-amber-50 text-amber-700 text-xs font-semibold mb-5">
+                        <Info className="w-3 h-3 shrink-0" /> {service.note}
+                      </div>
+                    )}
                     <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">{service.title}</h2>
                     <p className="text-lg text-muted-foreground leading-relaxed mb-8">
                       {service.desc}
