@@ -45,7 +45,7 @@ export function Home() {
         {/* Background video — looping electrical installation clip */}
         <video
           className="absolute inset-0 z-0 w-full h-full object-cover"
-          src="/hero-elektro.mp4"
+          src="/hero-gebaeudetechnik.mp4"
           autoPlay
           muted
           loop
