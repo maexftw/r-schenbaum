@@ -369,6 +369,9 @@ export function Home() {
               { src: "/brands/siedle-real.svg",       alt: "Siedle",      desc: "Türkommunikation" },
               { src: "/brands/bega-real.png",         alt: "BEGA",        desc: "Lichttechnik" },
               { src: "/brands/eltako-real.png",       alt: "Eltako",      desc: "Gebäudeautomation" },
+              { src: "/brands/knx-real.png",          alt: "KNX",         desc: "Smart Home Standard" },
+              { src: "/brands/trilux-real.png",       alt: "Trilux",      desc: "Lichttechnik" },
+              { src: "/brands/mennekes-real.png",     alt: "Mennekes",    desc: "Wallbox & Ladestationen" },
             ].map((brand, idx) => (
               <FadeIn key={idx} delay={idx * 0.05}>
                 <div className="group flex flex-col items-center gap-3 bg-white hover:bg-gray-50 rounded-2xl p-5 border border-border hover:border-primary/20 hover:shadow-[0_4px_20px_rgba(0,0,0,0.07)] transition-all duration-300">
