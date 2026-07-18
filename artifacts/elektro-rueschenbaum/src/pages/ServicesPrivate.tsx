@@ -32,13 +32,6 @@ export function ServicesPrivate() {
       benefits: ["Smart Meter ready", "VDE-konforme Ausführung", "Festpreisgarantie"]
     },
     {
-      id: "echeck",
-      img: "/img-elektriker.jpg",
-      title: "E-Check",
-      desc: "Offizielle VDE-Prüfung mit Prüfplakette. Schützt vor Haftungsrisiken und kann Versicherungsprämien senken.",
-      benefits: ["Offizielle Prüfplakette", "VDE-Standard", "Haftungsschutz"]
-    },
-    {
       id: "pv",
       img: "/img-energie-zukunft.jpg",
       title: "PV-Planung & Beratung",
@@ -121,16 +114,20 @@ export function ServicesPrivate() {
       {/* HEADER */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-40 bg-fixed"
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/img-elektriker.jpg')" }}
         />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/60 to-transparent" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-900/25" />
         
         <div className="container mx-auto px-4 md:px-6 relative z-20 text-center pt-20">
           <FadeIn>
-            <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight text-foreground leading-[1.1] mb-6 drop-shadow-lg">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/8 text-slate-300 text-sm font-medium mb-5 backdrop-blur-md">
+              Ihr Elektriker für Dortmund
+            </div>
+            <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight text-white leading-[1.1] mb-4">
               Leistungen für Privatkunden
             </h1>
+            <p className="text-slate-400 text-lg max-w-xl mx-auto">Von der Wallbox bis zur PV-Anlage — alles aus einer Hand.</p>
           </FadeIn>
         </div>
       </section>
@@ -143,7 +140,6 @@ export function ServicesPrivate() {
               { id: "wallbox", label: "Wallbox" },
               { id: "smarthome", label: "Gebäudesteuerung" },
               { id: "zaehler", label: "Zähleranlage" },
-              { id: "echeck", label: "E-Check" },
               { id: "pv", label: "PV-Planung" },
               { id: "energieberatung", label: "Energieberatung" },
               { id: "altbau", label: "Altbau" },

@@ -12,9 +12,9 @@ const privateServices = [
   { id: "pv",           icon: Sun,           title: "PV-Anlage & Energie" },
   { id: "smarthome",    icon: Wifi,          title: "Gebäudesteuerung" },
   { id: "alarmanlagen", icon: ShieldCheck,   title: "Alarmanlagen & Kameras" },
-  { id: "echeck",       icon: ClipboardCheck,title: "E-Check" },
   { id: "zaehler",      icon: Zap,           title: "Zähleranlage" },
   { id: "lichtplanung", icon: Lightbulb,     title: "Lichtplanung" },
+  { id: "netzwerk",     icon: Network,       title: "Netzwerktechnik" },
 ];
 
 const commercialServices = [
@@ -24,6 +24,7 @@ const commercialServices = [
   { id: "alarmanlagen-gewerbe",icon: ShieldCheck,       title: "Alarmanlagen" },
   { id: "steuerung",           icon: WrenchIcon,        title: "Steuerungstechnik" },
   { id: "netzwerk-gewerbe",    icon: Network,           title: "Netzwerktechnik" },
+  { id: "echeck",              icon: ClipboardCheck,    title: "E-Check & Geräteprüfung" },
 ];
 
 export function Navbar() {

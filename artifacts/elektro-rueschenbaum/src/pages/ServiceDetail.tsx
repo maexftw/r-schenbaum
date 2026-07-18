@@ -42,11 +42,11 @@ function ServiceDetail({ services, basePath }: ServiceDetailProps) {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url('${service.heroImg}')` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-900/20" />
 
         <div className="relative z-10 container mx-auto px-4 md:px-6 pb-16 pt-36">
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-sm text-gray-400 mb-6">
+          <nav className="flex items-center gap-1.5 text-sm text-slate-400 mb-6">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5" />
             <Link href="/leistungen" className="hover:text-primary transition-colors">Leistungen</Link>
@@ -55,7 +55,7 @@ function ServiceDetail({ services, basePath }: ServiceDetailProps) {
               {basePath.includes("privatkunden") ? "Privatkunden" : "Gewerbe & Industrie"}
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-foreground font-medium">{service.title}</span>
+            <span className="text-white/80 font-medium">{service.title}</span>
           </nav>
 
           <FadeIn>

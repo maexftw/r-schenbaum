@@ -19,7 +19,6 @@ export function Home() {
     { id: "pv", icon: Sun, title: "Photovoltaik & Energie", desc: "Individuelle PV-Planung, Speicher & vollständige Netzanmeldung aus einer Hand.", img: "/img-pv.jpg", href: "/leistungen/privatkunden/pv" },
     { id: "smarthome", icon: Wifi, title: "Intelligente Gebäudesteuerung (Smart Home)", desc: "Licht, Jalousien, Rauchmelder und Türkommunikation — alles vernetzt.", img: "/img-smarthome.jpg", href: "/leistungen/privatkunden/smarthome" },
     { id: "alarmanlagen", icon: ShieldCheck, title: "Alarmanlagen & Kameras", desc: "VdS-zertifizierter Einbruchschutz, HD-Kameras & smarte Zugangskontrolle.", img: "/img-alarmanlagen.jpg", href: "/leistungen/privatkunden/alarmanlagen" },
-    { id: "echeck", icon: ClipboardCheck, title: "E-Check", desc: "VDE-Prüfung mit offizieller Prüfplakette. Pflicht für Vermieter & Betriebe.", img: "/img-echeck.jpg", href: "/leistungen/privatkunden/echeck" },
     { id: "zaehler", icon: Zap, title: "Zähleranlage", desc: "Modernisierung auf aktuellem Standard — inklusive Smart-Meter-Vorbereitung.", img: "/img-zaehler.jpg", href: "/leistungen/privatkunden/zaehler" },
     { id: "lichtplanung", icon: Lightbulb, title: "Lichtplanung & Beleuchtung", desc: "Individuelle Lichtkonzepte mit dimmbarer LED-Technik — stimmungsvoll und energieeffizient.", img: "/img-haus.jpg", href: "/leistungen/privatkunden/lichtplanung" },
   ];

@@ -24,6 +24,13 @@ export function ServicesCommercial() {
       benefits: ["Normgerechte Planung", "Komplettausführung", "Lückenlose Dokumentation"]
     },
     {
+      id: "echeck",
+      img: "/img-echeck.jpg",
+      title: "E-Check & Geräteprüfung",
+      desc: "Offizielle Prüfung elektrischer Anlagen und Betriebsmittel. Pflicht für Vermieter, Betriebe und Industrieanlagen — mit Prüfprotokoll und Plakette.",
+      benefits: ["Prüfprotokoll & Plakette", "Pflicht für Vermieter & Betriebe", "Reduziert Haftungsrisiken"]
+    },
+    {
       id: "reparatur",
       img: "/img-elektriker.jpg",
       title: "Reparaturen & Wartung",
@@ -92,19 +99,20 @@ export function ServicesCommercial() {
       {/* HEADER */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-40 bg-fixed"
-          style={{ backgroundImage: "url('/img-elektriker.jpg')" }}
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/img-industrie.jpg')" }}
         />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/60 to-transparent" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-900/25" />
         
         <div className="container mx-auto px-4 md:px-6 relative z-20 text-center pt-20">
           <FadeIn>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/20 text-primary text-sm font-medium mb-6 backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/8 text-slate-300 text-sm font-medium mb-5 backdrop-blur-md">
               Für Betriebe & Hausverwaltungen
             </div>
-            <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight text-foreground leading-[1.1] mb-6 drop-shadow-lg">
+            <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight text-white leading-[1.1] mb-4">
               Leistungen für Gewerbe & Industrie
             </h1>
+            <p className="text-slate-400 text-lg max-w-xl mx-auto">Von der Industrieanlage bis zur Objektbetreuung — zuverlässig und normgerecht.</p>
           </FadeIn>
         </div>
       </section>
@@ -116,6 +124,7 @@ export function ServicesCommercial() {
             {[
               { id: "objekt", label: "Objektbetreuung" },
               { id: "industrie", label: "Industrie" },
+              { id: "echeck", label: "E-Check & Geräteprüfung" },
               { id: "reparatur", label: "Reparaturen" },
               { id: "beleuchtung", label: "Beleuchtungsplanung" },
               { id: "umbau", label: "Umbau" },

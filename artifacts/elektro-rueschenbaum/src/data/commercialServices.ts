@@ -425,4 +425,51 @@ export const commercialServices: ServiceEntry[] = [
       },
     ],
   },
+  {
+    id: "echeck",
+    title: "E-Check & Geräteprüfung",
+    heroImg: "/img-echeck.jpg",
+    tagline: "Pflichtprüfung für Betriebe und Vermieter — rechtssicher dokumentiert.",
+    description:
+      "Elektrische Betriebsmittel und ortsfeste Anlagen müssen in gewerblichen Betrieben und Mietobjekten regelmäßig geprüft werden — das schreibt die DGUV Vorschrift 3 vor. Wir führen diese Prüfungen normgerecht durch: von der ortsveränderlichen Gerätprüfung bis zur vollständigen Anlagenprüfung. Sie erhalten ein lückenloses Prüfprotokoll, eine offizielle Plakette und damit den Nachweis Ihrer Betreiberpflichten gegenüber Berufsgenossenschaft und Versicherung.",
+    benefits: [
+      "Prüfung nach DGUV Vorschrift 3 (BGV A3)",
+      "Geräteprüfung ortsveränderlicher Betriebsmittel",
+      "Prüfung ortsfester elektrischer Anlagen",
+      "Lückenlose Protokollierung & Plakette",
+      "Schutz vor Haftung und Versicherungsschäden",
+    ],
+    details: [
+      {
+        heading: "DGUV Vorschrift 3 — Geräteprüfung",
+        text: "Alle ortsveränderlichen elektrischen Betriebsmittel (Verlängerungskabel, Maschinen, Bürogeräte) müssen regelmäßig geprüft werden. Wir prüfen, dokumentieren und bekleben.",
+      },
+      {
+        heading: "Anlagenprüfung",
+        text: "Prüfung ortsfester Installationen in Büros, Hallen und Gewerbeobjekten nach DIN VDE 0105-100 — mit vollständigem Prüfprotokoll.",
+      },
+      {
+        heading: "Prüffristen & Planung",
+        text: "Wir beraten Sie zu den gesetzlichen Prüffristen und übernehmen auf Wunsch die regelmäßige Prüfung im Rahmen eines Wartungsvertrags.",
+      },
+      {
+        heading: "Dokumentation & Nachweis",
+        text: "Alle Prüfergebnisse werden lückenlos dokumentiert. Sie erhalten eine Prüfplakette und ein Protokoll, das Sie gegenüber Berufsgenossenschaft und Versicherung vorlegen können.",
+      },
+    ],
+    faq: [
+      {
+        q: "Wie oft muss die Prüfung nach DGUV V3 durchgeführt werden?",
+        a: "Die Prüffristen hängen von der Gerätekategorie und dem Einsatzbereich ab — in der Regel alle 6 Monate bis 4 Jahre. Wir beraten Sie individuell.",
+      },
+      {
+        q: "Was passiert, wenn ich die Prüfpflicht nicht einhalte?",
+        a: "Bei Schäden durch ungeprüfte Geräte kann die Versicherung die Leistung verweigern und Sie haften persönlich. Die regelmäßige Prüfung ist daher Pflicht.",
+      },
+      {
+        q: "Kann die Prüfung außerhalb der Betriebszeiten stattfinden?",
+        a: "Ja. Wir bieten Termine auch am Wochenende oder außerhalb Ihrer Öffnungszeiten an, um den Betriebsablauf nicht zu stören.",
+      },
+    ],
+  },
 ];
