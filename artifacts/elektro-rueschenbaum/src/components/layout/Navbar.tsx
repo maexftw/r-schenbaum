@@ -10,7 +10,7 @@ import {
 const privateServices = [
   { id: "wallbox",      icon: Car,           title: "Wallbox-Installation" },
   { id: "pv",           icon: Sun,           title: "PV-Anlage & Energie" },
-  { id: "smarthome",    icon: Wifi,          title: "Smart Home" },
+  { id: "smarthome",    icon: Wifi,          title: "Gebäudesteuerung" },
   { id: "alarmanlagen", icon: ShieldCheck,   title: "Alarmanlagen & Kameras" },
   { id: "echeck",       icon: ClipboardCheck,title: "E-Check" },
   { id: "zaehler",      icon: Zap,           title: "Zähleranlage" },

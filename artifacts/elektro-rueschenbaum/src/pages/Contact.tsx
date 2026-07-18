@@ -8,7 +8,7 @@ import {
 const topics = [
   "Wallbox-Installation",
   "Photovoltaik & Energieberatung",
-  "Smart Home",
+  "Intelligente Gebäudesteuerung (Smart Home)",
   "Alarmanlagen & Sicherheitstechnik",
   "E-Check & Prüfung",
   "Zähleranlage & Modernisierung",

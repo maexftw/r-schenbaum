@@ -17,7 +17,7 @@ export function Home() {
   const services = [
     { id: "wallbox", icon: Car, title: "Wallbox-Installation", desc: "11/22 kW Laden mit PV-Überschussladen & Lastmanagement. BAFA-Förderung möglich.", img: "/img-wallbox.jpg", href: "/leistungen/privatkunden/wallbox" },
     { id: "pv", icon: Sun, title: "Photovoltaik & Energie", desc: "Individuelle PV-Planung, Speicher & vollständige Netzanmeldung aus einer Hand.", img: "/img-pv.jpg", href: "/leistungen/privatkunden/pv" },
-    { id: "smarthome", icon: Wifi, title: "Smart Home", desc: "Licht, Jalousien, Rauchmelder und Türkommunikation — alles vernetzt.", img: "/img-smarthome.jpg", href: "/leistungen/privatkunden/smarthome" },
+    { id: "smarthome", icon: Wifi, title: "Intelligente Gebäudesteuerung (Smart Home)", desc: "Licht, Jalousien, Rauchmelder und Türkommunikation — alles vernetzt.", img: "/img-smarthome.jpg", href: "/leistungen/privatkunden/smarthome" },
     { id: "alarmanlagen", icon: ShieldCheck, title: "Alarmanlagen & Kameras", desc: "VdS-zertifizierter Einbruchschutz, HD-Kameras & smarte Zugangskontrolle.", img: "/img-alarmanlagen.jpg", href: "/leistungen/privatkunden/alarmanlagen" },
     { id: "echeck", icon: ClipboardCheck, title: "E-Check", desc: "VDE-Prüfung mit offizieller Prüfplakette. Pflicht für Vermieter & Betriebe.", img: "/img-echeck.jpg", href: "/leistungen/privatkunden/echeck" },
     { id: "zaehler", icon: Zap, title: "Zähleranlage", desc: "Modernisierung auf aktuellem Standard — inklusive Smart-Meter-Vorbereitung.", img: "/img-zaehler.jpg", href: "/leistungen/privatkunden/zaehler" },
@@ -57,7 +57,7 @@ export function Home() {
 
             <FadeIn delay={0.2}>
               <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
-                Wallbox, PV-Anlage, Smart Home, Alarmanlage — maßgeschneiderte Elektrolösungen für Ihr Zuhause und Ihren Betrieb. Sauber. Zuverlässig. Persönlich.
+                Wallbox, PV-Anlage, Gebäudesteuerung, Alarmanlage — maßgeschneiderte Elektrolösungen für Ihr Zuhause und Ihren Betrieb. Sauber. Zuverlässig. Persönlich.
               </p>
             </FadeIn>
 
@@ -65,7 +65,7 @@ export function Home() {
               {[
                 { value: "50+", label: "Jahre Erfahrung" },
                 { value: "1.200+", label: "Projekte" },
-                { value: "5 ★", label: "Google-Bewertung" },
+                { value: "VDE & VdS", label: "zertifiziert" },
               ].map(({ value, label }, i) => (
                 <div key={i} className="flex items-center gap-3">
                   {i > 0 && <div className="w-px h-7 bg-border hidden sm:block" />}
@@ -220,9 +220,9 @@ export function Home() {
                   <HomeIcon className="w-7 h-7" />
                 </div>
                 <h3 className="text-2xl font-heading font-bold mb-3">Privatkunden</h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">Wallbox, Smart Home, PV-Anlagen, E-Check und mehr für Ihr Zuhause.</p>
+                <p className="text-muted-foreground mb-6 leading-relaxed">Wallbox, Gebäudesteuerung, PV-Anlagen, E-Check und mehr für Ihr Zuhause.</p>
                 <div className="flex flex-wrap gap-2 mb-8">
-                  {["Wallbox", "Smart Home", "PV-Planung", "E-Check", "Zähleranlage", "Alarmanlagen"].map(tag => (
+                  {["Wallbox", "Gebäudesteuerung", "PV-Planung", "E-Check", "Zähleranlage", "Alarmanlagen"].map(tag => (
                     <span key={tag} className="bg-primary/8 text-primary text-xs font-medium px-3 py-1 rounded-full border border-primary/15">{tag}</span>
                   ))}
                 </div>
