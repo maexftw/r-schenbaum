@@ -29,12 +29,12 @@ export function Home() {
   ];
 
   const commercialServices = [
-    { id: "objekt",     icon: Building2,    title: "Objektbetreuung",                         desc: "Zuverlässige Elektrobetreuung für Hausverwaltungen, Gewerbeimmobilien und Wohnanlagen.",       img: "/img-haus.jpg",        href: "/leistungen/gewerbe/objekt" },
+    { id: "objekt",     icon: Building2,    title: "Objektbetreuung",                         desc: "Zuverlässige Elektrobetreuung für Hausverwaltungen, Gewerbeimmobilien und Wohnanlagen.",       img: "/img-mehrfamilienhaus.jpg", href: "/leistungen/gewerbe/objekt" },
     { id: "industrie",  icon: Factory,      title: "Industrie & Gewerbe",                     desc: "Starkstrominstallationen, Maschinenanbindung und komplette Betriebselektrik nach Maß.",        img: "/img-industrie.jpg",   href: "/leistungen/gewerbe/industrie" },
     { id: "echeck",     icon: ClipboardCheck,title: "E-Check & Geräteprüfung",                desc: "Pflichtprüfung nach DGUV V3 mit Protokoll und Plakette — für Betriebe und Vermieter.",        img: "/img-echeck.jpg",      href: "/leistungen/gewerbe/echeck" },
     { id: "alarmanlagen-gewerbe",icon: ShieldCheck,title: "Alarmanlagen & Videoüberwachung", desc: "VdS-zertifizierte Einbruchmeldeanlage, 4K-IP-Kameras & 24/7-Leitstellenaufschaltung.",        img: "/img-alarmanlagen.jpg",href: "/leistungen/gewerbe/alarmanlagen-gewerbe" },
     { id: "netzwerk-gewerbe",icon: Network, title: "Netzwerktechnik",                         desc: "Strukturierte Netzwerkinfrastruktur für Büros, Hallen und Industriegebäude — Glasfaser & Kupfer.", img: "/img-netzwerk.jpg", href: "/leistungen/gewerbe/netzwerk-gewerbe" },
-    { id: "baustrom",   icon: Zap,          title: "Baustromverteiler",                       desc: "Normgerechte Baustromversorgung mit CEE-Steckdosen — Installation, Anschluss und Abnahme.",   img: "/img-zaehler.jpg",     href: "/leistungen/gewerbe/baustrom" },
+    { id: "baustrom",   icon: Zap,          title: "Baustromverteiler",                       desc: "Normgerechte Baustromversorgung mit CEE-Steckdosen — Installation, Anschluss und Abnahme.",   img: "/img-baustromverteiler.jpg", href: "/leistungen/gewerbe/baustrom" },
   ];
 
   return (

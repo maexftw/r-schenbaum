@@ -10,7 +10,7 @@ export function ServicesCommercial() {
     {
       id: "objekt",
       isTop: true,
-      img: "/img-zaehler.jpg",
+      img: "/img-mehrfamilienhaus.jpg",
       title: "Objektbetreuung für Hausverwaltungen",
       desc: "Zuverlässige elektrische Betreuung von Wohn- und Gewerbeobjekten. Langfristige Partnerschaft, feste Ansprechpartner, schnelle Reaktionszeiten.",
       benefits: ["Fester Ansprechpartner", "Schnelle Reaktionszeiten", "Rahmenverträge möglich"]
@@ -74,7 +74,7 @@ export function ServicesCommercial() {
     },
     {
       id: "baustrom",
-      img: "/img-zaehler.jpg",
+      img: "/img-baustromverteiler.jpg",
       title: "Baustromverteiler",
       desc: "Normgerechte Baustromversorgung für Neu- und Umbauvorhaben — Installation, Abnahme und Bereitstellung von Baustromverteilern mit CEE-Steckdosen.",
       benefits: ["CEE-Steckdosen (16A/32A/63A)", "Normgerechte Abnahme nach DIN VDE", "Anschluss durch Fachbetrieb"]
