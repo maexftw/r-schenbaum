@@ -3,7 +3,7 @@ import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/animation
 import { 
   Home as HomeIcon, Building2, Car, MonitorSmartphone, BatteryCharging, 
   ShieldCheck, Sun, Hammer, Zap, Lightbulb, Factory, Wrench, ThermometerSun, 
-  Settings, Network, ArrowRight 
+  Settings, Network, ArrowRight, TrendingDown
 } from "lucide-react";
 
 export function ServicesOverview() {
@@ -12,7 +12,8 @@ export function ServicesOverview() {
     { title: "Intelligente Gebäudesteuerung", icon: MonitorSmartphone, href: "/leistungen/privatkunden#smarthome" },
     { title: "Zähleranlage", icon: BatteryCharging, href: "/leistungen/privatkunden#zaehler" },
     { title: "E-Check", icon: ShieldCheck, href: "/leistungen/privatkunden#echeck" },
-    { title: "PV-Anlagen", icon: Sun, href: "/leistungen/privatkunden#pv" },
+    { title: "PV-Planung & Beratung", icon: Sun, href: "/leistungen/privatkunden#pv" },
+    { title: "Energieberatung", icon: TrendingDown, href: "/leistungen/privatkunden#energieberatung" },
     { title: "Altbau & Modernisierung", icon: Hammer, href: "/leistungen/privatkunden#altbau" },
     { title: "Überspannungsschutz", icon: Zap, href: "/leistungen/privatkunden#schutz" },
     { title: "Gartenbeleuchtung", icon: Lightbulb, href: "/leistungen/privatkunden#garten" },

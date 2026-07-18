@@ -40,10 +40,17 @@ export function ServicesPrivate() {
     },
     {
       id: "pv",
-      img: "/img-pv.jpg",
-      title: "PV-Anlagen",
-      desc: "Planung und Montage von Photovoltaikanlagen nach EEG. Vom ersten Gespräch bis zur Netzanmeldung aus einer Hand.",
-      benefits: ["Komplette Projektabwicklung", "Netzanmeldung inklusive", "Förderberatung"]
+      img: "/img-energie-zukunft.jpg",
+      title: "PV-Planung & Beratung",
+      desc: "Photovoltaik ist keine Investition in Strom — es ist eine Investition in Unabhängigkeit. Wir planen Ihre Anlage individuell: von der Dachanalyse über Speicherlösung und Wallbox-Integration bis zur vollständigen Netzanmeldung. Wir denken weiter als der nächste Sommer — wir denken in Jahrzehnten.",
+      benefits: ["Individuelle Dach- & Ertragsanalyse", "Speicher & Wallbox-Integration", "Netzanmeldung & Förderberatung (EEG)", "Komplette Projektabwicklung aus einer Hand"]
+    },
+    {
+      id: "energieberatung",
+      img: "/img-energieberatung.jpg",
+      title: "Energieberatung & Stromkostenanalyse",
+      desc: "Bevor Sie investieren, sollten Sie verstehen, wo Ihr Geld bleibt. Wir analysieren Ihren Stromverbrauch, identifizieren Einsparpotenziale und entwickeln einen konkreten Plan — von der einfachen Maßnahme bis zur vollständigen Energieautarkie. Keine Theorie, sondern Zahlen, die sich rechnen.",
+      benefits: ["Verbrauchsanalyse & Einsparpotenziale", "Individuelle Handlungsempfehlungen", "Wirtschaftlichkeitsberechnung", "Begleitung auf dem Weg zur Energieautarkie"]
     },
     {
       id: "altbau",
@@ -117,7 +124,8 @@ export function ServicesPrivate() {
               { id: "smarthome", label: "Gebäudesteuerung" },
               { id: "zaehler", label: "Zähleranlage" },
               { id: "echeck", label: "E-Check" },
-              { id: "pv", label: "PV-Anlagen" },
+              { id: "pv", label: "PV-Planung" },
+              { id: "energieberatung", label: "Energieberatung" },
               { id: "altbau", label: "Altbau" },
               { id: "schutz", label: "Überspannungsschutz" },
               { id: "garten", label: "Gartenbeleuchtung" },
