@@ -6,7 +6,9 @@ import { Route, Switch, Router as WouterRouter } from 'wouter';
 
 import { SharedLayout } from './components/layout/SharedLayout';
 import { Home } from './pages/Home';
-import { Services } from './pages/Services';
+import { ServicesOverview } from './pages/ServicesOverview';
+import { ServicesPrivate } from './pages/ServicesPrivate';
+import { ServicesCommercial } from './pages/ServicesCommercial';
 import { About } from './pages/About';
 import { Careers } from './pages/Careers';
 import { Legal } from './pages/Legal';
@@ -18,7 +20,9 @@ function Router() {
     <SharedLayout>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/leistungen" component={Services} />
+        <Route path="/leistungen" component={ServicesOverview} />
+        <Route path="/leistungen/privatkunden" component={ServicesPrivate} />
+        <Route path="/leistungen/gewerbe" component={ServicesCommercial} />
         <Route path="/ueber-uns" component={About} />
         <Route path="/karriere" component={Careers} />
         <Route path="/impressum" component={Legal} />

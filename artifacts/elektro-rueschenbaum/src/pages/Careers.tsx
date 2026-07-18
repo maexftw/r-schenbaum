@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FadeIn } from "@/components/ui/animations";
-import { Phone, CheckCircle, Briefcase, Zap, UserPlus } from "lucide-react";
+import { Phone, CheckCircle, Briefcase, Zap, UserPlus, Banknote, Car, Gift, Heart, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function Careers() {
@@ -9,49 +9,94 @@ export function Careers() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus("success");
-    // Only simulating form state
+  };
+
+  const scrollToForm = (jobValue?: string) => {
+    const formEl = document.getElementById('bewerbungsformular');
+    if (formEl) {
+      formEl.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (jobValue) {
+      const selectEl = document.getElementById('job') as HTMLSelectElement;
+      if (selectEl) selectEl.value = jobValue;
+    }
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       {/* HEADER */}
-      <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 border-b border-border bg-card/30 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+      <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 border-b border-border overflow-hidden">
+        <div 
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-30 bg-fixed"
+          style={{ backgroundImage: "url('/img-elektriker.jpg')" }}
+        />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-background/80 to-transparent" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/20 blur-[120px] rounded-full pointer-events-none z-10" />
         
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="container mx-auto px-4 md:px-6 relative z-20 text-center">
           <FadeIn>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-sm font-medium mb-6">
-              Jobs
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/20 text-primary text-sm font-medium mb-6 backdrop-blur-md">
+              Jetzt bewerben
             </div>
-            <h1 className="text-4xl md:text-6xl font-heading font-bold tracking-tight text-foreground leading-[1.1] mb-6 max-w-3xl">
-              Der Weg zu Uns.
+            <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight text-foreground leading-[1.1] mb-6 drop-shadow-lg">
+              Werde Teil unseres Teams.
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mb-8">
-              Schreib uns kurz für welchen Job du dich interessierst oder ruf einfach durch und verabrede ein Kennenlerngespräch mit Herrn Giesenkirchen. Wir freuen uns auf deine Bewerbung!
+            <p className="text-xl md:text-2xl text-foreground drop-shadow-md leading-relaxed max-w-3xl mx-auto mb-10 font-medium">
+              Elektrotechnik Rüschenbaum ist ein wachsender Meisterbetrieb in Dortmund. Wir suchen Verstärkung — ob Fachkraft oder Quereinsteiger.
             </p>
-            <a href="tel:023048499" className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:-translate-y-1 transition-all duration-300">
-              <Phone className="w-5 h-5" />
-              Jetzt anrufen
-            </a>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="tel:023048499" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:-translate-y-1 transition-all duration-300">
+                <Phone className="w-5 h-5" />
+                Direkt anrufen
+              </a>
+              <button onClick={() => scrollToForm()} className="w-full sm:w-auto flex items-center justify-center gap-2 bg-background border border-border text-foreground px-8 py-4 rounded-full font-bold hover:border-primary/50 hover:bg-card transition-all duration-300">
+                Zur Bewerbung
+                <ArrowRight className="w-5 h-5" />
+              </button>
+            </div>
           </FadeIn>
         </div>
       </section>
 
+      {/* BENEFITS LEISTE */}
+      <section className="py-8 border-b border-border bg-card/50">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x">
+            {[
+              { icon: Banknote, text: "Übertarifliche Entlohnung" },
+              { icon: Car, text: "Firmenfahrzeug" },
+              { icon: Gift, text: "Urlaubs- & Weihnachtsgeld" },
+              { icon: Heart, text: "Familienfreundliches Team" }
+            ].map((b, i) => (
+              <div key={i} className="flex items-center gap-3 bg-background border border-border px-6 py-3 rounded-full whitespace-nowrap snap-center shadow-sm">
+                 <b.icon className="w-5 h-5 text-primary" /> 
+                 <span className="font-medium">{b.text}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* JOBS SECTION */}
-      <section className="py-20 bg-background relative border-b border-border">
+      <section className="py-24 bg-background relative border-b border-border">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             
             {/* Job 1 */}
             <FadeIn delay={0.1}>
-              <div className="bg-card border border-border p-8 md:p-10 rounded-3xl h-full flex flex-col relative overflow-hidden group">
+              <div className="bg-card border border-border p-8 md:p-10 rounded-3xl h-full flex flex-col relative overflow-hidden group hover:border-primary/50 transition-colors">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10" />
                 
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-                    <Zap className="w-7 h-7" />
+                <div className="flex justify-between items-start mb-8 gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                      <Zap className="w-7 h-7" />
+                    </div>
+                    <h2 className="text-2xl font-heading font-bold">Elektrotechniker / -Installateur (m/w/d)</h2>
                   </div>
-                  <h2 className="text-2xl font-heading font-bold">Elektrotechniker / -Installateur (m/w/d)</h2>
+                  <button onClick={() => scrollToForm("techniker")} className="hidden sm:flex shrink-0 items-center gap-2 bg-primary/10 text-primary border border-primary/20 px-4 py-2 rounded-full text-sm font-bold hover:bg-primary hover:text-primary-foreground transition-all">
+                    Jetzt bewerben <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
 
                 <div className="space-y-8 flex-1">
@@ -91,32 +136,29 @@ export function Careers() {
                       ))}
                     </ul>
                   </div>
-
-                  <div className="bg-background/50 border border-border p-6 rounded-2xl">
-                    <h3 className="text-lg font-semibold text-foreground mb-4">Dein Benefit:</h3>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-muted-foreground">
-                      <li>• Attraktives Arbeitsumfeld</li>
-                      <li>• Übertarifliche Entlohnung</li>
-                      <li>• Ein freundliches Team</li>
-                      <li>• Urlaubs- und Weihnachtsgeld</li>
-                      <li>• Überstundenzuschläge</li>
-                      <li>• Firmenfahrzeug</li>
-                    </ul>
-                  </div>
                 </div>
+                
+                <button onClick={() => scrollToForm("techniker")} className="sm:hidden mt-8 w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-full text-sm font-bold shadow-lg">
+                  Jetzt bewerben <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
             </FadeIn>
 
             {/* Job 2 */}
             <FadeIn delay={0.2}>
-              <div className="bg-card border border-border p-8 md:p-10 rounded-3xl h-full flex flex-col relative overflow-hidden group">
+              <div className="bg-card border border-border p-8 md:p-10 rounded-3xl h-full flex flex-col relative overflow-hidden group hover:border-primary/50 transition-colors">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10" />
                 
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
-                    <UserPlus className="w-7 h-7" />
+                <div className="flex justify-between items-start mb-8 gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                      <UserPlus className="w-7 h-7" />
+                    </div>
+                    <h2 className="text-2xl font-heading font-bold">Elektrohelfer / Quereinsteiger (m/w/d)</h2>
                   </div>
-                  <h2 className="text-2xl font-heading font-bold">Elektrohelfer / Quereinsteiger (m/w/d)</h2>
+                  <button onClick={() => scrollToForm("helfer")} className="hidden sm:flex shrink-0 items-center gap-2 bg-primary/10 text-primary border border-primary/20 px-4 py-2 rounded-full text-sm font-bold hover:bg-primary hover:text-primary-foreground transition-all">
+                    Jetzt bewerben <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
 
                 <div className="space-y-8 flex-1">
@@ -155,18 +197,11 @@ export function Careers() {
                       ))}
                     </ul>
                   </div>
-
-                  <div className="bg-background/50 border border-border p-6 rounded-2xl mt-auto">
-                    <h3 className="text-lg font-semibold text-foreground mb-4">Dein Benefit:</h3>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-muted-foreground">
-                      <li>• Attraktives Arbeitsumfeld</li>
-                      <li>• Gute Perspektiven & Einarbeitung</li>
-                      <li>• Ein freundliches Team</li>
-                      <li>• Urlaubs- und Weihnachtsgeld</li>
-                      <li>• Überstundenzuschläge</li>
-                    </ul>
-                  </div>
                 </div>
+                
+                <button onClick={() => scrollToForm("helfer")} className="sm:hidden mt-8 w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-full text-sm font-bold shadow-lg">
+                  Jetzt bewerben <ArrowRight className="w-4 h-4" />
+                </button>
               </div>
             </FadeIn>
 
@@ -175,7 +210,7 @@ export function Careers() {
       </section>
 
       {/* APPLICATION FORM */}
-      <section className="py-24 bg-card/30 relative">
+      <section id="bewerbungsformular" className="py-24 bg-card/30 relative">
         <div className="container mx-auto px-4 md:px-6 max-w-4xl">
           <FadeIn>
             <div className="text-center mb-12">
@@ -192,7 +227,7 @@ export function Careers() {
                 <div className="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
                   <CheckCircle className="w-10 h-10 text-primary" />
                 </div>
-                <h3 className="text-2xl font-heading font-bold text-foreground mb-2">Vielen Dank für dein Interesse!</h3>
+                <h3 className="text-2xl font-heading font-bold text-foreground mb-2">Vielen Dank für deine Bewerbung!</h3>
                 <p className="text-muted-foreground">Wir haben deine Nachricht erhalten und melden uns zeitnah bei dir für ein Kennenlerngespräch.</p>
               </motion.div>
             ) : (
@@ -203,9 +238,10 @@ export function Careers() {
                   <select 
                     id="job" 
                     required
+                    defaultValue=""
                     className="w-full bg-card border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all appearance-none"
                   >
-                    <option value="" disabled selected>Bitte wählen...</option>
+                    <option value="" disabled>Bitte wählen...</option>
                     <option value="techniker">Elektrotechniker / -Installateur (m/w/d)</option>
                     <option value="helfer">Elektrohelfer / Quereinsteiger (m/w/d)</option>
                   </select>
@@ -256,12 +292,27 @@ export function Careers() {
                   ></textarea>
                 </div>
 
-                <button 
-                  type="submit"
-                  className="w-full bg-primary text-primary-foreground font-bold text-lg py-4 rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.2)] hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:-translate-y-1 transition-all duration-300"
-                >
-                  Bewerbung senden
-                </button>
+                <div className="space-y-2">
+                  <label htmlFor="cv" className="text-sm font-medium text-foreground">Lebenslauf hochladen (Optional)</label>
+                  <input 
+                    type="file" 
+                    id="cv" 
+                    accept=".pdf,.doc,.docx"
+                    className="w-full bg-card border border-border rounded-xl px-4 py-3 text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
+                  />
+                </div>
+
+                <div className="pt-4">
+                  <button 
+                    type="submit"
+                    className="w-full bg-primary text-primary-foreground font-bold text-lg py-4 rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.2)] hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:-translate-y-1 transition-all duration-300"
+                  >
+                    Bewerbung senden
+                  </button>
+                  <p className="text-center text-sm text-muted-foreground mt-4">
+                    Oder ruf uns einfach an: <a href="tel:023048499" className="text-primary hover:underline">02304 / 8499</a>
+                  </p>
+                </div>
               </form>
             )}
           </FadeIn>

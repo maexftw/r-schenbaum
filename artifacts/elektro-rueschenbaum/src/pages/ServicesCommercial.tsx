@@ -1,101 +1,66 @@
 import { useEffect } from "react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import { FadeIn } from "@/components/ui/animations";
-import { 
-  Phone, CheckCircle2, ArrowRight
-} from "lucide-react";
+import { CheckCircle2, Phone } from "lucide-react";
 
-const services = [
-  {
-    id: "pv",
-    title: "PV-Anlagen",
-    isTop: true,
-    img: "/img-pv.jpg",
-    desc: "Wir planen und montieren Photovoltaik-Anlagen nach dem Erneuerbare-Energien-Gesetz. Vom ersten Beratungsgespräch bis zur Netzanmeldung — alles aus einer Hand.",
-    benefits: ["Komplette Projektabwicklung", "Netzanmeldung inklusive", "Förderberatung"]
-  },
-  {
-    id: "wallbox",
-    title: "Wallbox-Anlagen",
-    isTop: true,
-    img: "/img-wallbox.jpg",
-    desc: "Nutzen Sie die Vorzüge der E-Mobilität durch den Einbau einer Wallbox-Anlage (11/22 kW) mit Lastmanagement und PV-Überschussladen.",
-    benefits: ["11 & 22 kW Ladeleistung", "PV-Überschussladen", "BAFA-Förderung möglich"]
-  },
-  {
-    id: "zaehler",
-    title: "Zähleranlage",
-    isTop: true,
-    img: "/img-zaehler.jpg",
-    desc: "Das Herzstück jeder elektrischen Anlage. Von der Stromverteilung bis zur Kommunikationstechnik modernisieren wir Ihre Zähleranlage auf aktuellem Stand.",
-    benefits: ["Smart Meter ready", "VDE-konforme Ausführung", "Festpreisgarantie"]
-  },
-  {
-    id: "echeck",
-    title: "E-Check",
-    img: "/img-elektriker.jpg",
-    desc: "Offizielle VDE-Prüfung Ihrer elektrischen Anlagen mit Prüfplakette. Schützt Sie vor Haftungsrisiken und senkt Ihre Versicherungsprämien.",
-    benefits: ["Offizielle Prüfplakette", "VDE-Standard", "Haftungsschutz"]
-  },
-  {
-    id: "smarthome",
-    title: "Smart Home",
-    img: "/img-smarthome.jpg",
-    desc: "Wir wählen die perfekten Komponenten für Ihr Smart-Home-System und stellen sicher, dass alles nahtlos zusammenarbeitet.",
-    benefits: ["Herstellerunabhängige Beratung", "Nahtlose Integration", "Fernsteuerung per App"]
-  },
-  {
-    id: "heizung",
-    title: "Fußboden-Speicherheizung",
-    desc: "Umrüstung auf intelligente Fußbodenheizung — meist ohne zusätzlichen baulichen Aufwand.",
-    benefits: ["Smart-Home-Integration", "Energieeinsparung", "Kein Bauaufwand"]
-  },
-  {
-    id: "altbau",
-    title: "Altbau/Modernisierung",
-    desc: "Bringen Sie Ihre Immobilie auf aktuelle Sicherheitsstandards. Erster Schritt zur Wohnungssanierung.",
-    benefits: ["Werterhalt der Immobilie", "Aktuelle Sicherheitsstandards", "Fachgerechte Ausführung"]
-  },
-  {
-    id: "pumpen",
-    title: "Wärmepumpen",
-    desc: "Wärmepumpen heizen effizient, senken Heizkosten und sind wartungsarm.",
-    benefits: ["Bis 75% Energieeinsparung", "Umweltfreundlich", "Wartungsarm"]
-  },
-  {
-    id: "schutz",
-    title: "Überspannungsschutz",
-    desc: "Schützen Sie Zuhause, Geräte und Daten vor Schäden durch Überspannung.",
-    benefits: ["Schutz aller Geräte", "VDE-geprüft", "Schnelle Installation"]
-  },
-  {
-    id: "netzwerk",
-    title: "Netzwerktechnik",
-    desc: "Spezialisiert auf Netzwerk- und Glasfaseranschlüsse für Privat und Büro.",
-    benefits: ["Glasfaser-ready", "Structured Cabling", "Für Bürohäuser"]
-  },
-  {
-    id: "sat",
-    title: "SAT-Anlagen",
-    desc: "Breite Senderauswahl, auch in entlegenen Regionen. Installation durch zertifizierte Fachkräfte.",
-    benefits: ["HD & 4K-fähig", "Schriftliche Genehmigung für Mieter", "Schnelle Montage"]
-  },
-  {
-    id: "steuerung",
-    title: "Steuerungstechnik",
-    desc: "Einrichtung von Pumpenanlagen, Torlichtschranken und anderen technischen Systemen.",
-    benefits: ["Maßanfertigung", "Industrietauglich", "Fernwartung möglich"]
-  },
-  {
-    id: "garten",
-    title: "Gartenbeleuchtung",
-    desc: "Moderne Außenbeleuchtung für Garten und Terrasse — stilvoll und sicher.",
-    benefits: ["LED-Technik", "Automatische Steuerung", "Wetterfest IP65+"]
-  }
-];
-
-export function Services() {
+export function ServicesCommercial() {
   const [location] = useLocation();
+
+  const services = [
+    {
+      id: "objekt",
+      isTop: true,
+      img: "/img-zaehler.jpg",
+      title: "Objektbetreuung für Hausverwaltungen",
+      desc: "Zuverlässige elektrische Betreuung von Wohn- und Gewerbeobjekten. Langfristige Partnerschaft, feste Ansprechpartner, schnelle Reaktionszeiten.",
+      benefits: ["Fester Ansprechpartner", "Schnelle Reaktionszeiten", "Rahmenverträge möglich"]
+    },
+    {
+      id: "industrie",
+      isTop: true,
+      img: "/img-elektriker.jpg",
+      title: "Industrie-Installation",
+      desc: "Elektroinstallationen für Gewerbe und Industriegebäude. Planung, Ausführung und Dokumentation nach aktuellen Normen.",
+      benefits: ["Normgerechte Planung", "Komplettausführung", "Lückenlose Dokumentation"]
+    },
+    {
+      id: "reparatur",
+      title: "Reparaturen & Wartung",
+      desc: "Schnelle Störungsbehebung und regelmäßige Wartung elektrischer Anlagen — für Gewerbetreibende und Industriebetriebe.",
+      benefits: ["Kurze Reaktionszeiten", "Präventive Wartung", "Wartungsverträge verfügbar"]
+    },
+    {
+      id: "beleuchtung",
+      img: "/img-smarthome.jpg",
+      title: "Beleuchtungsplanung",
+      desc: "Professionelle Planung und Umsetzung von Beleuchtungskonzepten für Büros, Hallen, Außenanlagen und Verkaufsflächen.",
+      benefits: ["Energieeffiziente LED-Systeme", "Lichtplanung nach DIN", "Tageslichtsteuerung"]
+    },
+    {
+      id: "umbau",
+      title: "Umbau & Modernisierung",
+      desc: "Elektrische Modernisierung bestehender Gewerbeimmobilien — von der Planung bis zur schlüsselfertigen Übergabe.",
+      benefits: ["Minimierung von Ausfallzeiten", "Modernisierung im laufenden Betrieb", "VDE-geprüfte Ausführung"]
+    },
+    {
+      id: "pumpen",
+      title: "Wärmepumpen",
+      desc: "Elektrische Anbindung und Steuerung von Wärmepumpenanlagen für Gewerbeobjekte.",
+      benefits: ["Bis 75% Energieeinsparung", "Förderberatung", "Wartungsarm"]
+    },
+    {
+      id: "steuerung",
+      title: "Steuerungstechnik",
+      desc: "Automatisierung von Pumpenanlagen, Torlichtschranken, Förderanlagen und Industriesteuerungen.",
+      benefits: ["Maßanfertigung", "Industrietauglich", "Fernwartung möglich"]
+    },
+    {
+      id: "netzwerk",
+      title: "Netzwerktechnik",
+      desc: "Strukturierte Netzwerkinfrastruktur für Büros, Hallen und Industriegebäude — Glasfaser und Kupfer.",
+      benefits: ["Glasfaser-ready", "Structured Cabling", "Für Büro & Industrie"]
+    }
+  ];
 
   useEffect(() => {
     if (window.location.hash) {
@@ -110,8 +75,8 @@ export function Services() {
   }, [location]);
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* HEADER with Parallax */}
+    <div className="flex flex-col min-h-screen bg-background">
+      {/* HEADER */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-40 bg-fixed"
@@ -121,12 +86,12 @@ export function Services() {
         
         <div className="container mx-auto px-4 md:px-6 relative z-20 text-center pt-20">
           <FadeIn>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/20 text-primary text-sm font-medium mb-6 backdrop-blur-md">
+              Für Betriebe & Hausverwaltungen
+            </div>
             <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight text-foreground leading-[1.1] mb-6 drop-shadow-lg">
-              Komplettlösungen für Ihre Elektrik
+              Leistungen für Gewerbe & Industrie
             </h1>
-            <p className="text-xl md:text-2xl text-foreground drop-shadow-md max-w-3xl mx-auto font-medium">
-              Von der Steckdose bis zur komplexen Industrieanlage – wir bieten Ihnen das gesamte Spektrum moderner Elektrotechnik aus Meisterhand.
-            </p>
           </FadeIn>
         </div>
       </section>
@@ -135,13 +100,22 @@ export function Services() {
       <div className="sticky top-[72px] md:top-[88px] z-40 bg-background/90 backdrop-blur-md border-b border-border shadow-md py-4">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide snap-x">
-            {services.map((s) => (
+            {[
+              { id: "objekt", label: "Objektbetreuung" },
+              { id: "industrie", label: "Industrie" },
+              { id: "reparatur", label: "Reparaturen" },
+              { id: "beleuchtung", label: "Beleuchtungsplanung" },
+              { id: "umbau", label: "Umbau" },
+              { id: "pumpen", label: "Wärmepumpen" },
+              { id: "steuerung", label: "Steuerungstechnik" },
+              { id: "netzwerk", label: "Netzwerktechnik" },
+            ].map((s) => (
               <a 
                 key={s.id} 
                 href={`#${s.id}`}
                 className="whitespace-nowrap px-4 py-2 rounded-full bg-card border border-border text-sm font-medium hover:border-primary hover:text-primary transition-colors snap-center"
               >
-                {s.title}
+                {s.label}
               </a>
             ))}
           </div>
@@ -167,9 +141,6 @@ export function Services() {
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-tr from-background/80 to-transparent" />
-                        <div className="absolute bottom-6 left-6 right-6">
-                          <h3 className="text-3xl font-heading font-bold drop-shadow-md">{service.title}</h3>
-                        </div>
                       </div>
                     ) : (
                       <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-gradient-to-br from-card to-background border border-border flex items-center justify-center group">
@@ -193,7 +164,7 @@ export function Services() {
                       {service.desc}
                     </p>
                     
-                    <ul className="space-y-4 mb-10">
+                    <ul className="space-y-4">
                       {service.benefits.map((benefit, i) => (
                         <li key={i} className="flex items-center gap-3 text-foreground font-medium">
                           <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
@@ -201,11 +172,6 @@ export function Services() {
                         </li>
                       ))}
                     </ul>
-
-                    <a href="tel:023048499" className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:-translate-y-1 transition-all group">
-                      Jetzt anfragen
-                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    </a>
                   </FadeIn>
 
                 </div>
@@ -220,11 +186,11 @@ export function Services() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-full bg-primary/10 blur-[150px] pointer-events-none rounded-full" />
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
           <FadeIn>
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">Haben Sie Fragen zu unseren Leistungen?</h2>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-6">Sprechen Sie uns an</h2>
             <p className="text-muted-foreground text-xl max-w-2xl mx-auto mb-10">
-              Zögern Sie nicht. Wir finden für jede Herausforderung die passende elektrische Lösung.
+              Wir erstellen Ihnen gerne ein individuelles Angebot für Ihr Gewerbeobjekt.
             </p>
-            <a href="tel:023048499" className="inline-flex items-center justify-center gap-3 bg-background border-2 border-primary text-foreground px-10 py-5 rounded-full text-xl font-bold hover:bg-primary hover:text-primary-foreground transition-all">
+            <a href="tel:023048499" className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-10 py-5 rounded-full text-xl font-bold hover:bg-primary/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)]">
               <Phone className="w-6 h-6" />
               02304 / 8499 anrufen
             </a>

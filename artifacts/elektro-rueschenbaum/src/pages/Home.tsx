@@ -1,15 +1,11 @@
-import { useState } from "react";
 import { Link } from "wouter";
-import { FadeIn, StaggerContainer, StaggerItem, StatCounter } from "@/components/ui/animations";
-import { Phone, ArrowRight, Zap, Car, BatteryCharging, Sun, Activity, ThermometerSun, MonitorSmartphone } from "lucide-react";
+import { FadeIn, StatCounter } from "@/components/ui/animations";
+import { Phone, ArrowRight, Car, BatteryCharging, MonitorSmartphone, Home as HomeIcon, Building2 } from "lucide-react";
 import { ElectricalCanvas } from "@/components/ElectricalCanvas";
 import { ServiceCard3D } from "@/components/ServiceCard3D";
-import { EnergyPath } from "@/components/EnergyPath";
-import { CalcModal } from "@/components/CalcModal";
+import { BuildingTech } from "@/components/BuildingTech";
 
 export function Home() {
-  const [modalType, setModalType] = useState<"wallbox" | "pv" | null>(null);
-
   const reviews = [
     { name: "Stefan Graf", text: "Der Monteur hat einwandfrei gearbeitet, war sehr sachkundig und umsichtig. Es wurde alles zur vollsten Zufriedenheit und schnell erledigt.", rating: 5 },
     { name: "Tina Kafol", text: "Sehr kompetente und kundenorientierte, herzliche Hilfe. Sehr zuverlässig und schnell vor Ort. Starke Professionalität.", rating: 5 },
@@ -20,7 +16,6 @@ export function Home() {
     <div className="flex flex-col min-h-screen">
       {/* SECTION 1: HERO */}
       <section className="relative h-[100dvh] flex items-center justify-center overflow-hidden">
-        {/* Background image & canvas */}
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-20"
           style={{ backgroundImage: "url('/img-hero-bg.jpg')" }}
@@ -50,11 +45,9 @@ export function Home() {
               </h2>
             </FadeIn>
 
-            <FadeIn delay={0.3} className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 mb-12">
+            <FadeIn delay={0.3} className="grid grid-cols-2 gap-6 md:gap-10 mb-12 max-w-sm">
               <StatCounter value={50} suffix="+" label="Jahre Erfahrung" />
-              <StatCounter value={1200} suffix="+" label="Projekte" />
-              <StatCounter value={4.9} suffix="★" label="Google" />
-              <StatCounter value={24} suffix="h" label="Rückmeldung" />
+              <StatCounter value={1200} suffix="+" label="abgeschlossene Projekte" />
             </FadeIn>
 
             <FadeIn delay={0.4} className="flex flex-col sm:flex-row gap-4">
@@ -70,7 +63,6 @@ export function Home() {
           </div>
         </div>
 
-        {/* Floating Phone Button */}
         <a href="tel:023048499" className="fixed bottom-6 right-6 z-50 group flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground shadow-xl hover:scale-110 transition-transform">
           <div className="absolute inset-0 rounded-full border-2 border-primary animate-pulse-ring pointer-events-none" />
           <Phone className="w-6 h-6" />
@@ -115,27 +107,16 @@ export function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <FadeIn delay={0.1}>
               <ServiceCard3D 
-                title="Photovoltaik & Wechselrichter"
-                description="Fachgerechte Planung und Montage von PV-Anlagen nach dem Erneuerbare-Energien-Gesetz."
-                imageSrc="/img-pv.jpg"
-                imageAlt="Photovoltaik Anlage"
-                icon={Sun}
-                badge="Schwerpunkt"
-                href="/leistungen#pv"
-              />
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <ServiceCard3D 
                 title="Wallbox-Installation"
                 description="11/22 kW, Lastmanagement und PV-Überschussladen. E-Mobilität professionell installiert."
                 imageSrc="/img-wallbox.jpg"
                 imageAlt="Wallbox E-Auto"
                 icon={Car}
                 badge="Schwerpunkt"
-                href="/leistungen#wallbox"
+                href="/leistungen/privatkunden#wallbox"
               />
             </FadeIn>
-            <FadeIn delay={0.3}>
+            <FadeIn delay={0.2}>
               <ServiceCard3D 
                 title="Zählerschrank-Modernisierung"
                 description="Von der Stromverteilung bis zur Kommunikationstechnik: Das Herzstück Ihrer Anlage."
@@ -143,97 +124,112 @@ export function Home() {
                 imageAlt="Zählerschrank"
                 icon={BatteryCharging}
                 badge="Schwerpunkt"
-                href="/leistungen#zaehler"
+                href="/leistungen/privatkunden#zaehler"
+              />
+            </FadeIn>
+            <FadeIn delay={0.3}>
+              <ServiceCard3D 
+                title="Intelligente Gebäudesteuerung"
+                description="Lichtsteuerung, Jalousiensteuerung, Rauchmelder und Türklingel — alles vernetzt, alles im Griff."
+                imageSrc="/img-smarthome.jpg"
+                imageAlt="Smart Home"
+                icon={MonitorSmartphone}
+                badge="Schwerpunkt"
+                href="/leistungen/privatkunden#smarthome"
               />
             </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: ENERGY PATH (Scrollytelling) */}
-      <EnergyPath />
+      {/* SECTION 4: BUILDING TECH */}
+      <BuildingTech />
 
-      {/* SECTION 5: CALCULATORS */}
-      <section className="py-24 bg-background border-y border-border relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/5 blur-[150px] pointer-events-none rounded-full" />
-        
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
+      {/* SECTION 5: PARTNER LOGOS */}
+      <section className="py-12 border-b border-border bg-card/20 overflow-hidden relative">
+        <div className="container mx-auto px-4 md:px-6 mb-8 text-center">
+          <h3 className="text-sm font-heading font-bold text-muted-foreground uppercase tracking-widest">Unsere Markenpartner</h3>
+        </div>
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className="flex gap-16 items-center px-8">
+              {[
+                "HAGER", "BUSCH-JÄGER", "TELENOT", "SIEDLE", "BEGA", "ELTAKO"
+              ].map((brand, idx) => (
+                <div key={idx} className="flex items-center gap-16">
+                  <span className="text-xl md:text-2xl font-heading font-bold text-foreground/40 hover:text-foreground transition-colors tracking-wide whitespace-nowrap">
+                    {brand}
+                  </span>
+                  <span className="text-primary text-xs">◆</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 6: SERVICES SPLIT */}
+      <section className="py-24 bg-background">
+        <div className="container mx-auto px-4 md:px-6">
           <FadeIn className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Was bringt das mir?</h2>
+            <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Für jeden die richtige Lösung</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Berechnen Sie Ihre individuelle Ersparnis durch erneuerbare Energien.
+              Ob Privat oder Gewerbe — wir haben das passende Angebot.
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <FadeIn delay={0.1} className="bg-card border border-border p-8 rounded-3xl flex flex-col items-center text-center shadow-lg hover:border-primary/50 transition-colors">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6">
-                <Car className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-heading font-bold mb-3">Wallbox-Rechner</h3>
-              <p className="text-muted-foreground mb-8">Wie viel sparen Sie mit einer Wallbox gegenüber einem Verbrenner?</p>
-              <button 
-                onClick={() => setModalType("wallbox")}
-                className="w-full py-4 rounded-xl border border-primary text-primary font-bold hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                Rechner öffnen
-              </button>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <FadeIn delay={0.1}>
+              <Link href="/leistungen/privatkunden" className="block h-full bg-card rounded-3xl p-10 border border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(245,158,11,0.1)] group">
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+                  <HomeIcon className="w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-heading font-bold mb-3">Privatkunden</h3>
+                <p className="text-muted-foreground mb-8">
+                  Wallbox, Smart Home, E-Check, PV-Anlagen und mehr für Ihr Zuhause.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-10">
+                  {["Wallbox", "Smart Home", "PV-Anlagen", "E-Check", "Zähleranlage"].map(tag => (
+                    <span key={tag} className="bg-primary/10 text-primary text-xs font-medium px-3 py-1 rounded-full">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 text-primary font-bold group-hover:gap-3 transition-all">
+                  Privat-Leistungen <ArrowRight className="w-5 h-5" />
+                </div>
+              </Link>
             </FadeIn>
 
-            <FadeIn delay={0.2} className="bg-card border border-border p-8 rounded-3xl flex flex-col items-center text-center shadow-lg hover:border-primary/50 transition-colors">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6">
-                <Sun className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-heading font-bold mb-3">PV-Planer</h3>
-              <p className="text-muted-foreground mb-8">Welche PV-Anlage passt zu Ihrem Dach und wie hoch ist der Ertrag?</p>
-              <button 
-                onClick={() => setModalType("pv")}
-                className="w-full py-4 rounded-xl border border-primary text-primary font-bold hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                Rechner öffnen
-              </button>
+            <FadeIn delay={0.2}>
+              <Link href="/leistungen/gewerbe" className="block h-full bg-card rounded-3xl p-10 border border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(245,158,11,0.1)] group">
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+                  <Building2 className="w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-heading font-bold mb-3">Gewerbe & Industrie</h3>
+                <p className="text-muted-foreground mb-8">
+                  Objektbetreuung, Industrieinstallation und Beleuchtungsplanung für Betriebe.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-10">
+                  {["Objektbetreuung", "Industrie", "Beleuchtung", "Umbau"].map(tag => (
+                    <span key={tag} className="bg-primary/10 text-primary text-xs font-medium px-3 py-1 rounded-full">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 text-primary font-bold group-hover:gap-3 transition-all">
+                  Gewerbe-Leistungen <ArrowRight className="w-5 h-5" />
+                </div>
+              </Link>
             </FadeIn>
           </div>
         </div>
       </section>
 
-      {/* SECTION 6: COMPACT SERVICES PREVIEW */}
-      <section className="py-24 bg-card/20">
-        <div className="container mx-auto px-4 md:px-6">
-          <FadeIn className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Alle unsere Leistungen</h2>
-              <p className="text-muted-foreground text-lg max-w-xl">
-                Von der Steckdose bis zur Industrieanlage.
-              </p>
-            </div>
-            <Link href="/leistungen" className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all shrink-0">
-              Alle 13 Leistungen ansehen <ArrowRight className="w-5 h-5" />
-            </Link>
-          </FadeIn>
-
-          <StaggerContainer className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {[
-              { title: "PV-Anlagen", icon: Sun },
-              { title: "Wallbox", icon: Car },
-              { title: "Smart Home", icon: MonitorSmartphone },
-              { title: "E-Check", icon: Activity },
-              { title: "Wärmepumpen", icon: ThermometerSun },
-              { title: "Netzwerktechnik", icon: Zap }
-            ].map((s, i) => (
-              <StaggerItem key={i}>
-                <Link href="/leistungen" className="flex flex-col items-center justify-center p-6 bg-card border border-border rounded-2xl hover:border-primary/50 hover:bg-card/80 transition-colors h-full text-center group">
-                  <s.icon className="w-8 h-8 text-primary mb-3 group-hover:scale-110 transition-transform" />
-                  <span className="font-heading font-semibold text-sm">{s.title}</span>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
       {/* SECTION 7: STEPPER */}
-      <section className="py-24 bg-background border-t border-border">
+      <section className="py-24 bg-card/20 border-t border-border">
         <div className="container mx-auto px-4 md:px-6">
           <FadeIn className="text-center mb-20">
             <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">So einfach geht's</h2>
@@ -243,7 +239,6 @@ export function Home() {
           </FadeIn>
 
           <div className="relative">
-            {/* Desktop connecting line */}
             <div className="hidden md:block absolute top-10 left-[10%] right-[10%] h-0.5 bg-border">
               <div className="h-full bg-primary w-full origin-left scale-x-0 transition-transform duration-1000 delay-500 hover:scale-x-100" />
             </div>
@@ -269,7 +264,7 @@ export function Home() {
       </section>
 
       {/* SECTION 8: REVIEWS */}
-      <section className="py-24 bg-card/30 border-t border-border relative">
+      <section className="py-24 bg-background border-t border-border relative">
         <div className="container mx-auto px-4 md:px-6">
           <FadeIn className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Das sagen unsere Kunden</h2>
@@ -277,7 +272,7 @@ export function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {reviews.map((rev, i) => (
-              <FadeIn key={i} delay={i * 0.1} className="bg-background border border-border p-8 rounded-3xl flex flex-col justify-between">
+              <FadeIn key={i} delay={i * 0.1} className="bg-card border border-border p-8 rounded-3xl flex flex-col justify-between">
                 <div>
                   <div className="flex text-primary mb-4">
                     {[...Array(rev.rating)].map((_, j) => <span key={j}>★</span>)}
@@ -292,8 +287,8 @@ export function Home() {
       </section>
 
       {/* SECTION 9: CTA */}
-      <section className="py-24 relative overflow-hidden bg-background">
-        <div className="absolute inset-0 bg-primary/10" />
+      <section className="py-24 relative overflow-hidden bg-card/30 border-t border-border">
+        <div className="absolute inset-0 bg-primary/5" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-full bg-primary/20 blur-[150px] pointer-events-none rounded-full" />
         
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
@@ -309,8 +304,6 @@ export function Home() {
           </FadeIn>
         </div>
       </section>
-
-      <CalcModal type={modalType} onClose={() => setModalType(null)} />
     </div>
   );
 }
