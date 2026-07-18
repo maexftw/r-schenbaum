@@ -1,0 +1,4 @@
+- [Light mode redesign](light-mode-redesign.md) — switched from dark to light mode; key color values and component adaptations documented.
+- [Hero direction](hero-direction.md) — high-voltage pylon rejected by user; use residential images (modern home, EV, solar) for hero. Electrician photo (`img-hero-new.jpg`) also available.
+- [BuildingTech animated house](buildintech-house.md) — SVG house illustration with Framer Motion; SVG rx attribute cannot use shorthand "4 4 0 0", must use path for asymmetric corners.
+- [Partner logos](partner-logos.md) — real uploaded logos now at `/brands/*-real.png/svg`; all display correctly on white card backgrounds.
