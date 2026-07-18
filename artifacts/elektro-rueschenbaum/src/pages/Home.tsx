@@ -20,7 +20,7 @@ export function Home() {
   ];
 
   const services = [
-    { id: "wallbox",     icon: Car,        title: "Wallbox-Installation",                    desc: "11/22 kW Laden mit PV-Überschussladen & Lastmanagement. BAFA-Förderung möglich.",               img: "/img-wallbox.jpg",     href: "/leistungen/privatkunden/wallbox" },
+    { id: "wallbox",     icon: Car,        title: "Wallbox-Installation",                    desc: "11/22 kW Laden mit PV-Überschussladen & Lastmanagement — persönliche Beratung inklusive.",     img: "/img-wallbox.jpg",     href: "/leistungen/privatkunden/wallbox" },
     { id: "pv",         icon: Sun,        title: "Photovoltaik & Energie",                  desc: "Individuelle PV-Planung, Speicher & vollständige Netzanmeldung aus einer Hand.",                 img: "/img-pv.jpg",          href: "/leistungen/privatkunden/pv" },
     { id: "smarthome",  icon: Wifi,       title: "Gebäudesteuerung (Smart Home)",           desc: "Licht, Jalousien, Rauchmelder und Türkommunikation — alles vernetzt.",                          img: "/img-smarthome.jpg",   href: "/leistungen/privatkunden/smarthome" },
     { id: "alarmanlagen",icon: ShieldCheck,title: "Alarmanlagen & Kameras",                 desc: "VdS-zertifizierter Einbruchschutz, HD-Kameras & smarte Zugangskontrolle.",                     img: "/img-alarmanlagen.jpg",href: "/leistungen/privatkunden/alarmanlagen" },

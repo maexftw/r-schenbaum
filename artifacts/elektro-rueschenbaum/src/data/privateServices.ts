@@ -14,14 +14,14 @@ export const privateServices: ServiceEntry[] = [
     id: "wallbox",
     title: "Wallbox-Installation",
     heroImg: "/img-wallbox.jpg",
-    tagline: "Schnell, sicher und förderbar — Ihr Experte für Heimladeinfrastruktur.",
+    tagline: "Professionell installiert, persönlich beraten — Ihr Experte für Heimladeinfrastruktur.",
     description:
-      "Eine professionell installierte Wallbox ist das Fundament Ihrer privaten Ladeinfrastruktur. Wir installieren 11- und 22-kW-Ladestationen mit intelligentem Lastmanagement, damit Ihre Hausanlage nicht überlastet wird. Dank PV-Überschussladen laden Sie Ihr Fahrzeug direkt mit eigenem Solarstrom — kostenlos und klimaneutral. Wir übernehmen die komplette Projektabwicklung: von der Planung über die Netzanmeldung beim Netzbetreiber bis hin zur Förderberatung für BAFA-Zuschüsse und Ihr Versorgerbonus.",
+      "Eine professionell installierte Wallbox ist das Fundament Ihrer privaten Ladeinfrastruktur. Wir installieren 11- und 22-kW-Ladestationen mit intelligentem Lastmanagement, damit Ihre Hausanlage nicht überlastet wird. Dank PV-Überschussladen laden Sie Ihr Fahrzeug direkt mit eigenem Solarstrom — kostenlos und klimaneutral. Wir übernehmen die komplette Projektabwicklung: von der Planung über die Netzanmeldung beim Netzbetreiber bis hin zur persönlichen Beratung zu Wirtschaftlichkeit und Betriebskosten.",
     benefits: [
       "11 kW und 22 kW Ladeleistung — passend für alle Fahrzeuge",
       "PV-Überschussladen für maximale Eigenverbrauchsquote",
       "Dynamisches Lastmanagement schützt Ihre Hausinstallation",
-      "BAFA-Förderung und Versorgerbonus — wir beraten Sie",
+      "Persönliche Beratung zu Kosten und Wirtschaftlichkeit",
       "Netzanmeldung und Dokumentation vollständig inklusive",
     ],
     details: [
@@ -38,8 +38,8 @@ export const privateServices: ServiceEntry[] = [
         text: "Wir übernehmen alle Formulare beim Netzbetreiber — Sie müssen sich um nichts kümmern.",
       },
       {
-        heading: "Förderberatung",
-        text: "BAFA-Zuschüsse, Versorger­boni und Steuervorteile: Wir zeigen Ihnen, welche Förderungen für Sie infrage kommen.",
+        heading: "Persönliche Beratung",
+        text: "Wir zeigen Ihnen transparent, was die Installation kostet, was Sie langfristig einsparen und welche Optionen zu Ihrer Situation passen.",
       },
     ],
     faq: [
@@ -260,12 +260,12 @@ export const privateServices: ServiceEntry[] = [
     heroImg: "/img-energie-zukunft.jpg",
     tagline: "Ihre Investition in Unabhängigkeit — Photovoltaik individuell geplant.",
     description:
-      "Photovoltaik ist keine Investition in Strom — es ist eine Investition in Unabhängigkeit. Wir planen Ihre Anlage individuell: von der Dachanalyse und Ertragsberechnung über die Speicherlösung und Wallbox-Integration bis zur vollständigen Netzanmeldung beim Netzbetreiber. Wir beraten Sie zu Einspeisevergütung, EEG-Förderungen und sinnvollen Speichergrößen. Unser Anspruch: Keine Standardlösung, sondern ein auf Ihre Situation abgestimmtes Konzept, das sich langfristig rechnet.",
+      "Photovoltaik ist keine Investition in Strom — es ist eine Investition in Unabhängigkeit. Wir planen Ihre Anlage individuell: von der Dachanalyse und Ertragsberechnung über die Speicherlösung und Wallbox-Integration bis zur vollständigen Netzanmeldung beim Netzbetreiber. Wir beraten Sie persönlich zu sinnvollen Speichergrößen und langfristiger Wirtschaftlichkeit. Unser Anspruch: Keine Standardlösung, sondern ein auf Ihre Situation abgestimmtes Konzept.",
     benefits: [
       "Individuelle Dach- und Ertragsanalyse mit Simulation",
       "Speicher- und Wallbox-Integration für maximale Eigennutzung",
       "Netzanmeldung und EEG-Dokumentation vollständig inklusive",
-      "Förderberatung: Einspeisevergütung, KfW, Länderprogramme",
+      "Persönliche Wirtschaftlichkeitsberatung inklusive",
       "Komplette Projektabwicklung aus einer Hand",
     ],
     details: [
@@ -296,8 +296,8 @@ export const privateServices: ServiceEntry[] = [
         a: "Faustregel: ca. 1 kWh Speicher pro 1 kWp PV-Leistung. Für ein 10-kWp-System empfehlen wir 8–12 kWh Speicher, abhängig von Ihrem Verbrauchsprofil.",
       },
       {
-        q: "Welche Förderungen gibt es aktuell?",
-        a: "Die KfW fördert PV-Anlagen mit Speicher, viele Bundesländer haben eigene Programme, und die Einspeisevergütung nach EEG sichert Ihre Einnahmen für 20 Jahre.",
+        q: "Lohnt sich PV für mein Haus?",
+        a: "Das hängt von Dachausrichtung, Eigenverbrauch und Strompreisentwicklung ab. Wir rechnen das gemeinsam mit Ihnen durch — kostenlos und unverbindlich bei unserem Vor-Ort-Termin.",
       },
       {
         q: "Übernehmen Sie auch die Montage?",

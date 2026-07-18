@@ -290,7 +290,6 @@ export function Contact() {
                   {[
                     { day: "Montag – Freitag", time: "08:00 – 17:00 Uhr" },
                     { day: "Samstag",          time: "Nach Vereinbarung" },
-                    { day: "Notfälle",         time: "Auf Anfrage" },
                   ].map(({ day, time }) => (
                     <div key={day} className="flex justify-between items-center py-1.5 border-b border-border/50 last:border-0">
                       <span className="text-muted-foreground">{day}</span>

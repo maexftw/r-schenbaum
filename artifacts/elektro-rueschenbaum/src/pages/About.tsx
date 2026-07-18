@@ -31,8 +31,13 @@ export function About() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
             <StatCounter value={50} suffix="+" label="Jahre Erfahrung" delay={0.1} />
-            <StatCounter value={13} label="Verschiedene Leistungen" delay={0.3} />
-            <StatCounter value={5} suffix=" Sterne" label="Kundenbewertungen" delay={0.5} />
+            <StatCounter value={13} label="Leistungen im Angebot" delay={0.3} />
+            <FadeIn delay={0.5} className="flex flex-col items-center justify-center text-center p-6 rounded-2xl border border-border bg-card">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-bold mb-3">
+                ✓ Meisterbetrieb
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed">Geprüfte Qualität nach<br />Handwerksordnung</p>
+            </FadeIn>
           </div>
         </div>
       </section>
