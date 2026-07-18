@@ -9,6 +9,7 @@ import { Home } from './pages/Home';
 import { ServicesOverview } from './pages/ServicesOverview';
 import { ServicesPrivate } from './pages/ServicesPrivate';
 import { ServicesCommercial } from './pages/ServicesCommercial';
+import { ServiceDetailPrivate, ServiceDetailCommercial } from '@/pages/ServiceDetail';
 import { About } from './pages/About';
 import { Careers } from './pages/Careers';
 import { Legal } from './pages/Legal';
@@ -23,6 +24,8 @@ function Router() {
         <Route path="/leistungen" component={ServicesOverview} />
         <Route path="/leistungen/privatkunden" component={ServicesPrivate} />
         <Route path="/leistungen/gewerbe" component={ServicesCommercial} />
+        <Route path="/leistungen/privatkunden/:service" component={ServiceDetailPrivate} />
+        <Route path="/leistungen/gewerbe/:service" component={ServiceDetailCommercial} />
         <Route path="/ueber-uns" component={About} />
         <Route path="/karriere" component={Careers} />
         <Route path="/impressum" component={Legal} />

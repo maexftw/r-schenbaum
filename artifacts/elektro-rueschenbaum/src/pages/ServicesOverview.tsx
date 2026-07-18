@@ -8,26 +8,28 @@ import {
 
 export function ServicesOverview() {
   const privateServices = [
-    { title: "Wallbox-Installation", icon: Car, href: "/leistungen/privatkunden#wallbox" },
-    { title: "Intelligente Gebäudesteuerung", icon: MonitorSmartphone, href: "/leistungen/privatkunden#smarthome" },
-    { title: "Zähleranlage", icon: BatteryCharging, href: "/leistungen/privatkunden#zaehler" },
-    { title: "E-Check", icon: ShieldCheck, href: "/leistungen/privatkunden#echeck" },
-    { title: "PV-Planung & Beratung", icon: Sun, href: "/leistungen/privatkunden#pv" },
-    { title: "Energieberatung", icon: TrendingDown, href: "/leistungen/privatkunden#energieberatung" },
-    { title: "Altbau & Modernisierung", icon: Hammer, href: "/leistungen/privatkunden#altbau" },
-    { title: "Überspannungsschutz", icon: Zap, href: "/leistungen/privatkunden#schutz" },
-    { title: "Gartenbeleuchtung", icon: Lightbulb, href: "/leistungen/privatkunden#garten" },
+    { title: "Wallbox-Installation", icon: Car, href: "/leistungen/privatkunden/wallbox" },
+    { title: "Intelligente Gebäudesteuerung", icon: MonitorSmartphone, href: "/leistungen/privatkunden/smarthome" },
+    { title: "Zähleranlage", icon: BatteryCharging, href: "/leistungen/privatkunden/zaehler" },
+    { title: "E-Check", icon: ShieldCheck, href: "/leistungen/privatkunden/echeck" },
+    { title: "PV-Planung & Beratung", icon: Sun, href: "/leistungen/privatkunden/pv" },
+    { title: "Energieberatung", icon: TrendingDown, href: "/leistungen/privatkunden/energieberatung" },
+    { title: "Altbau & Modernisierung", icon: Hammer, href: "/leistungen/privatkunden/altbau" },
+    { title: "Überspannungsschutz", icon: Zap, href: "/leistungen/privatkunden/schutz" },
+    { title: "Gartenbeleuchtung", icon: Lightbulb, href: "/leistungen/privatkunden/garten" },
+    { title: "SAT-Anlagen", icon: Zap, href: "/leistungen/privatkunden/sat" },
+    { title: "Netzwerktechnik", icon: Network, href: "/leistungen/privatkunden/netzwerk" },
   ];
 
   const commercialServices = [
-    { title: "Objektbetreuung", icon: Building2, href: "/leistungen/gewerbe#objekt" },
-    { title: "Industrie-Installation", icon: Factory, href: "/leistungen/gewerbe#industrie" },
-    { title: "Reparaturen & Wartung", icon: Wrench, href: "/leistungen/gewerbe#reparatur" },
-    { title: "Beleuchtungsplanung", icon: Lightbulb, href: "/leistungen/gewerbe#beleuchtung" },
-    { title: "Umbau & Modernisierung", icon: Hammer, href: "/leistungen/gewerbe#umbau" },
-    { title: "Wärmepumpen", icon: ThermometerSun, href: "/leistungen/gewerbe#pumpen" },
-    { title: "Steuerungstechnik", icon: Settings, href: "/leistungen/gewerbe#steuerung" },
-    { title: "Netzwerktechnik", icon: Network, href: "/leistungen/gewerbe#netzwerk" },
+    { title: "Objektbetreuung", icon: Building2, href: "/leistungen/gewerbe/objekt" },
+    { title: "Industrie-Installation", icon: Factory, href: "/leistungen/gewerbe/industrie" },
+    { title: "Reparaturen & Wartung", icon: Wrench, href: "/leistungen/gewerbe/reparatur" },
+    { title: "Beleuchtungsplanung", icon: Lightbulb, href: "/leistungen/gewerbe/beleuchtung" },
+    { title: "Umbau & Modernisierung", icon: Hammer, href: "/leistungen/gewerbe/umbau" },
+    { title: "Wärmepumpen", icon: ThermometerSun, href: "/leistungen/gewerbe/pumpen" },
+    { title: "Steuerungstechnik", icon: Settings, href: "/leistungen/gewerbe/steuerung" },
+    { title: "Netzwerktechnik", icon: Network, href: "/leistungen/gewerbe/netzwerk-gewerbe" },
   ];
 
   return (
@@ -65,9 +67,12 @@ export function ServicesOverview() {
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {privateServices.map((service, i) => (
               <StaggerItem key={i}>
-                <Link href={service.href} className="block h-full bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 hover:bg-card/80 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,156,223,0.1)] transition-all duration-300 group">
+                <Link href={service.href} className="flex flex-col h-full bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 hover:bg-card/80 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,156,223,0.1)] transition-all duration-300 group">
                   <service.icon className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="font-heading font-bold text-xl">{service.title}</h3>
+                  <h3 className="font-heading font-bold text-xl mb-3">{service.title}</h3>
+                  <span className="mt-auto inline-flex items-center gap-1.5 text-primary text-sm font-medium">
+                    Mehr erfahren <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
                 </Link>
               </StaggerItem>
             ))}
@@ -95,9 +100,12 @@ export function ServicesOverview() {
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {commercialServices.map((service, i) => (
               <StaggerItem key={i}>
-                <Link href={service.href} className="block h-full bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 hover:bg-card/80 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,156,223,0.1)] transition-all duration-300 group">
+                <Link href={service.href} className="flex flex-col h-full bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 hover:bg-card/80 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,156,223,0.1)] transition-all duration-300 group">
                   <service.icon className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
-                  <h3 className="font-heading font-bold text-xl">{service.title}</h3>
+                  <h3 className="font-heading font-bold text-xl mb-3">{service.title}</h3>
+                  <span className="mt-auto inline-flex items-center gap-1.5 text-primary text-sm font-medium">
+                    Mehr erfahren <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
                 </Link>
               </StaggerItem>
             ))}

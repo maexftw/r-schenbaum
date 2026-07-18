@@ -79,10 +79,10 @@ export function Home() {
               {[
                 "Meisterbetrieb", 
                 "E-Check zertifiziert", 
-                "Festpreis-Angebote", 
                 "Regional aus Dortmund", 
                 "Netzanmeldung inklusive", 
-                "50 Jahre Erfahrung"
+                "50 Jahre Erfahrung",
+                "Schnelle Reaktionszeiten"
               ].map((item, idx) => (
                 <div key={idx} className="flex items-center gap-4 text-muted-foreground whitespace-nowrap text-lg font-medium">
                   <span className="text-primary text-xl font-bold">⚡</span>

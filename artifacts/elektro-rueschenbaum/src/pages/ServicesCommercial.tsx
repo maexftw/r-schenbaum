@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { FadeIn } from "@/components/ui/animations";
-import { CheckCircle2, Phone } from "lucide-react";
+import { CheckCircle2, Phone, ArrowRight } from "lucide-react";
 
 export function ServicesCommercial() {
   const [location] = useLocation();
@@ -18,44 +18,49 @@ export function ServicesCommercial() {
     {
       id: "industrie",
       isTop: true,
-      img: "/img-elektriker.jpg",
+      img: "/img-industrie.jpg",
       title: "Industrie-Installation",
       desc: "Elektroinstallationen für Gewerbe und Industriegebäude. Planung, Ausführung und Dokumentation nach aktuellen Normen.",
       benefits: ["Normgerechte Planung", "Komplettausführung", "Lückenlose Dokumentation"]
     },
     {
       id: "reparatur",
+      img: "/img-elektriker.jpg",
       title: "Reparaturen & Wartung",
       desc: "Schnelle Störungsbehebung und regelmäßige Wartung elektrischer Anlagen — für Gewerbetreibende und Industriebetriebe.",
       benefits: ["Kurze Reaktionszeiten", "Präventive Wartung", "Wartungsverträge verfügbar"]
     },
     {
       id: "beleuchtung",
-      img: "/img-smarthome.jpg",
+      img: "/img-garten.jpg",
       title: "Beleuchtungsplanung",
       desc: "Professionelle Planung und Umsetzung von Beleuchtungskonzepten für Büros, Hallen, Außenanlagen und Verkaufsflächen.",
       benefits: ["Energieeffiziente LED-Systeme", "Lichtplanung nach DIN", "Tageslichtsteuerung"]
     },
     {
       id: "umbau",
+      img: "/img-elektriker.jpg",
       title: "Umbau & Modernisierung",
       desc: "Elektrische Modernisierung bestehender Gewerbeimmobilien — von der Planung bis zur schlüsselfertigen Übergabe.",
       benefits: ["Minimierung von Ausfallzeiten", "Modernisierung im laufenden Betrieb", "VDE-geprüfte Ausführung"]
     },
     {
       id: "pumpen",
+      img: "/img-waermepumpe.jpg",
       title: "Wärmepumpen",
       desc: "Elektrische Anbindung und Steuerung von Wärmepumpenanlagen für Gewerbeobjekte.",
       benefits: ["Bis 75% Energieeinsparung", "Förderberatung", "Wartungsarm"]
     },
     {
       id: "steuerung",
+      img: "/img-industrie.jpg",
       title: "Steuerungstechnik",
       desc: "Automatisierung von Pumpenanlagen, Torlichtschranken, Förderanlagen und Industriesteuerungen.",
       benefits: ["Maßanfertigung", "Industrietauglich", "Fernwartung möglich"]
     },
     {
-      id: "netzwerk",
+      id: "netzwerk-gewerbe",
+      img: "/img-netzwerk.jpg",
       title: "Netzwerktechnik",
       desc: "Strukturierte Netzwerkinfrastruktur für Büros, Hallen und Industriegebäude — Glasfaser und Kupfer.",
       benefits: ["Glasfaser-ready", "Structured Cabling", "Für Büro & Industrie"]
@@ -108,7 +113,7 @@ export function ServicesCommercial() {
               { id: "umbau", label: "Umbau" },
               { id: "pumpen", label: "Wärmepumpen" },
               { id: "steuerung", label: "Steuerungstechnik" },
-              { id: "netzwerk", label: "Netzwerktechnik" },
+              { id: "netzwerk-gewerbe", label: "Netzwerktechnik" },
             ].map((s) => (
               <a 
                 key={s.id} 
@@ -133,23 +138,14 @@ export function ServicesCommercial() {
                   
                   {/* Image Side */}
                   <FadeIn delay={0.1} direction={isEven ? "right" : "left"} className={!isEven ? 'lg:order-2' : ''}>
-                    {service.img ? (
-                      <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] group">
-                        <img 
-                          src={service.img} 
-                          alt={service.title} 
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-tr from-background/80 to-transparent" />
-                      </div>
-                    ) : (
-                      <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-gradient-to-br from-card to-background border border-border flex items-center justify-center group">
-                        <div className="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors duration-500" />
-                        <div className="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500">
-                           <CheckCircle2 className="w-16 h-16" />
-                        </div>
-                      </div>
-                    )}
+                    <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] group">
+                      <img 
+                        src={service.img} 
+                        alt={service.title} 
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-tr from-background/80 to-transparent" />
+                    </div>
                   </FadeIn>
 
                   {/* Text Side */}
@@ -164,7 +160,7 @@ export function ServicesCommercial() {
                       {service.desc}
                     </p>
                     
-                    <ul className="space-y-4">
+                    <ul className="space-y-4 mb-8">
                       {service.benefits.map((benefit, i) => (
                         <li key={i} className="flex items-center gap-3 text-foreground font-medium">
                           <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
@@ -172,6 +168,13 @@ export function ServicesCommercial() {
                         </li>
                       ))}
                     </ul>
+
+                    <Link
+                      href={`/leistungen/gewerbe/${service.id}`}
+                      className="mt-8 inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-semibold hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(0,156,223,0.4)] transition-all"
+                    >
+                      Mehr zu {service.title} <ArrowRight className="w-4 h-4" />
+                    </Link>
                   </FadeIn>
 
                 </div>

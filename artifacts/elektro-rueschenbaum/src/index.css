@@ -53,19 +53,19 @@
   --app-font-sans: 'Inter', sans-serif;
   --app-font-heading: 'Space Grotesk', sans-serif;
   
-  --background: 216 22% 16%;
+  --background: 215 18% 24%;
   --foreground: 0 0% 97%;
-  --border: 216 20% 26%;
-  --input: 216 20% 26%;
+  --border: 215 15% 34%;
+  --input: 215 15% 34%;
   --ring: 198 100% 44%;
   
-  --card: 216 22% 21%;
+  --card: 215 18% 30%;
   --card-foreground: 0 0% 97%;
-  --card-border: 216 20% 28%;
+  --card-border: 215 15% 37%;
   
-  --popover: 216 22% 21%;
+  --popover: 215 18% 30%;
   --popover-foreground: 0 0% 97%;
-  --popover-border: 216 20% 28%;
+  --popover-border: 215 15% 37%;
   
   --primary: 198 100% 44%;
   --primary-foreground: 0 0% 100%;
