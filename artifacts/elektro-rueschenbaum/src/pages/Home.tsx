@@ -56,7 +56,7 @@ export function Home() {
           <div className="max-w-2xl">
             <FadeIn delay={0.05}>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-semibold mb-6">
-                <Award className="w-4 h-4" /> Meisterbetrieb · Dortmund
+                <Award className="w-4 h-4" /> Meisterbetrieb · Dortmund & Umgebung
               </div>
             </FadeIn>
 

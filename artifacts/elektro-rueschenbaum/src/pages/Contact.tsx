@@ -265,10 +265,14 @@ export function Contact() {
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <div className="text-xs text-muted-foreground mb-0.5">Adresse</div>
+                    <div className="text-xs text-muted-foreground mb-0.5">Adresse & Einsatzgebiet</div>
                     <div className="font-medium text-sm text-foreground leading-snug">
-                      Elektrotechnik Rüschenbaum<br />
-                      Dortmund, NRW
+                      Kreistr. 39 · 44267 Dortmund
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                      Dortmund · Schwerte · Lünen<br />
+                      Castrop-Rauxel · Unna · Herne<br />
+                      und weitere Umgebung
                     </div>
                   </div>
                 </div>
