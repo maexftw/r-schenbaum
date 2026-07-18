@@ -584,6 +584,58 @@ export const privateServices: ServiceEntry[] = [
     ],
   },
   {
+    id: "installation",
+    title: "Installationsarbeiten",
+    heroImg: "/img-installation.jpg",
+    tagline: "Komplette Elektroinstallation für Neubau und Altbau-Sanierung — alles aus einer Hand.",
+    description:
+      "Ob Neubau, Anbau oder die Sanierung eines älteren Hauses — eine saubere, normgerechte Elektroinstallation ist die Grundlage für alles andere. Wir übernehmen die komplette Elektroinstallation: von der Planung der Stromkreise über die Kabelverlegung und Leitungsführung bis zur Montage von Steckdosen, Schaltern und Unterverteilungen. Dabei arbeiten wir eng mit Bauleitern und anderen Gewerken zusammen und halten jeden Termin ein — damit Ihre Baustelle nicht wartet.",
+    benefits: [
+      "Neubau-Elektroinstallation nach DIN VDE",
+      "Altbau-Sanierung & stufenweise Modernisierung",
+      "Kabelverlegung & Leitungsführung — sauber und dokumentiert",
+      "Unterverteilungen, Sicherungskästen & FI-Schutzschalter",
+      "Steckdosen, Schalter & Abzweigdosen — vollständig montiert",
+      "Abstimmung mit anderen Gewerken auf Ihrer Baustelle",
+    ],
+    details: [
+      {
+        heading: "Planung & Beratung",
+        text: "Vor dem ersten Kabel besprechen wir mit Ihnen den Stromlaufplan: Welche Räume brauchen wie viele Stromkreise? Wo kommen Steckdosen, Beleuchtungspunkte und Datendosen hin?",
+      },
+      {
+        heading: "Kabelverlegung",
+        text: "Wir verlegen NYM-Leitungen in Leerrohren oder direkt in Wand und Decke — sauber, gerade und nach Schaltplan. Im Altbau nutzen wir Kabelkanäle oder vorhandene Schächte.",
+      },
+      {
+        heading: "Unterverteilung & Absicherung",
+        text: "Montage und Verdrahtung Ihrer Unterverteilung mit Leitungsschutzschaltern, FI-Schutzschaltern und Überspannungsschutz — normgerecht und übersichtlich beschriftet.",
+      },
+      {
+        heading: "Endmontage & Abnahme",
+        text: "Montage aller Steckdosen, Schalter und Abzweigdosen. Abschließende Messung und Prüfung nach DIN VDE 0100-600 mit Übergabedokumentation.",
+      },
+    ],
+    faq: [
+      {
+        q: "Muss ich bei einer Altbau-Sanierung die gesamte Elektrik erneuern?",
+        a: "Nicht zwingend. Wir prüfen den Bestand und empfehlen, was erneuert werden muss und was noch sicher ist — stufenweise Sanierung ist oft die wirtschaftlichste Lösung.",
+      },
+      {
+        q: "Wann sollte ich den Elektriker auf der Baustelle einplanen?",
+        a: "Im Rohbau vor dem Verputzen für die Leitungsverlegung (Rauher Putz), danach zur Endmontage nach dem Feinputz. Wir stimmen uns gerne direkt mit Ihrem Bauleiter ab.",
+      },
+      {
+        q: "Wie viele Steckdosen sind pro Raum sinnvoll?",
+        a: "Wohnzimmer: 8–12, Küche: 6–10 (davon einige für Geräte gesichert), Schlafzimmer: 4–6, Bad: mindestens 2 (feuchtraumgeeignet). Wir beraten Sie individuell.",
+      },
+      {
+        q: "Erhalte ich eine Dokumentation der installierten Leitungen?",
+        a: "Ja. Sie erhalten ein vollständiges Messprüfprotokoll nach DIN VDE 0100-600 sowie auf Wunsch einen Leitungsplan — wichtig für spätere Umbauarbeiten.",
+      },
+    ],
+  },
+  {
     id: "lichtplanung",
     title: "Lichtplanung & Beleuchtung",
     heroImg: "/img-haus.jpg",
