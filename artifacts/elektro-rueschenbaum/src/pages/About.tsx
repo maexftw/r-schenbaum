@@ -1,0 +1,103 @@
+import { Link } from "wouter";
+import { FadeIn, StaggerContainer, StaggerItem, StatCounter } from "@/components/ui/animations";
+import { ReviewCard, reviews } from "@/components/ui/review-card";
+import { ArrowRight, Phone } from "lucide-react";
+
+export function About() {
+  return (
+    <div className="flex flex-col min-h-screen">
+      {/* HEADER */}
+      <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 border-b border-border bg-card/30 overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+        
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <FadeIn>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-sm font-medium mb-6">
+              Über uns
+            </div>
+            <h1 className="text-4xl md:text-6xl font-heading font-bold tracking-tight text-foreground leading-[1.1] mb-6 max-w-3xl">
+              Ihr erfahrener Elektriker aus Dortmund
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl">
+              Herzlich Willkommen bei Elektrotechnik Rüschenbaum, Ihr kompetenter Elektriker in Dortmund.
+              Wir sind Ihr technisch versierter Ansprechpartner mit über 50 Jahren Erfahrung, wenn es um die Planung und Umsetzung der Elektrik im Raum Dortmund geht.
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* STATS SECTION */}
+      <section className="py-20 bg-background relative border-b border-border">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10">
+            <StatCounter value={50} suffix="+" label="Jahre Erfahrung" delay={0.1} />
+            <StatCounter value={13} label="Verschiedene Leistungen" delay={0.3} />
+            <StatCounter value={5} suffix=" Sterne" label="Kundenbewertungen" delay={0.5} />
+          </div>
+        </div>
+      </section>
+
+      {/* STORY / CONTENT SECTION */}
+      <section className="py-24 bg-card/30 relative">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <FadeIn direction="right">
+              <div className="relative aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden border border-border bg-background p-8 flex items-center justify-center">
+                <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/20 blur-[60px] rounded-full" />
+                
+                <div className="relative z-10 text-center">
+                  <h2 className="text-6xl md:text-8xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-br from-primary to-orange-400 opacity-90 drop-shadow-sm">
+                    1974
+                  </h2>
+                  <p className="mt-4 text-xl font-medium text-foreground tracking-widest uppercase">Gegründet</p>
+                </div>
+              </div>
+            </FadeIn>
+
+            <FadeIn direction="left" delay={0.2} className="flex flex-col gap-6">
+              <h2 className="text-3xl md:text-4xl font-heading font-bold">Tradition trifft auf modernste Technik</h2>
+              <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
+                <p>
+                  Als Familienunternehmen in Dortmund verwurzelt, stehen wir für Handwerksqualität, die Generationen überdauert. Wir verstehen, dass Elektrotechnik nicht nur Strom ist – es ist Sicherheit, Komfort und Lebensqualität.
+                </p>
+                <p>
+                  Von der klassischen Altbausanierung bis zum komplexen Smart Home System: Wir bringen das Wissen aus Jahrzehnten mit und kombinieren es mit den Innovationen von morgen. 
+                </p>
+                <p>
+                  Unser Team besteht aus Meistern, Technikern und hochmotivierten Auszubildenden. Gemeinsam sorgen wir dafür, dass bei Ihnen das Licht nicht ausgeht.
+                </p>
+              </div>
+              
+              <div className="mt-6 flex flex-col sm:flex-row gap-4">
+                <Link href="/leistungen" className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] transition-all">
+                  Unsere Leistungen
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* REVIEWS SECTION */}
+      <section className="py-24 bg-background relative border-t border-border overflow-hidden">
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          <FadeIn className="mb-16">
+            <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Kundenstimmen</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl">
+              Das Vertrauen unserer Kunden ist unser größtes Kapital.
+            </p>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {reviews.map((review, i) => (
+              <ReviewCard key={i} review={review} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+      
+    </div>
+  );
+}
