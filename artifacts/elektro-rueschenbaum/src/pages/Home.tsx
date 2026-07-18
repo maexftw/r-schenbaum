@@ -65,7 +65,7 @@ export function Home() {
               {[
                 { value: "50+", label: "Jahre Erfahrung" },
                 { value: "1.200+", label: "Projekte" },
-                { value: "VDE & VdS", label: "zertifiziert" },
+                { value: "seit 1974", label: "Familienunternehmen" },
               ].map(({ value, label }, i) => (
                 <div key={i} className="flex items-center gap-3">
                   {i > 0 && <div className="w-px h-7 bg-border hidden sm:block" />}
@@ -138,7 +138,7 @@ export function Home() {
               { icon: Award,       title: "Meisterbetrieb",              desc: "Geprüfte Qualität & Fachkompetenz" },
               { icon: Clock,       title: "Schneller Einsatz",           desc: "Kurze Reaktionszeiten vor Ort" },
               { icon: Users,       title: "Persönlicher Ansprechpartner",desc: "Ein Ansprechpartner für alles" },
-              { icon: ShieldCheck, title: "VDE & VdS zertifiziert",      desc: "Installation nach neuesten Normen" },
+              { icon: ShieldCheck, title: "Normgerechte Installation",     desc: "Nach aktuellen Vorschriften & Normen" },
             ].map(({ icon: Icon, title, desc }) => (
               <div key={title} className="bg-white rounded-2xl border border-border p-6 flex flex-col items-center text-center gap-3 hover:border-primary/30 hover:shadow-md transition-all duration-300">
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">

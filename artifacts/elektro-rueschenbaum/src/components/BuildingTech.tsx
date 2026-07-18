@@ -110,7 +110,7 @@ function SicherheitCard() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
           </span>
-          <span className="text-white text-xs font-semibold">VdS-zertifiziert</span>
+          <span className="text-white text-xs font-semibold">Geprüfte Sicherheit</span>
         </span>
       </div>
 
@@ -128,12 +128,12 @@ function SicherheitCard() {
           Ihr Haus schützt sich selbst.
         </h3>
         <p className="text-slate-400 text-sm leading-relaxed mb-5">
-          VdS-geprüfte Einbruchmeldeanlagen, HD-Kameras mit Nachtsicht und smarte Zugangskontrolle — für Privathaushalt und Gewerbe.
+          Geprüfte Einbruchmeldeanlagen, HD-Kameras mit Nachtsicht und smarte Zugangskontrolle — für Privathaushalt und Gewerbe.
         </p>
 
         <ul className="space-y-2 mb-6 text-sm">
           {[
-            "Einbruchmeldeanlage (EMA) — VdS-geprüft",
+            "Einbruchmeldeanlage (EMA) — geprüft & zertifiziert",
             "HD- & 4K-Kameras, Nachtsicht innen & außen",
             "24/7 Alarmierung, optional Leitstelle",
           ].map(f => (
@@ -194,13 +194,13 @@ function PVCard() {
           {/* Big claim */}
           <div className="mb-4">
             <div className="text-5xl md:text-6xl font-heading font-black text-white leading-none mb-1">
-              Ø 1.700 <span className="text-3xl text-amber-400">€</span>
+              Bis <span className="text-amber-400">−70 %</span>
             </div>
-            <div className="text-slate-400 text-sm">Ersparnis pro Jahr — typisches Eigenheim mit PV + Speicher</div>
+            <div className="text-slate-400 text-sm">weniger Stromkosten — typisches Eigenheim mit PV + Speicher</div>
           </div>
 
           <h3 className="text-xl md:text-2xl font-heading font-bold text-white mb-3 leading-tight">
-            Strom selbst erzeugen — und fast nichts mehr zahlen.
+            Strom selbst erzeugen — und kaum noch zahlen.
           </h3>
           <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-md">
             PV-Anlage, Batteriespeicher und Wallbox aus einer Hand — geplant, montiert und netzangemeldet. Komplett durch uns.
@@ -228,7 +228,7 @@ function PVCard() {
             { value: "70 %",   sub: "Eigenverbrauch möglich",   icon: Sun,         color: "text-amber-400" },
             { value: "8 – 12", sub: "Jahre Amortisation",       icon: Clock,       color: "text-sky-400" },
             { value: "25 J.",  sub: "Herstellergarantie Panel",  icon: Star,        color: "text-amber-400" },
-            { value: "600 €",  sub: "BAFA-Förderung möglich",    icon: Euro,        color: "text-green-400" },
+            { value: "BAFA",   sub: "Förderung beantragen wir",  icon: Euro,        color: "text-green-400" },
           ].map(({ value, sub, icon: Icon, color }) => (
             <div
               key={sub}
@@ -285,7 +285,7 @@ export function BuildingTech() {
         {/* Bottom trust + wallbox strip */}
         <FadeUp delay={0.15} className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
           {[
-            { icon: Car,         text: "Wallbox-Installation ab 699 €", sub: "inkl. BAFA-Förderberatung", href: "/leistungen/privatkunden/wallbox", cta: "Wallbox anfragen" },
+            { icon: Car,         text: "Wallbox-Installation",         sub: "inkl. BAFA-Förderberatung",         href: "/leistungen/privatkunden/wallbox", cta: "Wallbox anfragen" },
             { icon: TrendingDown, text: "E-Check & Prüfung",             sub: "VDE-Prüfplakette, offizielles Protokoll", href: "/leistungen/privatkunden/echeck",  cta: "E-Check buchen" },
             { icon: Battery,     text: "Zähleranlage modernisieren",    sub: "Smart-Meter-Vorbereitung inklusive",     href: "/leistungen/privatkunden/zaehler", cta: "Mehr erfahren" },
           ].map(({ icon: Icon, text, sub, href, cta }) => (
