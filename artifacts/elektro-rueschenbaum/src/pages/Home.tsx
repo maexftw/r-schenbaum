@@ -1,8 +1,7 @@
 import { Link } from "wouter";
 import { FadeIn, StatCounter } from "@/components/ui/animations";
-import { Phone, ArrowRight, Car, BatteryCharging, MonitorSmartphone, Home as HomeIcon, Building2, Sun, TrendingDown, Leaf, ShieldCheck } from "lucide-react";
+import { Phone, ArrowRight, Home as HomeIcon, Building2, Sun, TrendingDown, Leaf } from "lucide-react";
 import { ElectricalCanvas } from "@/components/ElectricalCanvas";
-import { ServiceCard3D } from "@/components/ServiceCard3D";
 import { BuildingTech } from "@/components/BuildingTech";
 
 export function Home() {
@@ -80,7 +79,8 @@ export function Home() {
                 "Meisterbetrieb", 
                 "E-Check zertifiziert", 
                 "Regional aus Dortmund", 
-                "Netzanmeldung inklusive", 
+                "Netzanmeldung",
+                "Installation nach neuesten Regeln & Technik",
                 "50 Jahre Erfahrung",
                 "Schnelle Reaktionszeiten"
               ].map((item, idx) => (
@@ -91,54 +91,6 @@ export function Home() {
               ))}
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* SECTION 3: SCHWERPUNKTE */}
-      <section className="py-24 relative bg-background">
-        <div className="container mx-auto px-4 md:px-6">
-          <FadeIn className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-heading font-bold mb-4">Unsere Schwerpunkte</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Wir begleiten Sie auf dem Weg in eine unabhängige, elektrische Zukunft.
-            </p>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <FadeIn delay={0.1}>
-              <ServiceCard3D 
-                title="Wallbox-Installation"
-                description="11/22 kW, Lastmanagement und PV-Überschussladen. E-Mobilität professionell installiert."
-                imageSrc="/img-wallbox.jpg"
-                imageAlt="Wallbox E-Auto"
-                icon={Car}
-                badge="Schwerpunkt"
-                href="/leistungen/privatkunden#wallbox"
-              />
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <ServiceCard3D 
-                title="Zählerschrank-Modernisierung"
-                description="Von der Stromverteilung bis zur Kommunikationstechnik: Das Herzstück Ihrer Anlage."
-                imageSrc="/img-zaehler.jpg"
-                imageAlt="Zählerschrank"
-                icon={BatteryCharging}
-                badge="Schwerpunkt"
-                href="/leistungen/privatkunden#zaehler"
-              />
-            </FadeIn>
-            <FadeIn delay={0.3}>
-              <ServiceCard3D 
-                title="Intelligente Gebäudesteuerung"
-                description="Lichtsteuerung, Jalousiensteuerung, Rauchmelder und Türklingel — alles vernetzt, alles im Griff."
-                imageSrc="/img-smarthome.jpg"
-                imageAlt="Smart Home"
-                icon={MonitorSmartphone}
-                badge="Schwerpunkt"
-                href="/leistungen/privatkunden#smarthome"
-              />
-            </FadeIn>
-          </div>
         </div>
       </section>
 
@@ -201,35 +153,34 @@ export function Home() {
       <BuildingTech />
 
       {/* SECTION 5: PARTNER LOGOS */}
-      <section className="py-10 border-b border-border bg-card/30 overflow-hidden relative">
-        <div className="container mx-auto px-4 md:px-6 mb-6 text-center">
-          <p className="text-xs font-heading font-semibold text-muted-foreground uppercase tracking-widest">Unsere Markenpartner</p>
-        </div>
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-card/50 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-card/50 to-transparent z-10 pointer-events-none" />
-        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
-          {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex gap-14 items-center px-8">
-              {[
-                { src: "/brands/hager.svg",       alt: "Hager" },
-                { src: "/brands/busch-jaeger.svg", alt: "Busch-Jäger" },
-                { src: "/brands/telenot.svg",      alt: "TeleNot" },
-                { src: "/brands/siedle.svg",        alt: "Siedle" },
-                { src: "/brands/bega.svg",          alt: "BEGA" },
-                { src: "/brands/eltako.svg",        alt: "Eltako" },
-              ].map((brand, idx) => (
-                <div key={idx} className="flex items-center gap-14">
+      <section className="py-16 border-b border-border bg-card/20">
+        <div className="container mx-auto px-4 md:px-6">
+          <FadeIn className="text-center mb-10">
+            <p className="text-xs font-heading font-semibold text-muted-foreground uppercase tracking-widest mb-2">Unsere Markenpartner</p>
+            <p className="text-sm text-muted-foreground">Wir setzen ausschließlich auf geprüfte Qualitätsprodukte führender Hersteller</p>
+          </FadeIn>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {[
+              { src: "/brands/hager.svg",        alt: "Hager",       desc: "Elektroinstallation" },
+              { src: "/brands/busch-jaeger.svg",  alt: "Busch-Jäger", desc: "Schalter & Systeme" },
+              { src: "/brands/telenot.svg",       alt: "TeleNot",     desc: "Sicherheitstechnik" },
+              { src: "/brands/siedle.svg",         alt: "Siedle",      desc: "Türkommunikation" },
+              { src: "/brands/bega.svg",           alt: "BEGA",        desc: "Lichttechnik" },
+              { src: "/brands/eltako.svg",         alt: "Eltako",      desc: "Gebäudeautomation" },
+            ].map((brand, idx) => (
+              <FadeIn key={idx} delay={idx * 0.05}>
+                <div className="group flex flex-col items-center gap-3 bg-white/95 hover:bg-white rounded-2xl p-5 border border-border/30 hover:border-primary/20 hover:shadow-[0_4px_24px_rgba(0,156,223,0.1)] transition-all duration-300">
                   <img
                     src={brand.src}
                     alt={brand.alt}
-                    className="h-8 md:h-9 w-auto object-contain opacity-50 hover:opacity-90 transition-opacity duration-300 grayscale hover:grayscale-0"
+                    className="h-10 w-auto object-contain"
                     draggable={false}
                   />
-                  <span className="text-primary/40 text-xs select-none">◆</span>
+                  <span className="text-xs text-gray-400 font-medium text-center leading-tight">{brand.desc}</span>
                 </div>
-              ))}
-            </div>
-          ))}
+              </FadeIn>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -310,7 +261,7 @@ export function Home() {
               {[
                 { title: "Anfrage", desc: "Kontaktieren Sie uns telefonisch oder per Formular." },
                 { title: "Vor-Ort-Termin", desc: "Wir kommen zu Ihnen und besichtigen das Projekt." },
-                { title: "Festpreis-Angebot", desc: "Sie erhalten ein transparentes, verbindliches Angebot." },
+                { title: "Transparentes Angebot", desc: "Sie erhalten ein verbindliches Angebot ohne versteckte Kosten." },
                 { title: "Montage & Übergabe", desc: "Fachgerechte Ausführung und sorgfältige Übergabe." }
               ].map((step, i) => (
                 <FadeIn key={i} delay={i * 0.1} className="flex flex-col items-center text-center">
