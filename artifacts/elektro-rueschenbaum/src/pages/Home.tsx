@@ -201,23 +201,31 @@ export function Home() {
       <BuildingTech />
 
       {/* SECTION 5: PARTNER LOGOS */}
-      <section className="py-12 border-b border-border bg-card/20 overflow-hidden relative">
-        <div className="container mx-auto px-4 md:px-6 mb-8 text-center">
-          <h3 className="text-sm font-heading font-bold text-muted-foreground uppercase tracking-widest">Unsere Markenpartner</h3>
+      <section className="py-10 border-b border-border bg-card/30 overflow-hidden relative">
+        <div className="container mx-auto px-4 md:px-6 mb-6 text-center">
+          <p className="text-xs font-heading font-semibold text-muted-foreground uppercase tracking-widest">Unsere Markenpartner</p>
         </div>
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-card/50 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-card/50 to-transparent z-10 pointer-events-none" />
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
           {[...Array(2)].map((_, i) => (
-            <div key={i} className="flex gap-16 items-center px-8">
+            <div key={i} className="flex gap-14 items-center px-8">
               {[
-                "HAGER", "BUSCH-JÄGER", "TELENOT", "SIEDLE", "BEGA", "ELTAKO"
+                { src: "/brands/hager.svg",       alt: "Hager" },
+                { src: "/brands/busch-jaeger.svg", alt: "Busch-Jäger" },
+                { src: "/brands/telenot.svg",      alt: "TeleNot" },
+                { src: "/brands/siedle.svg",        alt: "Siedle" },
+                { src: "/brands/bega.svg",          alt: "BEGA" },
+                { src: "/brands/eltako.svg",        alt: "Eltako" },
               ].map((brand, idx) => (
-                <div key={idx} className="flex items-center gap-16">
-                  <span className="text-xl md:text-2xl font-heading font-bold text-foreground/40 hover:text-foreground transition-colors tracking-wide whitespace-nowrap">
-                    {brand}
-                  </span>
-                  <span className="text-primary text-xs">◆</span>
+                <div key={idx} className="flex items-center gap-14">
+                  <img
+                    src={brand.src}
+                    alt={brand.alt}
+                    className="h-8 md:h-9 w-auto object-contain opacity-50 hover:opacity-90 transition-opacity duration-300 grayscale hover:grayscale-0"
+                    draggable={false}
+                  />
+                  <span className="text-primary/40 text-xs select-none">◆</span>
                 </div>
               ))}
             </div>
@@ -352,9 +360,8 @@ export function Home() {
             <p className="text-muted-foreground text-xl max-w-2xl mx-auto mb-10">
               Rufen Sie uns an. Wir beraten Sie gern persönlich und unverbindlich.
             </p>
-            <a href="tel:023048499" className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-10 py-5 rounded-full text-xl font-bold shadow-[0_0_30px_rgba(0,156,223,0.4)] hover:scale-105 hover:shadow-[0_0_40px_rgba(0,156,223,0.6)] transition-all animate-pulse-ring relative">
-              <span className="relative z-10 flex items-center gap-3"><Phone className="w-6 h-6" /> Jetzt unverbindlich anfragen</span>
-              <div className="absolute inset-0 rounded-full border border-primary animate-[pulse-ring_2s_ease-out_infinite]" />
+            <a href="tel:023048499" className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full text-base font-semibold shadow-[0_0_16px_rgba(0,156,223,0.3)] hover:shadow-[0_0_24px_rgba(0,156,223,0.5)] hover:-translate-y-0.5 transition-all duration-300">
+              <Phone className="w-4 h-4" /> Jetzt unverbindlich anfragen
             </a>
           </FadeIn>
         </div>
