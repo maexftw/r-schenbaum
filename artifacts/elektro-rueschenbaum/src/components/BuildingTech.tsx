@@ -354,7 +354,7 @@ export function BuildingTech({ activeTab = "privat" }: { activeTab?: "privat" | 
 
             {/* Bottom strip */}
             <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
-              {isGewerbe ? [
+              {(isGewerbe ? [
                 { icon: Building2,    text: "Objektbetreuung",       sub: "Rahmenverträge für Hausverwaltungen",          href: "/leistungen/gewerbe/objekt",   cta: "Anfragen" },
                 { icon: Wrench,       text: "Wartung & Reparatur",   sub: "Schnelle Reaktionszeiten, präventiv & reaktiv", href: "/leistungen/gewerbe/reparatur", cta: "Mehr erfahren" },
                 { icon: TrendingDown, text: "E-Check & Prüfung",     sub: "DGUV V3 — Protokoll & Plakette",               href: "/leistungen/gewerbe/echeck",    cta: "E-Check buchen" },
@@ -362,7 +362,7 @@ export function BuildingTech({ activeTab = "privat" }: { activeTab?: "privat" | 
                 { icon: Car,          text: "Wallbox-Installation",      sub: "inkl. persönlicher Förderberatung",              href: "/leistungen/privatkunden/wallbox", cta: "Wallbox anfragen" },
                 { icon: TrendingDown, text: "E-Check & Prüfung",         sub: "VDE-Prüfplakette, offizielles Protokoll",        href: "/leistungen/privatkunden/echeck",  cta: "E-Check buchen" },
                 { icon: Battery,      text: "Zähleranlage modernisieren", sub: "Smart-Meter-Vorbereitung inklusive",             href: "/leistungen/privatkunden/zaehler", cta: "Mehr erfahren" },
-              ].map(({ icon: Icon, text, sub, href, cta }) => (
+              ]).map(({ icon: Icon, text, sub, href, cta }) => (
                 <Link key={text} href={href} className="group flex items-center gap-4 bg-white/4 border border-white/10 rounded-2xl px-5 py-4 hover:bg-white/8 hover:border-white/20 transition-all">
                   <div className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/20 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-primary" />
