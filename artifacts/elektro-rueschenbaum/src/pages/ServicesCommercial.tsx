@@ -74,7 +74,7 @@ export function ServicesCommercial() {
     },
     {
       id: "baustrom",
-      img: "/img-industrie.jpg",
+      img: "/img-zaehler.jpg",
       title: "Baustromverteiler",
       desc: "Normgerechte Baustromversorgung für Neu- und Umbauvorhaben — Installation, Abnahme und Bereitstellung von Baustromverteilern mit CEE-Steckdosen.",
       benefits: ["CEE-Steckdosen (16A/32A/63A)", "Normgerechte Abnahme nach DIN VDE", "Anschluss durch Fachbetrieb"]
