@@ -85,6 +85,54 @@ export function About() {
         </div>
       </section>
 
+      {/* TEAM SECTION */}
+      <section className="py-24 bg-background border-t border-border">
+        <div className="container mx-auto px-4 md:px-6">
+          <FadeIn className="mb-14">
+            <p className="text-primary font-semibold text-sm uppercase tracking-widest mb-3">Ihre Ansprechpartner</p>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold">Das Team hinter Rüschenbaum</h2>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl">
+            {/* Michael Giesenkirchen */}
+            <FadeIn delay={0.1}>
+              <div className="bg-card border border-border rounded-3xl overflow-hidden group hover:border-primary/30 hover:shadow-[0_8px_32px_rgba(0,156,223,0.08)] transition-all duration-300">
+                <div className="h-52 bg-gradient-to-br from-primary/10 via-sky-100/60 to-slate-100 flex items-center justify-center">
+                  <div className="w-24 h-24 rounded-full bg-primary/15 border-2 border-primary/20 flex items-center justify-center">
+                    <span className="text-3xl font-heading font-bold text-primary">MG</span>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-heading font-bold text-foreground mb-1">Michael Giesenkirchen</h3>
+                  <p className="text-primary text-sm font-semibold mb-3">Inhaber · Geschäftsführer · Meister</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    Elektrotechnikermeister mit über 25 Jahren Erfahrung. Ihr persönlicher Ansprechpartner für alle technischen Fragen rund um Ihr Projekt.
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Frau Voß */}
+            <FadeIn delay={0.2}>
+              <div className="bg-card border border-border rounded-3xl overflow-hidden group hover:border-primary/30 hover:shadow-[0_8px_32px_rgba(0,156,223,0.08)] transition-all duration-300">
+                <div className="h-52 bg-gradient-to-br from-sky-50 via-primary/5 to-slate-100 flex items-center justify-center">
+                  <div className="w-24 h-24 rounded-full bg-primary/15 border-2 border-primary/20 flex items-center justify-center">
+                    <span className="text-3xl font-heading font-bold text-primary">V</span>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-xl font-heading font-bold text-foreground mb-1">Frau Voß</h3>
+                  <p className="text-primary text-sm font-semibold mb-3">Ansprechpartnerin im Büro</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    Erste Anlaufstelle für Terminvereinbarungen, Angebote und alle organisatorischen Anliegen. Freundlich, zuverlässig und immer erreichbar.
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
       {/* REVIEWS SECTION */}
       <section className="py-24 bg-background relative border-t border-border overflow-hidden">
         <div className="container mx-auto px-4 md:px-6 relative z-10">
