@@ -28,7 +28,7 @@ export function Careers() {
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/img-elektriker.jpg')" }}
+          style={{ backgroundImage: "url('/img-karriere-hero.jpg')" }}
         />
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-900/25" />
 
