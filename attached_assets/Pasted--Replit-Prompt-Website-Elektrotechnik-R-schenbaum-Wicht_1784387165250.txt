@@ -1,0 +1,76 @@
+# Replit-Prompt: Website Elektrotechnik Rüschenbaum
+
+**Wichtig, bevor du den Prompt abschickst:** Hänge in Replit dein **Logo als Datei an** (PNG mit transparentem Hintergrund) – der Agent soll die Farben daraus ziehen. Wenn du schon Fotos hast (Team, PV-Montage, Wallbox, Zählerschrank), häng die auch gleich mit an.
+
+---
+
+## Den folgenden Text in Replit Agent einfügen:
+
+Erstelle eine moderne, mehrseitige Marketing-Website für "Elektrotechnik Rüschenbaum", einen Elektro-Meisterbetrieb aus Dortmund (Inh. Michael Giesenkirchen, Kreisstr. 39, 44267 Dortmund, Tel. 02304/8499, E-Mail m.giesenkirchen@elektro-rueschenbaum.de). Sprache der Website: Deutsch, Kunden werden gesiezt.
+
+TECHNIK
+- Statische Website mit HTML, CSS und Vanilla-JavaScript (kein schweres Framework), plus ein kleiner Node/Express-Backend-Endpoint für das Kontaktformular.
+- Mobile-first, responsiv, schnelle Ladezeiten, sauberes semantisches HTML, SEO-Grundlagen (Title/Meta-Description pro Seite, sprechende Überschriften mit "Elektriker Dortmund", "Wallbox Dortmund", "Photovoltaik Dortmund" usw., Open-Graph-Tags, sitemap.xml).
+- Alle Animationen müssen prefers-reduced-motion respektieren.
+
+DESIGN — HELL UND ZUM LOGO PASSEND
+- Ich habe das Firmenlogo angehängt. Analysiere die Logofarben und baue daraus das komplette Farbschema: Logofarben als Akzent- und CTA-Farben, dazu ein helles, modernes Grunddesign (weißer/heller Hintergrund, viel Weißraum, dezente helle Grautöne für Abschnitte, dunkle gut lesbare Schrift).
+- Das Logo prominent oben links in der Navigation (Sticky-Header, beim Scrollen leicht verkleinert mit Blur-Hintergrund) und im Footer.
+- Typografie: eine markante moderne Display-Schrift für Überschriften, eine gut lesbare Sans für Fließtext (Google Fonts). Definiere alle Farben als CSS-Variablen in :root, damit sie zentral änderbar sind.
+- Trotz hellem Design soll die Seite einen WOW-Effekt haben und thematisch nach "Strom/Energie" aussehen – Effekte siehe unten. Leuchteffekte in der Logo-Akzentfarbe statt greller Neonfarben.
+
+SEITEN
+1. index.html (Startseite)
+2. leistungen.html (alle Leistungen im Detail)
+3. kontakt.html (Anfrageformular)
+
+STARTSEITE — AUFBAU UND EFFEKTE
+- Kurzes "Einschalt"-Intro beim ersten Laden (max. 2 Sekunden, per Klick überspringbar): Der Firmenname flackert kurz wie eine Leuchtröhre auf, dann blendet die Seite hell auf. Auf hellem Design z. B. als weißer Screen mit aufleuchtender Akzentlinie.
+- Hero: großflächig, mit dezent animiertem Energie-Hintergrund (Canvas mit einem feinen Netz aus Linien und leuchtenden Knotenpunkten in den Logofarben, gelegentlich ein kleiner Blitz-Impuls – auf hellem Grund subtil, nicht dunkel/düster). Große Headline mit einem leuchtenden Schlüsselwort, Subline, zwei Buttons ("Kostenlos beraten lassen" → kontakt.html, "Ersparnis berechnen" → Rechner-Sektion). Darunter animiert hochzählende Kennzahlen: 50+ Jahre Erfahrung, 1.200+ Projekte, 4,9★ Google, 24h Rückmeldung. Beim Scrollen zoomt/faded der Hero-Inhalt leicht weg (Parallax).
+- Laufende Vertrauensleiste (Marquee): Meisterbetrieb · E-Check zertifiziert · Creditreform-Mitglied · Festpreis-Angebote · Regional aus Dortmund · Netzanmeldung inklusive.
+- Scrollytelling-Sektion "Der Weg des Stroms": Sticky-Sektion, in der beim Scrollen eine leuchtende Linie als SVG-Animation von PV-Modulen über Wechselrichter und Zählerschrank bis zur Wallbox mit E-Auto "fließt" (stroke-dashoffset an Scrollposition gekoppelt). Vier Stationen mit kurzen Texten, die nacheinander eingeblendet werden.
+- Sektion "Unsere Schwerpunkte": drei große Karten mit 3D-Tilt-Effekt bei Mausbewegung: (1) Photovoltaik & Wechselrichter, (2) Wallbox-Installation (11/22 kW, Lastmanagement, PV-Überschussladen), (3) Zählerschrank-Modernisierung. Jede Karte verlinkt auf den passenden Anker der Leistungsseite.
+- Sektion "Alle Leistungen": kompaktes Karten-Grid mit 6 Leistungen als Vorschau + Button "Alle 13 Leistungen ansehen" → leistungen.html.
+- Galerie "Einblicke": Bilderraster mit Hover-Zoom. Nutze die angehängten Fotos; wo keine vorhanden sind, klar beschriftete Platzhalter ("Ihr Foto: PV-Montage" usw.).
+- Rechner-Sektion: zwei Teaser-Karten, die jeweils ein Modal (dialog-Element) öffnen — die Rechner sind bewusst NICHT prominent auf der Seite, sondern hinter einem Klick:
+  a) Wallbox-Rechner: Slider Fahrleistung (5.000–40.000 km/Jahr), Auswahl Ladestrom (Netzstrom 0,35 €/kWh / Mix mit PV 0,22 / eigene PV 0,10), Auswahl 11/22 kW. Ergebnis: jährliche Ersparnis gegenüber Benziner (Annahme: E-Auto 18 kWh/100 km, Benziner 7 l/100 km bei 1,75 €/l) und Ladezeit für 60-kWh-Akku. Hinweistext "unverbindliche Schätzung".
+  b) PV-Planer: Slider Dachfläche (15–120 m²), Auswahl Ausrichtung (Süd Faktor 1,0 / Ost-West 0,85 / Nord 0,62), Auswahl mit/ohne Speicher (Eigenverbrauch 60 % / 30 %). Ergebnis: kWp (Fläche/5), Jahresertrag (kWp × 950 kWh × Faktor), jährliche Ersparnis (Eigenverbrauch × 0,35 € + Einspeisung × 0,08 €), CO₂-Einsparung (0,4 kg/kWh). Hinweistext mit Annahmen.
+  Beide Modals haben einen Button "Ergebnis in Anfrage übernehmen", der zu kontakt.html führt und Anliegen + Rechenergebnis als URL-Parameter übergibt.
+- Ablauf in 4 Schritten: Anfrage → Vor-Ort-Termin → Festpreis-Angebot → Montage & Übergabe.
+- Kundenstimmen: drei 5-Sterne-Google-Bewertungen (Stefan G.: "Der Monteur hat einwandfrei gearbeitet, war sehr sachkundig und umsichtig…", Ines E.: "Sehr zuverlässige und kundenorientierte Firma…", Tina K.: "Sehr kompetente und herzliche Hilfe…").
+- Abschluss-CTA-Banner → kontakt.html.
+- Überall dezente Scroll-Reveal-Animationen (IntersectionObserver). Auf Buttons ein feiner Glanz-/Funkeneffekt in der Akzentfarbe. Schwebende Buttons unten rechts: Anruf (tel:023048499, mit Puls-Animation) und Anfrage.
+
+LEISTUNGSSEITE (leistungen.html)
+- Seitenkopf + horizontale, sticky Sprungleiste mit Chips zu allen 13 Leistungen.
+- 13 Detail-Blöcke im abwechselnden Bild-Text-Layout, jeder mit Anker-ID, kurzem Text, drei Vorteils-Punkten und eigenem CTA-Button zum Kontaktformular (Anliegen als URL-Parameter): PV-Anlagen (#pv), Wallbox-Anlagen (#wallbox), Zähleranlagen (#zaehler), E-Check (#echeck), Smart Home (#smarthome), Intelligente Fußboden-Speicherheizung (#heizung), Altbausanierung (#altbau), Wärmepumpen (#pumpen), Überspannungsschutz (#schutz), Netzwerktechnik (#netzwerk), SAT-Anlagen (#sat), Steuerungstechnik (#steuerung), Gartenbeleuchtung (#garten). Die ersten drei als "Schwerpunkt" markiert.
+
+KONTAKTSEITE (kontakt.html)
+- Mehrstufiges Anfrageformular in 3 Schritten mit Fortschrittsbalken: (1) Anliegen wählen (Photovoltaik / Wallbox / Zählerschrank / Etwas anderes als große klickbare Karten), (2) PLZ, Zeitrahmen (4 Optionen), Freitextnachricht, (3) Name*, Telefon*, E-Mail, Datenschutz-Checkbox*. URL-Parameter "anliegen" und "info" werden automatisch vorausgefüllt.
+- Das Formular sendet per fetch() an den Express-Endpoint /api/anfrage, der die Anfrage per E-Mail an m.giesenkirchen@elektro-rueschenbaum.de schickt (nutze einen E-Mail-Service über Umgebungsvariablen, z. B. SMTP/Resend, mit Anleitung zur Einrichtung) und zusätzlich in einer Datei/Datenbank protokolliert. Erfolgs-Screen nach dem Absenden, Fehlermeldung bei Serverfehler.
+- Rechts daneben: Telefon-Karte (02304/8499, Mo–Fr 8:00–16:30), Adresse, E-Mail, Platzhalter für Google-Maps-Einbindung.
+- Spam-Schutz: Honeypot-Feld und einfaches Rate-Limiting im Backend.
+
+FOOTER (alle Seiten)
+- Logo, Adresse, Seitenlinks, Kontakt, Impressum/Datenschutz/Karriere (Platzhalter-Links), Zeile "Meisterbetrieb · Dortmund".
+
+QUALITÄT
+- Sichtbarer Tastatur-Fokus, ausreichende Kontraste (WCAG AA), Alt-Texte, keine Layout-Sprünge beim Laden. Teste die Seite auf Mobilgeräte-Breite (375 px) und Desktop.
+
+---
+
+## Nach dem ersten Ergebnis in Replit nachsteuern
+
+Der Agent trifft nicht alles beim ersten Mal. Typische Nachbesserungen, die du einfach als Folgeprompt schickst:
+
+- "Die Akzentfarbe weicht vom Logo ab – nutze exakt die Farbe #XXXXXX aus dem Logo."
+- "Der Energie-Hintergrund im Hero ist zu aufdringlich/zu schwach – mach ihn dezenter/kräftiger."
+- "Die Scrollytelling-Sektion ruckelt auf dem Handy – optimiere die Performance."
+- "Ersetze die Bild-Platzhalter durch die angehängten Fotos."
+- "Richte den E-Mail-Versand ein" (dafür brauchst du Zugangsdaten deines Mail-Anbieters oder einen kostenlosen Resend-Account).
+
+## Was du selbst noch klären musst (nicht vom Agent lösbar)
+
+- Impressum und Datenschutzerklärung von der alten Seite übernehmen bzw. aktualisieren (Formular + ggf. Google Maps müssen in der Datenschutzerklärung stehen).
+- Fotos von echten Baustellen und dem Team machen (lassen) – wichtigster Hebel für Vertrauen.
+- Beim Livegang: Domain elektrotechnik-rueschenbaum.de auf das neue Hosting umziehen und Weiterleitungen von den alten URLs (/leistungen/, /kontakt/, /ueber-uns/) einrichten, damit die Google-Rankings erhalten bleiben.
