@@ -47,15 +47,15 @@ export function About() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <FadeIn direction="right">
-              <div className="relative aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden border border-border bg-background p-8 flex items-center justify-center">
-                <div className="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none" />
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/20 blur-[60px] rounded-full" />
-                
-                <div className="relative z-10 text-center">
-                  <h2 className="text-6xl md:text-8xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-br from-primary to-sky-300 opacity-90 drop-shadow-sm">
-                    1974
-                  </h2>
-                  <p className="mt-4 text-xl font-medium text-foreground tracking-widest uppercase">Gegründet</p>
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
+                <img
+                  src="/img-ueber-uns.jpg"
+                  alt="Elektrotechnik Rüschenbaum — Über uns"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent" />
+                <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-sm font-semibold">
+                  Familienunternehmen seit 1974
                 </div>
               </div>
             </FadeIn>
