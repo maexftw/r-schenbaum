@@ -76,13 +76,13 @@ export function Home() {
             </FadeIn>
 
             <FadeIn delay={0.3} className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="tel:023048499"
+              <Link
+                href="/kontakt"
                 className="group flex items-center justify-center gap-2 bg-primary text-white px-8 py-4 rounded-full font-bold shadow-[0_4px_24px_rgba(0,156,223,0.35)] hover:shadow-[0_4px_32px_rgba(0,156,223,0.55)] hover:-translate-y-0.5 transition-all duration-300"
               >
-                <Phone className="w-5 h-5" />
-                Jetzt kostenlos anrufen
-              </a>
+                <ArrowRight className="w-5 h-5" />
+                Jetzt anfragen
+              </Link>
               <Link
                 href="/leistungen"
                 className="group flex items-center justify-center gap-2 bg-white border border-border text-foreground px-8 py-4 rounded-full font-bold hover:border-primary/40 hover:shadow-md transition-all duration-300"
@@ -244,9 +244,9 @@ export function Home() {
             </FadeIn>
 
             <FadeIn delay={0.2} className="flex gap-4">
-              <a href="tel:023048499" className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full font-bold shadow-[0_4px_20px_rgba(0,156,223,0.3)] hover:shadow-[0_4px_28px_rgba(0,156,223,0.5)] hover:-translate-y-0.5 transition-all">
-                <Phone className="w-4 h-4" /> Jetzt beraten lassen
-              </a>
+              <Link href="/kontakt" className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full font-bold shadow-[0_4px_20px_rgba(0,156,223,0.3)] hover:shadow-[0_4px_28px_rgba(0,156,223,0.5)] hover:-translate-y-0.5 transition-all">
+                <ArrowRight className="w-4 h-4" /> Jetzt anfragen
+              </Link>
               <Link href="/leistungen/privatkunden/pv" className="inline-flex items-center gap-2 bg-white border border-border px-7 py-3.5 rounded-full font-bold hover:border-primary/40 transition-all">
                 PV & Energie <ArrowRight className="w-4 h-4" />
               </Link>
@@ -397,15 +397,23 @@ export function Home() {
               Bereit für Ihr Projekt?
             </h2>
             <p className="text-blue-100 text-xl max-w-2xl mx-auto mb-10">
-              Rufen Sie uns an — kostenlose Beratung, schneller Termin.
+              Kostenlose Beratung — wir melden uns innerhalb von 24 Stunden.
             </p>
-            <a
-              href="tel:023048499"
-              className="inline-flex items-center gap-3 bg-white text-primary px-10 py-5 rounded-full text-xl font-bold shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)] hover:-translate-y-1 transition-all duration-300"
-            >
-              <Phone className="w-6 h-6" />
-              02304 / 8499
-            </a>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/kontakt"
+                className="inline-flex items-center gap-3 bg-white text-primary px-10 py-5 rounded-full text-xl font-bold shadow-[0_8px_32px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)] hover:-translate-y-1 transition-all duration-300"
+              >
+                <ArrowRight className="w-6 h-6" />
+                Jetzt anfragen
+              </Link>
+              <a
+                href="tel:023048499"
+                className="inline-flex items-center gap-2 text-blue-100 hover:text-white transition-colors text-lg font-medium"
+              >
+                <Phone className="w-5 h-5" /> 02304 / 8499
+              </a>
+            </div>
           </FadeIn>
         </div>
       </section>

@@ -13,6 +13,7 @@ import { ServiceDetailPrivate, ServiceDetailCommercial } from '@/pages/ServiceDe
 import { About } from './pages/About';
 import { Careers } from './pages/Careers';
 import { Legal } from './pages/Legal';
+import { Contact } from './pages/Contact';
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ function Router() {
         <Route path="/ueber-uns" component={About} />
         <Route path="/karriere" component={Careers} />
         <Route path="/impressum" component={Legal} />
+        <Route path="/kontakt" component={Contact} />
         <Route component={NotFound} />
       </Switch>
     </SharedLayout>

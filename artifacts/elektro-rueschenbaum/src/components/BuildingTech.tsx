@@ -301,12 +301,12 @@ export function BuildingTech() {
                 {theme.cta}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <a
-                href="tel:023048499"
+              <Link
+                href="/kontakt"
                 className="inline-flex items-center gap-2 border border-white/20 text-slate-300 hover:text-white hover:border-white/40 px-6 py-3 rounded-full text-sm font-semibold transition-all"
               >
-                <Phone className="w-4 h-4" /> Kostenlos beraten
-              </a>
+                <ArrowRight className="w-4 h-4" /> Jetzt anfragen
+              </Link>
             </div>
           </motion.div>
 

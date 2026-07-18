@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { motion, useScroll, AnimatePresence } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 import {
-  Phone, Menu, X, ChevronDown, Building2, Home as HomeIcon, LayoutGrid,
+  Phone, Mail, Menu, X, ChevronDown, Building2, Home as HomeIcon, LayoutGrid,
   Car, Sun, Wifi, ShieldCheck, ClipboardCheck, Zap,
   BriefcaseBusiness, Factory, Lightbulb, WrenchIcon, Network
 } from "lucide-react";
@@ -193,6 +193,11 @@ export function Navbar() {
             Karriere
             {location === "/karriere" && <motion.div layoutId="nav-bar" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full" />}
           </Link>
+
+          <Link href="/kontakt" className={`${navLink} ${activeColor("/kontakt")}`}>
+            Kontakt
+            {location === "/kontakt" && <motion.div layoutId="nav-bar" className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full" />}
+          </Link>
         </nav>
 
         {/* ── CTA + Mobile Toggle ── */}
@@ -262,13 +267,14 @@ export function Navbar() {
 
               <Link href="/ueber-uns" className="text-lg font-heading font-semibold py-2 border-b border-border/50 text-foreground">Über uns</Link>
               <Link href="/karriere" className="text-lg font-heading font-semibold py-2 border-b border-border/50 text-foreground">Karriere</Link>
+              <Link href="/kontakt" className="text-lg font-heading font-semibold py-2 border-b border-border/50 text-foreground">Kontakt</Link>
 
-              <a
-                href="tel:023048499"
+              <Link
+                href="/kontakt"
                 className="mt-4 flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-full font-bold shadow-[0_4px_16px_rgba(0,156,223,0.35)]"
               >
-                <Phone className="w-5 h-5" /> 02304 / 8499
-              </a>
+                <Mail className="w-5 h-5" /> Jetzt anfragen
+              </Link>
             </nav>
           </motion.div>
         )}
