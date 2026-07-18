@@ -47,7 +47,7 @@ export function About() {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/20 blur-[60px] rounded-full" />
                 
                 <div className="relative z-10 text-center">
-                  <h2 className="text-6xl md:text-8xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-br from-primary to-orange-400 opacity-90 drop-shadow-sm">
+                  <h2 className="text-6xl md:text-8xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-br from-primary to-sky-300 opacity-90 drop-shadow-sm">
                     1974
                   </h2>
                   <p className="mt-4 text-xl font-medium text-foreground tracking-widest uppercase">Gegründet</p>
@@ -70,7 +70,7 @@ export function About() {
               </div>
               
               <div className="mt-6 flex flex-col sm:flex-row gap-4">
-                <Link href="/leistungen" className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] transition-all">
+                <Link href="/leistungen" className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,156,223,0.3)] hover:shadow-[0_0_30px_rgba(0,156,223,0.5)] transition-all">
                   Unsere Leistungen
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>

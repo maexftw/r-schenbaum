@@ -116,7 +116,7 @@ export function CalcModal({ type, onClose }: CalcModalProps) {
             </div>
 
             <div className="mt-6">
-              <a href="tel:023048499" className="block w-full py-4 bg-primary text-primary-foreground text-center rounded-xl font-bold hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] transition-shadow">
+              <a href="tel:023048499" className="block w-full py-4 bg-primary text-primary-foreground text-center rounded-xl font-bold hover:shadow-[0_0_20px_rgba(0,156,223,0.4)] transition-shadow">
                 Jetzt unverbindlich anfragen
               </a>
             </div>
@@ -203,7 +203,7 @@ export function CalcModal({ type, onClose }: CalcModalProps) {
             </div>
 
             <div className="mt-6">
-              <a href="tel:023048499" className="block w-full py-4 bg-primary text-primary-foreground text-center rounded-xl font-bold hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] transition-shadow">
+              <a href="tel:023048499" className="block w-full py-4 bg-primary text-primary-foreground text-center rounded-xl font-bold hover:shadow-[0_0_20px_rgba(0,156,223,0.4)] transition-shadow">
                 Kostenlose PV-Beratung anfordern
               </a>
             </div>

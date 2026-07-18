@@ -43,25 +43,25 @@ export function EnergyPath() {
             <path
               d="M 50 100 Q 200 100, 316 100 T 583 100 T 850 100"
               fill="none"
-              stroke="rgba(245, 158, 11, 0.1)"
+              stroke="rgba(0, 156, 223, 0.1)"
               strokeWidth="4"
             />
             <motion.path
               ref={pathRef}
               d="M 50 100 Q 200 100, 316 100 T 583 100 T 850 100"
               fill="none"
-              stroke="rgba(245, 158, 11, 1)"
+              stroke="rgba(0, 156, 223, 1)"
               strokeWidth="4"
               strokeDasharray={pathLength}
               style={{ strokeDashoffset: useTransform(pathProgress, p => p * pathLength) }}
-              className="drop-shadow-[0_0_10px_rgba(245,158,11,0.8)]"
+              className="drop-shadow-[0_0_10px_rgba(0,156,223,0.8)]"
             />
           </svg>
 
           {/* Stations */}
           <div className="absolute inset-0 flex justify-between items-center px-[5%] w-full h-full">
             <motion.div style={{ opacity: op1 }} className="flex flex-col items-center relative z-10 w-32 -mt-8">
-              <div className="w-16 h-16 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(245,158,11,0.3)] text-primary">
+              <div className="w-16 h-16 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(0,156,223,0.3)] text-primary">
                 <Sun className="w-8 h-8" />
               </div>
               <h3 className="font-heading font-bold text-center">PV-Module</h3>
@@ -69,7 +69,7 @@ export function EnergyPath() {
             </motion.div>
 
             <motion.div style={{ opacity: op2 }} className="flex flex-col items-center relative z-10 w-32 -mt-8">
-              <div className="w-16 h-16 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(245,158,11,0.3)] text-primary">
+              <div className="w-16 h-16 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(0,156,223,0.3)] text-primary">
                 <Zap className="w-8 h-8" />
               </div>
               <h3 className="font-heading font-bold text-center">Wechselrichter</h3>
@@ -77,7 +77,7 @@ export function EnergyPath() {
             </motion.div>
 
             <motion.div style={{ opacity: op3 }} className="flex flex-col items-center relative z-10 w-32 -mt-8">
-              <div className="w-16 h-16 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(245,158,11,0.3)] text-primary">
+              <div className="w-16 h-16 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(0,156,223,0.3)] text-primary">
                 <BatteryCharging className="w-8 h-8" />
               </div>
               <h3 className="font-heading font-bold text-center">Zählerschrank</h3>
@@ -85,7 +85,7 @@ export function EnergyPath() {
             </motion.div>
 
             <motion.div style={{ opacity: op4 }} className="flex flex-col items-center relative z-10 w-32 -mt-8">
-              <div className="w-16 h-16 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(245,158,11,0.3)] text-primary">
+              <div className="w-16 h-16 rounded-full bg-background border-2 border-primary flex items-center justify-center mb-4 shadow-[0_0_20px_rgba(0,156,223,0.3)] text-primary">
                 <Car className="w-8 h-8" />
               </div>
               <h3 className="font-heading font-bold text-center">Wallbox</h3>

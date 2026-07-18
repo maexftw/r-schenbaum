@@ -65,7 +65,7 @@ export function ServicesOverview() {
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {privateServices.map((service, i) => (
               <StaggerItem key={i}>
-                <Link href={service.href} className="block h-full bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 hover:bg-card/80 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(245,158,11,0.1)] transition-all duration-300 group">
+                <Link href={service.href} className="block h-full bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 hover:bg-card/80 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,156,223,0.1)] transition-all duration-300 group">
                   <service.icon className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="font-heading font-bold text-xl">{service.title}</h3>
                 </Link>
@@ -74,7 +74,7 @@ export function ServicesOverview() {
           </StaggerContainer>
 
           <FadeIn>
-            <Link href="/leistungen/privatkunden" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:-translate-y-1 transition-all group">
+            <Link href="/leistungen/privatkunden" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-[0_0_20px_rgba(0,156,223,0.4)] hover:-translate-y-1 transition-all group">
               Alle Privatkunden-Leistungen
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
@@ -95,7 +95,7 @@ export function ServicesOverview() {
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {commercialServices.map((service, i) => (
               <StaggerItem key={i}>
-                <Link href={service.href} className="block h-full bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 hover:bg-card/80 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(245,158,11,0.1)] transition-all duration-300 group">
+                <Link href={service.href} className="block h-full bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-primary/50 hover:bg-card/80 hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(0,156,223,0.1)] transition-all duration-300 group">
                   <service.icon className="w-12 h-12 text-primary mb-4 group-hover:scale-110 transition-transform" />
                   <h3 className="font-heading font-bold text-xl">{service.title}</h3>
                 </Link>
@@ -104,7 +104,7 @@ export function ServicesOverview() {
           </StaggerContainer>
 
           <FadeIn>
-            <Link href="/leistungen/gewerbe" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:-translate-y-1 transition-all group">
+            <Link href="/leistungen/gewerbe" className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-[0_0_20px_rgba(0,156,223,0.4)] hover:-translate-y-1 transition-all group">
               Alle Gewerbe-Leistungen
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>

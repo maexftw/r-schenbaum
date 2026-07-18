@@ -45,7 +45,7 @@ export function Careers() {
               Elektrotechnik Rüschenbaum ist ein wachsender Meisterbetrieb in Dortmund. Wir suchen Verstärkung — ob Fachkraft oder Quereinsteiger.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="tel:023048499" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:-translate-y-1 transition-all duration-300">
+              <a href="tel:023048499" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,156,223,0.3)] hover:shadow-[0_0_30px_rgba(0,156,223,0.5)] hover:-translate-y-1 transition-all duration-300">
                 <Phone className="w-5 h-5" />
                 Direkt anrufen
               </a>
@@ -305,7 +305,7 @@ export function Careers() {
                 <div className="pt-4">
                   <button 
                     type="submit"
-                    className="w-full bg-primary text-primary-foreground font-bold text-lg py-4 rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.2)] hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:-translate-y-1 transition-all duration-300"
+                    className="w-full bg-primary text-primary-foreground font-bold text-lg py-4 rounded-xl shadow-[0_0_20px_rgba(0,156,223,0.2)] hover:shadow-[0_0_30px_rgba(0,156,223,0.4)] hover:-translate-y-1 transition-all duration-300"
                   >
                     Bewerbung senden
                   </button>

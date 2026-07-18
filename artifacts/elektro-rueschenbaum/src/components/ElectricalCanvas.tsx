@@ -52,7 +52,7 @@ export function ElectricalCanvas() {
 
         ctx.beginPath();
         ctx.arc(node.x, node.y, 2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.6)';
+        ctx.fillStyle = 'rgba(0, 156, 223, 0.6)';
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
@@ -65,7 +65,7 @@ export function ElectricalCanvas() {
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
             ctx.lineTo(node2.x, node2.y);
-            ctx.strokeStyle = `rgba(245, 158, 11, ${0.15 * (1 - dist / connectionDistance)})`;
+            ctx.strokeStyle = `rgba(0, 156, 223, ${0.15 * (1 - dist / connectionDistance)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -99,7 +99,7 @@ export function ElectricalCanvas() {
         const midY = (l.n1.y + l.n2.y) / 2 + (Math.random() - 0.5) * 20;
         ctx.lineTo(midX, midY);
         ctx.lineTo(l.n2.x, l.n2.y);
-        ctx.strokeStyle = `rgba(245, 158, 11, ${l.life})`;
+        ctx.strokeStyle = `rgba(0, 156, 223, ${l.life})`;
         ctx.lineWidth = 2;
         ctx.stroke();
         l.life -= 0.05; // Fade out

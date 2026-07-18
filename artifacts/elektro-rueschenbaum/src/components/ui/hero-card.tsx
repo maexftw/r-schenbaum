@@ -48,7 +48,7 @@ export function Hero3DCard() {
           rotateX,
           rotateY,
         }}
-        className="transform-style-3d w-full aspect-square md:aspect-[4/3] rounded-3xl relative flex items-center justify-center border border-primary/20 bg-card/40 backdrop-blur-sm shadow-[0_0_50px_rgba(245,158,11,0.1)] group"
+        className="transform-style-3d w-full aspect-square md:aspect-[4/3] rounded-3xl relative flex items-center justify-center border border-primary/20 bg-card/40 backdrop-blur-sm shadow-[0_0_50px_rgba(0,156,223,0.1)] group"
       >
         {/* Glowing layers behind */}
         <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-primary/10 to-transparent -z-10 opacity-50" />
@@ -70,14 +70,14 @@ export function Hero3DCard() {
           
           {/* Front element: Floating Voltage Symbol */}
           <motion.div 
-            className="relative flex items-center justify-center w-32 h-32 bg-background rounded-full border-2 border-primary shadow-[0_0_30px_rgba(245,158,11,0.3)] z-20"
+            className="relative flex items-center justify-center w-32 h-32 bg-background rounded-full border-2 border-primary shadow-[0_0_30px_rgba(0,156,223,0.3)] z-20"
             style={{ transform: "translateZ(80px)" }}
             animate={{ 
               y: [0, -10, 0], 
               boxShadow: [
-                "0 0 30px rgba(245,158,11,0.3)",
-                "0 0 50px rgba(245,158,11,0.6)",
-                "0 0 30px rgba(245,158,11,0.3)"
+                "0 0 30px rgba(0,156,223,0.3)",
+                "0 0 50px rgba(0,156,223,0.6)",
+                "0 0 30px rgba(0,156,223,0.3)"
               ]
             }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -85,7 +85,7 @@ export function Hero3DCard() {
             <svg 
               viewBox="0 0 24 24" 
               fill="none" 
-              className="w-16 h-16 text-primary drop-shadow-[0_0_8px_rgba(245,158,11,0.8)]"
+              className="w-16 h-16 text-primary drop-shadow-[0_0_8px_rgba(0,156,223,0.8)]"
               stroke="currentColor" 
               strokeWidth="2" 
               strokeLinecap="round" 

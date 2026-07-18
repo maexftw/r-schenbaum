@@ -52,7 +52,7 @@ export function ServiceCard3D({ title, description, imageSrc, imageAlt, icon: Ic
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      className="relative w-full rounded-2xl bg-card border border-border shadow-xl hover:shadow-[0_0_30px_rgba(245,158,11,0.2)] transition-shadow duration-300 overflow-hidden cursor-pointer group flex flex-col h-full"
+      className="relative w-full rounded-2xl bg-card border border-border shadow-xl hover:shadow-[0_0_30px_rgba(0,156,223,0.2)] transition-shadow duration-300 overflow-hidden cursor-pointer group flex flex-col h-full"
     >
       <div className="relative h-48 w-full overflow-hidden" style={{ transform: "translateZ(30px)" }}>
         <img 

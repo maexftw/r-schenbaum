@@ -52,7 +52,7 @@ export function ReviewCard({ review, index }: { review: Review, index: number })
       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -z-10 transition-transform group-hover:scale-150 duration-700" />
       
       <div className="flex items-center gap-4 mb-4">
-        <div className="w-12 h-12 rounded-full bg-background border border-primary/20 flex items-center justify-center text-primary font-heading font-bold shadow-[0_0_10px_rgba(245,158,11,0.1)]">
+        <div className="w-12 h-12 rounded-full bg-background border border-primary/20 flex items-center justify-center text-primary font-heading font-bold shadow-[0_0_10px_rgba(0,156,223,0.1)]">
           {initials}
         </div>
         <div>

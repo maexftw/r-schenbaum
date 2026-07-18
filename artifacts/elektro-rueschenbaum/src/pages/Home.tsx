@@ -33,7 +33,7 @@ export function Home() {
               </div>
               <h1 className="text-6xl md:text-7xl lg:text-8xl font-heading font-bold tracking-tight text-foreground leading-[1.1] mb-4">
                 Elektrotechnik <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-300">
                   Rüschenbaum
                 </span>
               </h1>
@@ -51,7 +51,7 @@ export function Home() {
             </FadeIn>
 
             <FadeIn delay={0.4} className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:023048499" className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:-translate-y-1 transition-all duration-300">
+              <a href="tel:023048499" className="group flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,156,223,0.3)] hover:shadow-[0_0_30px_rgba(0,156,223,0.5)] hover:-translate-y-1 transition-all duration-300">
                 Kostenlos beraten lassen
                 <Phone className="w-5 h-5 group-hover:scale-110 transition-transform" />
               </a>
@@ -158,7 +158,7 @@ export function Home() {
               </div>
               <h2 className="text-4xl md:text-6xl font-heading font-bold leading-[1.1] mb-6">
                 Die Welt von<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">morgen. Heute.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-300">morgen. Heute.</span>
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl">
                 Wer heute in Photovoltaik investiert, zahlt morgen keine Stromrechnung mehr. Wir planen Ihre Anlage individuell — inklusive Speicher, Wallbox-Integration und vollständiger Netzanmeldung. Und wer erst verstehen will, wo sein Strom bleibt: Wir beraten Sie ehrlich und ohne Schönrechnen.
@@ -182,7 +182,7 @@ export function Home() {
             <FadeIn delay={0.2} className="flex flex-col sm:flex-row gap-4">
               <a
                 href="tel:023048499"
-                className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,156,223,0.3)] hover:shadow-[0_0_30px_rgba(0,156,223,0.5)] hover:-translate-y-1 transition-all duration-300"
               >
                 <Phone className="w-5 h-5" /> Jetzt beraten lassen
               </a>
@@ -237,7 +237,7 @@ export function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <FadeIn delay={0.1}>
-              <Link href="/leistungen/privatkunden" className="block h-full bg-card rounded-3xl p-10 border border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(245,158,11,0.1)] group">
+              <Link href="/leistungen/privatkunden" className="block h-full bg-card rounded-3xl p-10 border border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(0,156,223,0.1)] group">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
                   <HomeIcon className="w-8 h-8" />
                 </div>
@@ -259,7 +259,7 @@ export function Home() {
             </FadeIn>
 
             <FadeIn delay={0.2}>
-              <Link href="/leistungen/gewerbe" className="block h-full bg-card rounded-3xl p-10 border border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(245,158,11,0.1)] group">
+              <Link href="/leistungen/gewerbe" className="block h-full bg-card rounded-3xl p-10 border border-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(0,156,223,0.1)] group">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
                   <Building2 className="w-8 h-8" />
                 </div>
@@ -352,7 +352,7 @@ export function Home() {
             <p className="text-muted-foreground text-xl max-w-2xl mx-auto mb-10">
               Rufen Sie uns an. Wir beraten Sie gern persönlich und unverbindlich.
             </p>
-            <a href="tel:023048499" className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-10 py-5 rounded-full text-xl font-bold shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:scale-105 hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] transition-all animate-pulse-ring relative">
+            <a href="tel:023048499" className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-10 py-5 rounded-full text-xl font-bold shadow-[0_0_30px_rgba(0,156,223,0.4)] hover:scale-105 hover:shadow-[0_0_40px_rgba(0,156,223,0.6)] transition-all animate-pulse-ring relative">
               <span className="relative z-10 flex items-center gap-3"><Phone className="w-6 h-6" /> Jetzt unverbindlich anfragen</span>
               <div className="absolute inset-0 rounded-full border border-primary animate-[pulse-ring_2s_ease-out_infinite]" />
             </a>

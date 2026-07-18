@@ -160,7 +160,7 @@ export function Navbar() {
         <div className="flex items-center gap-4 z-50">
           <a
             href="tel:023048499"
-            className="hidden md:flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full border border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-[0_0_15px_rgba(245,158,11,0.15)] hover:shadow-[0_0_20px_rgba(245,158,11,0.4)]"
+            className="hidden md:flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full border border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-[0_0_15px_rgba(0,156,223,0.15)] hover:shadow-[0_0_20px_rgba(0,156,223,0.4)]"
           >
             <Phone className="w-4 h-4" />
             <span className="font-semibold text-sm">02304 / 8499</span>
@@ -223,7 +223,7 @@ export function Navbar() {
 
           <a
             href="tel:023048499"
-            className="mt-8 flex items-center justify-center gap-3 w-full bg-primary text-primary-foreground px-6 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.4)]"
+            className="mt-8 flex items-center justify-center gap-3 w-full bg-primary text-primary-foreground px-6 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,156,223,0.4)]"
           >
             <Phone className="w-5 h-5" />
             <span>02304 / 8499</span>

@@ -212,7 +212,7 @@ export function ServicesPrivate() {
             <p className="text-muted-foreground text-xl max-w-2xl mx-auto mb-10">
               Lassen Sie uns über Ihr nächstes Projekt sprechen.
             </p>
-            <a href="tel:023048499" className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-10 py-5 rounded-full text-xl font-bold hover:bg-primary/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)]">
+            <a href="tel:023048499" className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-10 py-5 rounded-full text-xl font-bold hover:bg-primary/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(0,156,223,0.3)]">
               <Phone className="w-6 h-6" />
               02304 / 8499 anrufen
             </a>

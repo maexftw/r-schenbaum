@@ -36,7 +36,7 @@ export function BuildingTech() {
               ))}
             </ul>
 
-            <Link href="/leistungen/privatkunden#smarthome" className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)] hover:-translate-y-1 transition-all">
+            <Link href="/leistungen/privatkunden#smarthome" className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,156,223,0.3)] hover:shadow-[0_0_30px_rgba(0,156,223,0.5)] hover:-translate-y-1 transition-all">
               Mehr zu Gebäudesteuerung
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
@@ -52,7 +52,7 @@ export function BuildingTech() {
                 {/* Connecting lines */}
                 <motion.path 
                   d="M 200 200 L 125 280 M 200 200 L 275 280 M 200 200 L 125 150 M 200 200 L 275 150" 
-                  stroke="rgba(245,158,11,0.5)" 
+                  stroke="rgba(0,156,223,0.5)" 
                   strokeWidth="2" 
                   strokeDasharray="4 4"
                   animate={{ opacity: [0.3, 0.7, 0.3] }}
@@ -68,7 +68,7 @@ export function BuildingTech() {
                   { x: "translate-x-2", y: "translate-y-12", Icon: Wifi, color: "text-green-400", delay: 2.1 },
                 ].map((item, i) => (
                   <div key={i} className={`relative flex items-center justify-center ${item.x} ${item.y}`}>
-                    <div className="w-16 h-20 md:w-20 md:h-24 bg-primary/20 border border-primary/30 shadow-[0_0_20px_rgba(245,158,11,0.2)] rounded-lg" />
+                    <div className="w-16 h-20 md:w-20 md:h-24 bg-primary/20 border border-primary/30 shadow-[0_0_20px_rgba(0,156,223,0.2)] rounded-lg" />
                     <motion.div 
                       className="absolute -top-8 md:-top-10 bg-[#222] border border-gray-700 p-2 md:p-3 rounded-2xl shadow-xl z-20"
                       animate={{ y: [0, -4, 0] }}
