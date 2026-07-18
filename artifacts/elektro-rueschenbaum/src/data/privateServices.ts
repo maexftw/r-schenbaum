@@ -402,7 +402,7 @@ export const privateServices: ServiceEntry[] = [
   {
     id: "schutz",
     title: "Überspannungsschutz",
-    heroImg: "/img-zaehler.jpg",
+    heroImg: "/img-ueberspannung.jpg",
     tagline: "Schutz für Ihre Geräte — bevor der Schaden entsteht.",
     description:
       "Ein einziger Blitzeinschlag oder ein Netzfehler kann sämtliche ungeschützten Geräte im Haushalt beschädigen oder zerstören. Moderne Unterhaltungselektronik, Smart-Home-Systeme und Netzwerkgeräte sind besonders anfällig für Überspannungsereignisse. Professioneller Überspannungsschutz wird in der Zähleranlage und an kritischen Endstromkreisen installiert und wirkt in Millisekunden — bevor die Energie die sensible Elektronik erreicht. Wir planen das für Ihr Haus passende Schutzkonzept und installieren es normgerecht nach DIN VDE 0100-534.",
