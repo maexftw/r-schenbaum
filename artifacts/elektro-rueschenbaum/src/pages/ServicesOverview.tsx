@@ -11,7 +11,6 @@ export function ServicesOverview() {
     { title: "Wallbox-Installation", icon: Car, href: "/leistungen/privatkunden/wallbox" },
     { title: "Intelligente Gebäudesteuerung", icon: MonitorSmartphone, href: "/leistungen/privatkunden/smarthome" },
     { title: "Zähleranlage", icon: BatteryCharging, href: "/leistungen/privatkunden/zaehler" },
-    { title: "E-Check", icon: ShieldCheck, href: "/leistungen/privatkunden/echeck" },
     { title: "PV-Planung & Beratung", icon: Sun, href: "/leistungen/privatkunden/pv" },
     { title: "Energieberatung", icon: TrendingDown, href: "/leistungen/privatkunden/energieberatung" },
     { title: "Altbau & Modernisierung", icon: Hammer, href: "/leistungen/privatkunden/altbau" },
@@ -24,12 +23,15 @@ export function ServicesOverview() {
   const commercialServices = [
     { title: "Objektbetreuung", icon: Building2, href: "/leistungen/gewerbe/objekt" },
     { title: "Industrie-Installation", icon: Factory, href: "/leistungen/gewerbe/industrie" },
+    { title: "E-Check & Geräteprüfung", icon: ShieldCheck, href: "/leistungen/gewerbe/echeck" },
     { title: "Reparaturen & Wartung", icon: Wrench, href: "/leistungen/gewerbe/reparatur" },
     { title: "Beleuchtungsplanung", icon: Lightbulb, href: "/leistungen/gewerbe/beleuchtung" },
     { title: "Umbau & Modernisierung", icon: Hammer, href: "/leistungen/gewerbe/umbau" },
     { title: "Wärmepumpen", icon: ThermometerSun, href: "/leistungen/gewerbe/pumpen" },
     { title: "Steuerungstechnik", icon: Settings, href: "/leistungen/gewerbe/steuerung" },
     { title: "Netzwerktechnik", icon: Network, href: "/leistungen/gewerbe/netzwerk-gewerbe" },
+    { title: "Baustromverteiler", icon: Zap, href: "/leistungen/gewerbe/baustrom" },
+    { title: "Alarmanlagen & Video", icon: ShieldCheck, href: "/leistungen/gewerbe/alarmanlagen-gewerbe" },
   ];
 
   return (

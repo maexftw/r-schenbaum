@@ -39,14 +39,14 @@ export function ServicesCommercial() {
     },
     {
       id: "beleuchtung",
-      img: "/img-garten.jpg",
+      img: "/img-beleuchtung-gewerbe.jpg",
       title: "Beleuchtungsplanung",
       desc: "Professionelle Planung und Umsetzung von Beleuchtungskonzepten für Büros, Hallen, Außenanlagen und Verkaufsflächen.",
       benefits: ["Energieeffiziente LED-Systeme", "Lichtplanung nach DIN", "Tageslichtsteuerung"]
     },
     {
       id: "umbau",
-      img: "/img-elektriker.jpg",
+      img: "/img-umbau-gewerbe.jpg",
       title: "Umbau & Modernisierung",
       desc: "Elektrische Modernisierung bestehender Gewerbeimmobilien — von der Planung bis zur schlüsselfertigen Übergabe.",
       benefits: ["Minimierung von Ausfallzeiten", "Modernisierung im laufenden Betrieb", "VDE-geprüfte Ausführung"]
@@ -60,7 +60,7 @@ export function ServicesCommercial() {
     },
     {
       id: "steuerung",
-      img: "/img-industrie.jpg",
+      img: "/img-steuerung.jpg",
       title: "Steuerungstechnik",
       desc: "Automatisierung von Pumpenanlagen, Torlichtschranken, Förderanlagen und Industriesteuerungen.",
       benefits: ["Maßanfertigung", "Industrietauglich", "Fernwartung möglich"]

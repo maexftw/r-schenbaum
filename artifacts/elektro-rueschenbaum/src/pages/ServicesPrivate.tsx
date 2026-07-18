@@ -12,8 +12,8 @@ export function ServicesPrivate() {
       isTop: true,
       img: "/img-wallbox.jpg",
       title: "Wallbox-Installation",
-      desc: "11/22 kW Wallboxen mit Lastmanagement und PV-Überschussladen. Wir übernehmen Planung, Montage und Netzanmeldung — inklusive Förderberatung für BAFA-Zuschüsse.",
-      benefits: ["11 & 22 kW Ladeleistung", "PV-Überschussladen", "BAFA-Förderung möglich"]
+      desc: "11/22 kW Wallboxen mit Lastmanagement und PV-Überschussladen. Wir übernehmen Planung, Montage und Netzanmeldung — inklusive persönlicher Förderberatung.",
+      benefits: ["11 & 22 kW Ladeleistung", "PV-Überschussladen", "Individuelle Förderberatung"]
     },
     {
       id: "smarthome",
@@ -47,14 +47,14 @@ export function ServicesPrivate() {
     },
     {
       id: "altbau",
-      img: "/img-elektriker.jpg",
+      img: "/img-altbau.jpg",
       title: "Altbau & Modernisierung",
       desc: "Elektrische Sanierung für Bestandsimmobilien. Sicherheit auf aktuellem Standard, ohne unnötigen Bauaufwand.",
       benefits: ["Werterhalt der Immobilie", "Aktuelle Sicherheitsstandards", "Fachgerechte Ausführung"]
     },
     {
       id: "schutz",
-      img: "/img-zaehler.jpg",
+      img: "/img-ueberspannung.jpg",
       title: "Überspannungsschutz",
       desc: "Professioneller Schutz für Gebäude, Geräte und Daten gegen Überspannungsereignisse.",
       benefits: ["Schutz aller Geräte", "VDE-geprüft", "Schnelle Installation"]
@@ -89,7 +89,7 @@ export function ServicesPrivate() {
     },
     {
       id: "installation",
-      img: "/img-elektriker.jpg",
+      img: "/img-installation.jpg",
       title: "Installationsarbeiten",
       note: "Nur auf Anfrage — wir erstellen Ihnen gerne ein individuelles Angebot.",
       desc: "Komplette Elektroinstallation für Neubau und Altbau-Sanierung — von der Leitungsführung und Kabelverlegung bis zur Unterverteilung und Steckdosenmontage.",
