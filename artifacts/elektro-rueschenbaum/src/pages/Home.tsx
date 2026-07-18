@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
-import { FadeIn } from "@/components/ui/animations";
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/animations";
 import {
   Phone, ArrowRight, Home as HomeIcon, Building2, Sun,
   Leaf, ShieldCheck, TrendingDown,
@@ -12,6 +12,22 @@ import { BuildingTech } from "@/components/BuildingTech";
 
 export function Home() {
   const [activeTab, setActiveTab] = useState<"privat" | "gewerbe">("privat");
+
+  // ── Scroll tracking ──────────────────────────────────────
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: pageProgress } = useScroll();
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Scroll-progress bar (top of page)
+  const scaleX = useSpring(pageProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+
+  // Hero parallax
+  const videoY     = useTransform(heroProgress, [0, 1], ["0%", "28%"]);
+  const heroOpacity = useTransform(heroProgress, [0, 0.75], [1, 0]);
+  const heroTextY   = useTransform(heroProgress, [0, 1], ["0%", "15%"]);
 
   const reviews = [
     { name: "Stefan Graf", text: "Der Monteur hat einwandfrei gearbeitet, war sehr sachkundig und umsichtig. Es wurde alles zur vollsten Zufriedenheit und schnell erledigt.", rating: 5 },
@@ -40,11 +56,18 @@ export function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
 
+      {/* ── SCROLL PROGRESS BAR ────────────────────────────── */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[3px] bg-primary z-[200] origin-left"
+        style={{ scaleX }}
+      />
+
       {/* ── SECTION 1: HERO ────────────────────────────────── */}
-      <section className="relative min-h-[100dvh] flex items-center overflow-hidden">
-        {/* Background video — looping electrical installation clip */}
-        <video
+      <section ref={heroRef} className="relative min-h-[100dvh] flex items-center overflow-hidden">
+        {/* Background video — parallax */}
+        <motion.video
           className="absolute inset-0 z-0 w-full h-full object-cover"
+          style={{ y: videoY }}
           src="/hero-gebaeudetechnik.mp4"
           autoPlay
           muted
@@ -59,7 +82,10 @@ export function Home() {
         {/* Subtle top vignette */}
         <div className="absolute inset-0 z-[1] bg-gradient-to-b from-background/40 via-transparent to-transparent" />
 
-        <div className="container mx-auto px-4 md:px-6 relative z-10 w-full pt-28 pb-20">
+        <motion.div
+          style={{ opacity: heroOpacity, y: heroTextY }}
+          className="container mx-auto px-4 md:px-6 relative z-10 w-full pt-28 pb-20"
+        >
           <div className="max-w-2xl">
             <FadeIn delay={0.05}>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-semibold mb-6">
@@ -112,7 +138,7 @@ export function Home() {
               </Link>
             </FadeIn>
           </div>
-        </div>
+        </motion.div>
 
         {/* Floating phone button */}
         <a
@@ -153,22 +179,24 @@ export function Home() {
       {/* ── SECTION 3: WARUM RÜSCHENBAUM ───────────────────── */}
       <section className="py-16 bg-background">
         <div className="container mx-auto px-4 md:px-6">
-          <FadeIn className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-4" staggerDelay={0.12}>
             {[
               { icon: Award,       title: "Meisterbetrieb",              desc: "Geprüfte Qualität & Fachkompetenz" },
               { icon: Clock,       title: "Schneller Einsatz",           desc: "Kurze Reaktionszeiten vor Ort" },
               { icon: Users,       title: "Persönlicher Ansprechpartner",desc: "Ein Ansprechpartner für alles" },
-              { icon: ShieldCheck, title: "Normgerechte Installation",     desc: "Nach aktuellen Vorschriften & Normen" },
+              { icon: ShieldCheck, title: "Normgerechte Installation",   desc: "Nach aktuellen Vorschriften & Normen" },
             ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-white rounded-2xl border border-border p-6 flex flex-col items-center text-center gap-3 hover:border-primary/30 hover:shadow-md transition-all duration-300">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <Icon className="w-6 h-6 text-primary" />
+              <StaggerItem key={title}>
+                <div className="bg-white rounded-2xl border border-border p-6 flex flex-col items-center text-center gap-3 hover:border-primary/30 hover:shadow-md transition-all duration-300 h-full">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <div className="font-heading font-bold text-sm">{title}</div>
+                  <div className="text-xs text-muted-foreground leading-snug">{desc}</div>
                 </div>
-                <div className="font-heading font-bold text-sm">{title}</div>
-                <div className="text-xs text-muted-foreground leading-snug">{desc}</div>
-              </div>
+              </StaggerItem>
             ))}
-          </FadeIn>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -342,21 +370,32 @@ export function Home() {
           </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
-            <div className="hidden md:block absolute top-8 left-[12%] right-[12%] h-px bg-border" />
-            {[
-              { n: 1, title: "Anfrage", desc: "Rufen Sie uns an oder schreiben Sie uns — wir melden uns innerhalb von 24 h." },
-              { n: 2, title: "Vor-Ort-Termin", desc: "Wir kommen zu Ihnen, schauen uns die Situation an und beraten Sie persönlich." },
-              { n: 3, title: "Transparentes Angebot", desc: "Sie erhalten ein verbindliches Angebot ohne versteckte Kosten." },
-              { n: 4, title: "Montage & Übergabe", desc: "Fachgerechte Ausführung, sorgfältige Übergabe und vollständige Dokumentation." },
-            ].map((step) => (
-              <FadeIn key={step.n} delay={step.n * 0.08} className="flex flex-col items-center text-center">
-                <div className="w-16 h-16 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center text-xl font-heading font-bold mb-5 shadow-[0_0_0_6px_hsl(var(--background))] relative z-10">
-                  {step.n}
-                </div>
-                <h3 className="text-lg font-heading font-bold mb-2">{step.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
-              </FadeIn>
-            ))}
+            {/* Animated connector line */}
+            <div className="hidden md:block absolute top-8 left-[12%] right-[12%] h-px bg-border overflow-hidden">
+              <motion.div
+                className="h-full bg-primary origin-left"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, margin: "-10%" }}
+                transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.3 }}
+              />
+            </div>
+            <StaggerContainer className="contents" staggerDelay={0.15}>
+              {[
+                { n: 1, title: "Anfrage", desc: "Rufen Sie uns an oder schreiben Sie uns — wir melden uns innerhalb von 24 h." },
+                { n: 2, title: "Vor-Ort-Termin", desc: "Wir kommen zu Ihnen, schauen uns die Situation an und beraten Sie persönlich." },
+                { n: 3, title: "Transparentes Angebot", desc: "Sie erhalten ein verbindliches Angebot ohne versteckte Kosten." },
+                { n: 4, title: "Montage & Übergabe", desc: "Fachgerechte Ausführung, sorgfältige Übergabe und vollständige Dokumentation." },
+              ].map((step) => (
+                <StaggerItem key={step.n} className="flex flex-col items-center text-center">
+                  <div className="w-16 h-16 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center text-xl font-heading font-bold mb-5 shadow-[0_0_0_6px_hsl(var(--background))] relative z-10">
+                    {step.n}
+                  </div>
+                  <h3 className="text-lg font-heading font-bold mb-2">{step.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
           </div>
         </div>
       </section>
@@ -425,7 +464,13 @@ export function Home() {
       <section className="py-24 bg-primary relative overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(0,0,0,0.15)_0%,transparent_60%)]" />
         <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
-          <FadeIn>
+          <FadeIn direction="none">
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, margin: "-8%" }}
+              transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+            >
             <h2 className="text-4xl md:text-6xl font-heading font-bold mb-6 text-white">
               Bereit für Ihr Projekt?
             </h2>
@@ -447,6 +492,7 @@ export function Home() {
                 <Phone className="w-5 h-5" /> 02304 / 8499
               </a>
             </div>
+            </motion.div>
           </FadeIn>
         </div>
       </section>
