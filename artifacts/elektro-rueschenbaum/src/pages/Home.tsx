@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { FadeIn, StatCounter } from "@/components/ui/animations";
-import { Phone, ArrowRight, Home as HomeIcon, Building2, Sun, TrendingDown, Leaf } from "lucide-react";
+import { Phone, ArrowRight, Home as HomeIcon, Building2, Sun, TrendingDown, Leaf, ShieldCheck, Camera, Bell, Lock } from "lucide-react";
 import { ElectricalCanvas } from "@/components/ElectricalCanvas";
 import { BuildingTech } from "@/components/BuildingTech";
 
@@ -152,7 +152,64 @@ export function Home() {
       {/* SECTION 5: BUILDING TECH */}
       <BuildingTech />
 
-      {/* SECTION 5: PARTNER LOGOS */}
+      {/* SECTION 6: SICHERHEITSTECHNIK */}
+      <section className="relative overflow-hidden py-0">
+        {/* Background image */}
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/img-alarmanlagen.jpg')" }}
+        />
+        <div className="absolute inset-0 z-10 bg-gradient-to-l from-background via-background/90 to-background/40" />
+
+        <div className="container mx-auto px-4 md:px-6 relative z-20 py-28 md:py-36">
+          <div className="max-w-2xl ml-auto text-right">
+            <FadeIn>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-6">
+                <ShieldCheck className="w-4 h-4" /> Schwerpunkt Sicherheitstechnik
+              </div>
+              <h2 className="text-4xl md:text-6xl font-heading font-bold leading-[1.1] mb-6">
+                Sicher.<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-primary">Geschützt. Vernetzt.</span>
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl ml-auto">
+                Einbrüche passieren in Sekunden — unsere Anlagen reagieren in Millisekunden. Wir installieren VdS-zertifizierte Einbruchmeldeanlagen, HD-Kamerasysteme und smarte Zugangskontrolle für Privat und Gewerbe.
+              </p>
+            </FadeIn>
+
+            <FadeIn delay={0.1} className="grid grid-cols-2 gap-4 mb-10">
+              {[
+                { icon: ShieldCheck, label: "Einbruchmeldeanlage", sub: "VdS-zertifiziert" },
+                { icon: Camera,      label: "Videoüberwachung",    sub: "HD & 4K, Nachtsicht" },
+                { icon: Bell,        label: "24/7 Alarmierung",    sub: "Optional Leitstelle" },
+                { icon: Lock,        label: "Zugangskontrolle",    sub: "Code, Karte, App" },
+              ].map(({ icon: Icon, label, sub }, i) => (
+                <div key={i} className="bg-card/60 backdrop-blur-sm border border-border rounded-2xl p-5 flex flex-col gap-2 text-left">
+                  <Icon className="w-6 h-6 text-primary" />
+                  <span className="font-heading font-bold text-sm">{label}</span>
+                  <span className="text-xs text-muted-foreground">{sub}</span>
+                </div>
+              ))}
+            </FadeIn>
+
+            <FadeIn delay={0.2} className="flex flex-col sm:flex-row gap-4 justify-end">
+              <a
+                href="tel:023048499"
+                className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold shadow-[0_0_20px_rgba(0,156,223,0.3)] hover:shadow-[0_0_30px_rgba(0,156,223,0.5)] hover:-translate-y-1 transition-all duration-300"
+              >
+                <Phone className="w-5 h-5" /> Sicherheitsberatung anfragen
+              </a>
+              <Link
+                href="/leistungen/privatkunden/alarmanlagen"
+                className="inline-flex items-center justify-center gap-2 bg-card/60 backdrop-blur-md border border-border px-8 py-4 rounded-full font-bold hover:border-primary/50 transition-all duration-300"
+              >
+                Alarmanlagen & Kameras <ArrowRight className="w-5 h-5" />
+              </Link>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7: PARTNER LOGOS */}
       <section className="py-16 border-b border-border bg-card/20">
         <div className="container mx-auto px-4 md:px-6">
           <FadeIn className="text-center mb-10">

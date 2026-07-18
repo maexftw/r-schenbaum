@@ -86,6 +86,14 @@ export function ServicesPrivate() {
       title: "Netzwerktechnik",
       desc: "Strukturierte Netzwerkverkabelung und Glasfaseranschlüsse für Privathaushalte.",
       benefits: ["Glasfaser-ready", "Structured Cabling", "Heimnetzwerk-Optimierung"]
+    },
+    {
+      id: "alarmanlagen",
+      isTop: true,
+      img: "/img-alarmanlagen.jpg",
+      title: "Alarmanlagen & Kameras",
+      desc: "VdS-zertifizierte Einbruchmeldeanlagen, HD-IP-Kameras und Zugangskontrolle — professionell installiert, App-gesteuert, versicherungsgerecht dokumentiert.",
+      benefits: ["VdS-zertifizierte EMA", "HD-IP-Kameras innen & außen", "App-Fernsteuerung & Live-Bild"]
     }
   ];
 
@@ -136,6 +144,7 @@ export function ServicesPrivate() {
               { id: "garten", label: "Gartenbeleuchtung" },
               { id: "sat", label: "SAT-Anlagen" },
               { id: "netzwerk", label: "Netzwerktechnik" },
+              { id: "alarmanlagen", label: "Alarmanlagen & Kameras" },
             ].map((s) => (
               <a 
                 key={s.id} 

@@ -2,6 +2,54 @@ import { ServiceEntry } from "./privateServices";
 
 export const commercialServices: ServiceEntry[] = [
   {
+    id: "alarmanlagen-gewerbe",
+    title: "Alarmanlagen & Videoüberwachung",
+    heroImg: "/img-alarmanlagen.jpg",
+    tagline: "Professioneller Einbruchschutz und Videoüberwachung für Ihren Gewerbebetrieb.",
+    description:
+      "Gewerbliche Objekte sind besonders attraktive Einbruchsziele. Eine professionelle Einbruchmeldeanlage (EMA) nach VdS-Richtlinien, kombiniert mit einer strukturierten Videoüberwachung, schützt Ihr Eigentum rund um die Uhr. Wir installieren und warten Komplettlösungen für Einzelhandel, Büros, Produktionshallen und Mehrfamilienhäuser — inklusive Aufschaltung auf eine 24/7-Leitstelle und vollständiger Dokumentation für Versicherungen.",
+    benefits: [
+      "VdS-zertifizierte Einbruchmeldeanlagen für Gewerbe",
+      "IP-Videoüberwachung mit 4K-Kameras und Nachtsicht",
+      "Aufschaltung auf 24/7-Leitstelle möglich",
+      "Zugangskontrollsysteme und Kartenleser",
+      "Wartungsvertrag und regelmäßige Prüfung inklusive",
+      "DSGVO-konforme Installation und Dokumentation",
+    ],
+    details: [
+      {
+        heading: "Einbruchmeldeanlage Gewerbe",
+        text: "Normgerechte EMA nach VdS 2311 für Versicherungsschutz — mit Sabotageschutz, Linien- und Flächensicherung.",
+      },
+      {
+        heading: "Videoüberwachung & NVR",
+        text: "Professionelle IP-Kamerasysteme mit zentralem Netzwerk-Videorekorder (NVR), verschlüsselter Speicherung und Fernzugriff.",
+      },
+      {
+        heading: "Zugangskontrolle",
+        text: "Elektronische Schließsysteme, Kartenleser, Codetastaturen und Fingerabdruckscanner für Büros, Serverräume und Lagerflächen.",
+      },
+      {
+        heading: "Wartung & Service",
+        text: "Regelmäßige VdS-konforme Wartung, Funktionstest und Prüfprotokolle — wichtig für Ihren Versicherungsschutz.",
+      },
+    ],
+    faq: [
+      {
+        q: "Was kostet eine gewerbliche Alarmanlage?",
+        a: "Das hängt von der Gebäudegröße und dem Schutzumfang ab. Wir erstellen nach einer kostenlosen Begehung ein konkretes Angebot.",
+      },
+      {
+        q: "Muss die Anlage regelmäßig gewartet werden?",
+        a: "Ja. Für VdS-konforme Anlagen ist eine jährliche Wartung vorgeschrieben — und Bedingung für den Versicherungsschutz. Wir bieten Wartungsverträge mit festen Pauschalpreisen.",
+      },
+      {
+        q: "Kann die Anlage mit unserer Gebäudeautomation verbunden werden?",
+        a: "Ja. Moderne Systeme lassen sich über KNX, IP oder offene Schnittstellen in bestehende Gebäudeautomation integrieren.",
+      },
+    ],
+  },
+  {
     id: "objekt",
     title: "Objektbetreuung für Hausverwaltungen",
     heroImg: "/img-zaehler.jpg",

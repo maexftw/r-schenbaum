@@ -156,6 +156,58 @@ export const privateServices: ServiceEntry[] = [
     ],
   },
   {
+    id: "alarmanlagen",
+    title: "Alarmanlagen & Kameras",
+    heroImg: "/img-alarmanlagen.jpg",
+    tagline: "Professioneller Einbruchschutz und Videoüberwachung — installiert von Ihrem Meisterbetrieb.",
+    description:
+      "Ein Einbruch in vier Minuten — so lange braucht ein ungesichertes Haus. Mit einer professionell installierten Einbruchmeldeanlage (EMA) und Videoüberwachung erhöhen Sie die Hemmschwelle drastisch und sichern sich rechtlich ab. Wir installieren VdS-zertifizierte Alarmsysteme, IP-Kameras (innen und außen), Bewegungsmelder und vernetzte Türkommunikation — abgestimmt auf Ihr Gebäude und Ihren Schutzbedarf. Alle Systeme lassen sich per App überwachen und sind mit Ihrer Versicherung kompatibel.",
+    benefits: [
+      "VdS-zertifizierte Einbruchmeldeanlagen (EMA)",
+      "HD-IP-Kameras innen und außen — nacht- und wetterfest",
+      "Bewegungsmelder und Glasbruchsensoren",
+      "App-Steuerung und Live-Monitoring via Smartphone",
+      "Kompatibel mit bestehenden Smart-Home-Systemen",
+      "Versicherungsgerechte Installation und Dokumentation",
+    ],
+    details: [
+      {
+        heading: "Einbruchmeldeanlage (EMA)",
+        text: "VdS-zertifizierte Systeme mit Sirene, Magnetkontakten, Bewegungsmeldern und optionaler Aufschaltung auf eine 24/7-Leitstelle.",
+      },
+      {
+        heading: "Videoüberwachung",
+        text: "HD- und 4K-IP-Kameras mit Nachtsicht, Bewegungserkennung und verschlüsselter Speicherung — lokal oder in der Cloud.",
+      },
+      {
+        heading: "Türkommunikation & Zugangskontrolle",
+        text: "Video-Türklingeln, elektrische Türöffner und Zutrittskontrolle per Code, Karte oder Fingerabdruck.",
+      },
+      {
+        heading: "App & Fernzugriff",
+        text: "Ihr Schutz immer dabei: Live-Bild, Alarmmeldungen und Steuerung direkt auf Ihr Smartphone — weltweit.",
+      },
+    ],
+    faq: [
+      {
+        q: "Übernimmt die Versicherung die Kosten für eine Alarmanlage?",
+        a: "Viele Hausratversicherungen bieten Rabatte bei zertifizierten Alarmanlagen. Einige Anbieter übernehmen sogar anteilig die Installationskosten. Wir erstellen Ihnen die nötige Dokumentation.",
+      },
+      {
+        q: "Kann ich Kameras legal im Außenbereich anbringen?",
+        a: "Ja, auf Ihrem eigenen Grundstück ist die Kameraüberwachung erlaubt — öffentlicher Bereich und Nachbargrundstücke dürfen nicht erfasst werden. Wir beraten Sie zur DSGVO-konformen Montage.",
+      },
+      {
+        q: "Lässt sich die Alarmanlage mit meinem Smart Home verbinden?",
+        a: "Ja. Moderne EMA-Systeme lassen sich mit Busch-Jäger, Hager und anderen Plattformen verbinden — Alarm, Licht und Jalousien reagieren dann automatisch aufeinander.",
+      },
+      {
+        q: "Was passiert, wenn der Strom ausfällt?",
+        a: "Alle unsere Anlagen verfügen über akkugepufferte Notstromversorgung, die bei Stromausfall mehrere Stunden überbrückt.",
+      },
+    ],
+  },
+  {
     id: "echeck",
     title: "E-Check",
     heroImg: "/img-echeck.jpg",

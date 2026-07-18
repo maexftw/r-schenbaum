@@ -64,6 +64,14 @@ export function ServicesCommercial() {
       title: "Netzwerktechnik",
       desc: "Strukturierte Netzwerkinfrastruktur für Büros, Hallen und Industriegebäude — Glasfaser und Kupfer.",
       benefits: ["Glasfaser-ready", "Structured Cabling", "Für Büro & Industrie"]
+    },
+    {
+      id: "alarmanlagen-gewerbe",
+      isTop: true,
+      img: "/img-alarmanlagen.jpg",
+      title: "Alarmanlagen & Videoüberwachung",
+      desc: "VdS-zertifizierte Einbruchmeldeanlagen, IP-Videoüberwachung und Zugangskontrollsysteme für Gewerbe und Industrie — inklusive Leitstellenaufschaltung und Wartungsvertrag.",
+      benefits: ["VdS-zertifizierte EMA", "4K-IP-Videoüberwachung", "24/7-Leitstellenaufschaltung möglich"]
     }
   ];
 
@@ -114,6 +122,7 @@ export function ServicesCommercial() {
               { id: "pumpen", label: "Wärmepumpen" },
               { id: "steuerung", label: "Steuerungstechnik" },
               { id: "netzwerk-gewerbe", label: "Netzwerktechnik" },
+              { id: "alarmanlagen-gewerbe", label: "Alarmanlagen & Kameras" },
             ].map((s) => (
               <a 
                 key={s.id} 
