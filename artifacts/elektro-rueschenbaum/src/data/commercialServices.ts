@@ -52,7 +52,7 @@ export const commercialServices: ServiceEntry[] = [
   {
     id: "objekt",
     title: "Objektbetreuung für Hausverwaltungen",
-    heroImg: "/img-zaehler.jpg",
+    heroImg: "/img-objekt-hero.jpg",
     tagline: "Zuverlässiger Elektropartner für Ihre Objekte — fester Ansprechpartner, schnelle Reaktion.",
     description:
       "Hausverwaltungen brauchen einen Elektrobetrieb, auf den sie sich blind verlassen können. Wir bieten langfristige Betreuungspartnerschaften für Wohn- und Gewerbeimmobilien: mit festen Ansprechpartnern, schnellen Reaktionszeiten und transparenter Abrechnung. Ob Störungsbehebung, Instandhaltung, Mieterwechsel-Checks oder größere Modernisierungen — wir koordinieren alles aus einer Hand. Rahmenverträge mit definierten Leistungsumfängen und Preisen sorgen für Planungssicherheit.",
