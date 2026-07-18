@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FadeIn } from "@/components/ui/animations";
-import { Phone, CheckCircle, Briefcase, Zap, UserPlus, Banknote, Car, Gift, Heart, ArrowRight } from "lucide-react";
+import { Phone, CheckCircle, Briefcase, Zap, UserPlus, Banknote, Car, Gift, Heart, ArrowRight, GraduationCap, Star } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function Careers() {
@@ -206,6 +206,103 @@ export function Careers() {
             </FadeIn>
 
           </div>
+
+          {/* Ausbildung — vollbreite Karte */}
+          <FadeIn delay={0.3} className="mt-12">
+            <div className="bg-card border-2 border-primary/25 p-8 md:p-10 rounded-3xl flex flex-col lg:flex-row gap-10 relative overflow-hidden group hover:border-primary/50 transition-colors">
+              {/* Dekoratives Highlight */}
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-primary via-sky-400 to-primary/40 rounded-t-3xl" />
+              <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-bl-full -z-10" />
+
+              {/* Linke Spalte */}
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                      <GraduationCap className="w-7 h-7" />
+                    </div>
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-1.5">
+                        <Star className="w-3 h-3" /> Ausbildungsplatz
+                      </div>
+                      <h2 className="text-2xl font-heading font-bold leading-tight">
+                        Elektroniker für Energie- und Gebäudetechnik (m/w/d)
+                      </h2>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => scrollToForm("ausbildung")}
+                    className="hidden sm:flex shrink-0 items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full text-sm font-bold hover:shadow-[0_0_20px_rgba(0,156,223,0.35)] hover:-translate-y-0.5 transition-all"
+                  >
+                    Jetzt bewerben <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground flex items-center gap-2 mb-4">
+                      <UserPlus className="w-5 h-5 text-primary" /> Das bringst du mit:
+                    </h3>
+                    <ul className="space-y-3">
+                      {[
+                        "Hauptschulabschluss oder Realschulabschluss",
+                        "Interesse an Elektrotechnik und Handwerk",
+                        "Zuverlässigkeit, Teamgeist und Lernbereitschaft",
+                        "Handwerkliches Geschick und technisches Verständnis",
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-3 text-muted-foreground text-sm">
+                          <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground flex items-center gap-2 mb-4">
+                      <Briefcase className="w-5 h-5 text-primary" /> Was dich erwartet:
+                    </h3>
+                    <ul className="space-y-3">
+                      {[
+                        "3,5-jährige Ausbildung im Betrieb und Berufsschule",
+                        "Elektroinstallation in Neubau und Altbau",
+                        "Wallbox, PV-Anlagen und Smart-Home-Technik",
+                        "Persönliche Betreuung durch erfahrene Kollegen",
+                      ].map((item, i) => (
+                        <li key={i} className="flex items-start gap-3 text-muted-foreground text-sm">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary/60 mt-2 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Rechte Info-Spalte */}
+              <div className="lg:w-64 shrink-0 flex flex-col gap-4">
+                {[
+                  { label: "Dauer", value: "3,5 Jahre" },
+                  { label: "Ausbildungsstart", value: "August / September" },
+                  { label: "Berufsschule", value: "Dortmund" },
+                  { label: "Übernahmechance", value: "Sehr gut" },
+                ].map(({ label, value }) => (
+                  <div key={label} className="bg-background border border-border rounded-2xl px-5 py-4">
+                    <div className="text-xs text-muted-foreground mb-0.5">{label}</div>
+                    <div className="font-heading font-bold text-foreground">{value}</div>
+                  </div>
+                ))}
+                <button
+                  onClick={() => scrollToForm("ausbildung")}
+                  className="sm:hidden mt-2 w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-full text-sm font-bold shadow-lg"
+                >
+                  Jetzt bewerben <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+
+            </div>
+          </FadeIn>
+
         </div>
       </section>
 
@@ -244,6 +341,7 @@ export function Careers() {
                     <option value="" disabled>Bitte wählen...</option>
                     <option value="techniker">Elektrotechniker / -Installateur (m/w/d)</option>
                     <option value="helfer">Elektrohelfer / Quereinsteiger (m/w/d)</option>
+                    <option value="ausbildung">Ausbildung: Elektroniker für Energie- und Gebäudetechnik (m/w/d)</option>
                   </select>
                 </div>
 
