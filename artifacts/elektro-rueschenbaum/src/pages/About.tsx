@@ -93,6 +93,21 @@ export function About() {
             <h2 className="text-3xl md:text-4xl font-heading font-bold">Das Team hinter Rüschenbaum</h2>
           </FadeIn>
 
+          {/* Gruppenfoto */}
+          <FadeIn className="mb-12">
+            <div className="relative rounded-3xl overflow-hidden shadow-xl max-w-3xl">
+              <img
+                src="/img-team-group.jpg"
+                alt="Das Team von Elektrotechnik Rüschenbaum"
+                className="w-full h-72 object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 to-transparent" />
+              <div className="absolute bottom-5 left-5 text-white text-sm font-semibold bg-white/15 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full">
+                Das Team — Dortmund
+              </div>
+            </div>
+          </FadeIn>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl">
             {/* Michael Giesenkirchen */}
             <FadeIn delay={0.1}>
