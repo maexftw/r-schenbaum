@@ -90,6 +90,27 @@ export function Footer() {
 
         </div>
 
+        {/* Zertifizierungen & Mitgliedschaften */}
+        <div className="border-t border-border pt-8 mb-8">
+          <p className="text-xs text-muted-foreground uppercase tracking-widest font-semibold mb-5">Zertifizierungen &amp; Mitgliedschaften</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <div className="bg-white rounded-xl border border-border p-3 shadow-sm">
+              <img
+                src="/img-echeck-logo.webp"
+                alt="E-CHECK geprüft – Elektrotechnik Rüschenbaum"
+                className="h-20 w-20 object-contain"
+              />
+            </div>
+            <div className="bg-white rounded-xl border border-border px-5 py-3 shadow-sm">
+              <img
+                src="/img-innung-logo.webp"
+                alt="E-HANDWERK – Qualifizierter Fachbetrieb der Innung"
+                className="h-12 object-contain"
+              />
+            </div>
+          </div>
+        </div>
+
         <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Elektrotechnik Rüschenbaum. Alle Rechte vorbehalten.
