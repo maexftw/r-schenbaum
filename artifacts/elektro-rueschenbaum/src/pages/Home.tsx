@@ -165,10 +165,10 @@ export function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((s, i) => (
-              <FadeIn key={s.id} delay={i * 0.07}>
-                <Link href={s.href} className="group block bg-white rounded-3xl border border-border overflow-hidden hover:border-primary/30 hover:shadow-[0_8px_32px_rgba(0,156,223,0.12)] transition-all duration-300 hover:-translate-y-1">
-                  {/* Image */}
-                  <div className="aspect-[16/9] overflow-hidden relative">
+              <FadeIn key={s.id} delay={i * 0.07} className="h-full">
+                <Link href={s.href} className="group flex flex-col h-full bg-white rounded-3xl border border-border overflow-hidden hover:border-primary/30 hover:shadow-[0_8px_32px_rgba(0,156,223,0.12)] transition-all duration-300 hover:-translate-y-1">
+                  {/* Image — fixed height so all are identical */}
+                  <div className="h-48 overflow-hidden relative shrink-0">
                     <img
                       src={s.img}
                       alt={s.title}
@@ -179,11 +179,11 @@ export function Home() {
                       <s.icon className="w-4 h-4 text-white" />
                     </div>
                   </div>
-                  {/* Content */}
-                  <div className="p-6">
+                  {/* Content — fills remaining height so bottom row aligns */}
+                  <div className="p-6 flex flex-col flex-1">
                     <h3 className="font-heading font-bold text-lg mb-2 group-hover:text-primary transition-colors">{s.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">{s.desc}</p>
-                    <div className="flex items-center gap-1 text-primary text-sm font-semibold">
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">{s.desc}</p>
+                    <div className="flex items-center gap-1 text-primary text-sm font-semibold mt-auto">
                       Mehr erfahren <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>

@@ -313,6 +313,35 @@ export function Contact() {
           </div>
         </div>
       </section>
+
+      {/* ── GOOGLE MAPS ── */}
+      <section className="pb-16 md:pb-20">
+        <div className="container mx-auto px-4 md:px-6">
+          <FadeIn>
+            <div className="bg-white border border-border rounded-3xl overflow-hidden shadow-sm">
+              <div className="flex items-center gap-3 px-6 py-4 border-b border-border">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <MapPin className="w-4 h-4 text-primary" />
+                </div>
+                <div>
+                  <div className="font-heading font-bold text-sm">So finden Sie uns</div>
+                  <div className="text-xs text-muted-foreground">Elektrotechnik Rüschenbaum · Dortmund</div>
+                </div>
+              </div>
+              <iframe
+                title="Elektrotechnik Rüschenbaum – Standort"
+                src="https://www.google.com/maps?q=Elektrotechnik+Rüschenbaum+Dortmund&output=embed"
+                width="100%"
+                height="400"
+                style={{ border: 0, display: "block" }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </FadeIn>
+        </div>
+      </section>
     </div>
   );
 }
