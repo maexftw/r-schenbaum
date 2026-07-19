@@ -12,13 +12,13 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
           
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3 mb-6">
-              <img src="/logo-white.png" alt="Elektrotechnik Rüschenbaum" className="h-10 object-contain" />
+            <Link href="/" className="flex items-center gap-3 mb-6 group w-fit">
+              <img src="/logo.png" alt="Elektrotechnik Rüschenbaum" className="h-10 object-contain" />
               <div className="flex flex-col">
-                <span className="font-heading font-bold text-xl leading-tight">Rüschenbaum</span>
+                <span className="font-heading font-bold text-xl leading-tight group-hover:text-primary transition-colors">Rüschenbaum</span>
                 <span className="text-xs text-primary font-medium tracking-widest uppercase">Elektrotechnik</span>
               </div>
-            </div>
+            </Link>
             <p className="text-muted-foreground mb-8 max-w-sm">
               Ihr zuverlässiger Elektriker aus Dortmund. Seit über 50 Jahren Ihr technisch versierter Ansprechpartner für Planung und Umsetzung.
             </p>

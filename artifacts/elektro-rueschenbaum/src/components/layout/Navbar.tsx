@@ -68,7 +68,16 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
 
         {/* ── Logo ── */}
-        <Link href="/" className="flex items-center gap-3 group shrink-0">
+        <Link
+          href="/"
+          onClick={(e) => {
+            if (location === "/") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          className="flex items-center gap-3 group shrink-0 cursor-pointer"
+        >
           <div className="relative">
             <img
               src="/logo.png"
