@@ -4,6 +4,7 @@ import { FadeIn } from "@/components/ui/animations";
 import {
   Phone, CheckCircle, Home, Shield, Wrench, GraduationCap, Gift, Coffee,
   ArrowRight, ChevronDown, Send, Clock, MessageSquare, Star, Users,
+  Zap, UserPlus, MapPin,
 } from "lucide-react";
 
 /* ─── SEO helpers ──────────────────────────────────────────────────────── */
@@ -71,14 +72,14 @@ function BenefitTile({ icon: Icon, title, desc, accent }: {
     <motion.div
       whileHover={{ y: -4, scale: 1.02 }}
       transition={{ duration: 0.22 }}
-      className="relative bg-white border border-gray-100 rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-[#009CDF]/30 transition-all duration-300 overflow-hidden"
+      className="relative bg-white border border-gray-100 rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-[#009CDF]/30 transition-all duration-300 overflow-hidden h-full flex flex-col"
     >
       <div className={`absolute top-0 left-0 w-full h-1 ${accent}`} />
       <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style={{ background: "rgba(0,156,223,0.08)" }}>
         <Icon className="w-7 h-7 text-[#009CDF]" />
       </div>
       <h3 className="font-heading font-bold text-gray-900 text-lg mb-2">{title}</h3>
-      <p className="text-gray-500 text-sm leading-relaxed">{desc}</p>
+      <p className="text-gray-500 text-sm leading-relaxed flex-1">{desc}</p>
     </motion.div>
   );
 }
@@ -293,7 +294,7 @@ export function Careers() {
                 { icon: Gift,          accent: "bg-gradient-to-r from-rose-400 to-pink-400",         title: "Geburtstag frei",              desc: "Dein Geburtstag ist bei uns arbeitsfrei. Einfach so — weil er dir gehört." },
                 { icon: Coffee,        accent: "bg-gradient-to-r from-emerald-400 to-teal-400",      title: "Freie Getränke",               desc: "Kaffee, Wasser und Kaltgetränke gehen aufs Haus. Jeden Tag, ohne Wenn und Aber." },
               ].map((b, i) => (
-                <FadeIn key={i} delay={i * 0.07}>
+                <FadeIn key={i} delay={i * 0.07} className="h-full">
                   <BenefitTile {...b} />
                 </FadeIn>
               ))}
@@ -318,7 +319,7 @@ export function Careers() {
                 {[
                   { title: "Familiärer Betrieb, kurze Wege", text: "Der Chef ist selbst auf den Baustellen ansprechbar. Entscheidungen fallen schnell — kein Konzernprozess, der dich bremst." },
                   { title: "Transparenz & offenes Ohr",       text: "Regelmäßige kurze Team-Runden. Probleme werden direkt angesprochen und gelöst — nicht weitergereicht." },
-                  { title: "Was wir machen",                  text: "Photovoltaik, Wallboxen und Zählerschrank-Modernisierung als Schwerpunkte — dazu das klassische Elektrohandwerk." },
+                  { title: "Was wir machen",                  text: "Elektroinstallationen & Reparaturen, Kundendienst, Photovoltaikanlagen, Wallboxen — das klassische Handwerk trifft auf Zukunftstechnik." },
                 ].map((item, i) => (
                   <FadeIn key={i} delay={i * 0.1}>
                     <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex gap-5">
@@ -340,10 +341,9 @@ export function Careers() {
                   <p className="text-[#009CDF] font-semibold text-xs uppercase tracking-widest mb-6">Ein typischer Tag bei uns</p>
                   <div className="space-y-0">
                     {[
-                      { time: "7:30", label: "Treffen am Betrieb",          desc: "Materialausgabe, kurze Besprechung des Tages." },
-                      { time: "8:00", label: "Fahrt zur Baustelle",          desc: "Regional — Dortmund und Umgebung. Kein Hotelzimmer." },
-                      { time: "12:00", label: "Gemeinsame Pause",            desc: "Mittagspause mit dem Team." },
-                      { time: "16:15", label: "Feierabend",                  desc: "Danach bist du zu Hause — nicht im Hotel." },
+                      { time: "7:30",  label: "Treffen am Betrieb",  desc: "Materialausgabe, kurze Besprechung des Tages." },
+                      { time: "8:00",  label: "Fahrt zur Baustelle", desc: "Regional — Dortmund und Umgebung. Kein Hotelzimmer." },
+                      { time: "16:15", label: "Feierabend",          desc: "Danach bist du zu Hause — nicht im Hotel." },
                     ].map((step, i, arr) => (
                       <div key={i} className="flex gap-5">
                         <div className="flex flex-col items-center">
@@ -366,8 +366,117 @@ export function Careers() {
           </div>
         </section>
 
+        {/* ── 3b. OFFENE STELLEN ────────────────────────────────────────── */}
+        <section id="team" className="py-24 bg-white border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6">
+            <FadeIn className="text-center mb-14">
+              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Offene Stellen</p>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">Dein Platz bei uns.</h2>
+              <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+                Vier Einstiegswege — vom Azubi bis zur Fachkraft.
+              </p>
+            </FadeIn>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {[
+                {
+                  icon: Zap,
+                  badge: "Sofort gesucht",
+                  title: "Elektriker / Elektrotechniker (m/w/d)",
+                  type: "Vollzeit · unbefristet",
+                  accent: "from-[#009CDF] to-[#00c6ff]",
+                  points: [
+                    "Abgeschlossene Ausbildung im Elektrobereich",
+                    "Gebäude-Elektroinstallation Neu- und Altbau",
+                    "Photovoltaik & Wallboxen",
+                    "Führerschein Klasse B",
+                  ],
+                },
+                {
+                  icon: UserPlus,
+                  badge: null,
+                  title: "Quereinsteiger (m/w/d)",
+                  type: "Vollzeit · unbefristet",
+                  accent: "from-violet-500 to-purple-500",
+                  points: [
+                    "Handwerkliche Erfahrung willkommen",
+                    "Technisches Interesse & Lernbereitschaft",
+                    "Einarbeitung garantiert",
+                    "Kein Elektro-Vorwissen nötig",
+                  ],
+                },
+                {
+                  icon: Wrench,
+                  badge: null,
+                  title: "Elektrohelfer (m/w/d)",
+                  type: "Vollzeit · unbefristet",
+                  accent: "from-amber-500 to-orange-500",
+                  points: [
+                    "Unterstützung der Fachkräfte",
+                    "Handwerkliches Geschick",
+                    "Zuverlässigkeit & Teamgeist",
+                    "Faire Bezahlung, keine Vorkenntnisse nötig",
+                  ],
+                },
+                {
+                  icon: GraduationCap,
+                  badge: "Ausbildungsplatz",
+                  title: "Azubi Elektroniker Energie- & Gebäudetechnik (m/w/d)",
+                  type: "Ausbildung · 3,5 Jahre",
+                  accent: "from-emerald-500 to-teal-500",
+                  points: [
+                    "Hauptschul- oder Realschulabschluss",
+                    "Interesse an Elektrotechnik & Handwerk",
+                    "Start: August / September",
+                    "Sehr gute Übernahmechancen",
+                  ],
+                },
+              ].map((job, i) => (
+                <FadeIn key={i} delay={i * 0.08} className="h-full">
+                  <div className="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg hover:border-[#009CDF]/30 transition-all duration-300 h-full flex flex-col">
+                    <div className={`h-1.5 bg-gradient-to-r ${job.accent}`} />
+                    <div className="p-7 flex flex-col flex-1">
+                      <div className="flex items-start gap-4 mb-5">
+                        <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${job.accent} flex items-center justify-center shrink-0`}>
+                          <job.icon className="w-6 h-6 text-white" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          {job.badge && (
+                            <span className="inline-flex items-center text-xs font-bold px-2.5 py-1 rounded-full mb-1.5 bg-[#009CDF]/10 text-[#009CDF]">
+                              {job.badge}
+                            </span>
+                          )}
+                          <h3 className="font-heading font-bold text-gray-900 text-lg leading-snug">{job.title}</h3>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-5">
+                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                        Dortmund &amp; Umgebung &nbsp;·&nbsp; {job.type}
+                      </div>
+                      <ul className="space-y-2 mb-6 flex-1">
+                        {job.points.map((p, j) => (
+                          <li key={j} className="flex items-start gap-2 text-gray-600 text-sm">
+                            <CheckCircle className="w-4 h-4 text-[#009CDF] shrink-0 mt-0.5" />
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                      <button
+                        onClick={() => scrollTo("bewerbungsformular")}
+                        className="mt-auto w-full flex items-center justify-center gap-2 bg-gray-900 hover:bg-[#009CDF] text-white py-3 rounded-xl font-bold text-sm transition-all duration-300"
+                      >
+                        Jetzt bewerben <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ── 4. CHEF-STATEMENT ─────────────────────────────────────────── */}
-        <section className="py-24 bg-white border-b border-gray-100">
+        <section className="py-24 bg-gray-50 border-b border-gray-100">
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
 
@@ -421,81 +530,21 @@ export function Careers() {
           </div>
         </section>
 
-        {/* ── 5. TEAM-STIMMEN ───────────────────────────────────────────── */}
-        <section id="team" className="py-24 bg-gray-50 border-b border-gray-100">
-          <div className="container mx-auto px-4 md:px-6">
-            <FadeIn className="text-center mb-14">
-              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Das Team</p>
-              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">Was Kollegen sagen.</h2>
-              <p className="text-gray-500 text-lg">
-                {/* PLATZHALTER — werden durch echte Zitate ersetzt, sobald verfügbar */}
-                Echte Stimmen aus dem Team. <span className="text-amber-500 font-semibold text-sm">[Platzhalter — werden durch echte Zitate ersetzt]</span>
-              </p>
-            </FadeIn>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                {
-                  photo: "/img-team-voss.webp",  // Foto: Mitarbeiterin Voss
-                  name: "Sandra V.",
-                  since: "dabei seit 2018",
-                  quote: "Hier kennt man seinen Namen — und das meine ich ernst. Wenn ich ein Problem habe, rede ich direkt mit Michael, nicht mit irgendeiner Hotline.", // PLATZHALTER
-                },
-                {
-                  photo: null, // PLATZHALTER — echtes Foto folgt
-                  name: "Thomas K.",
-                  since: "dabei seit 2020",
-                  quote: "Nach dem letzten Job dachte ich, Handwerk geht immer so: lange Wege, kein Gehör. Hier ist das anders. Ich bin pünktlich zu Hause und werde fair bezahlt.", // PLATZHALTER
-                },
-                {
-                  photo: null, // PLATZHALTER — echtes Foto folgt
-                  name: "Azubi-Team",
-                  since: "Ausbildung läuft",
-                  quote: "Ich lerne hier nicht nur Theorie — ich bin von Anfang an auf echten Baustellen dabei. PV-Anlage, Wallbox, Zählerschrank: das sind keine Schulfächer, das ist mein Alltag.", // PLATZHALTER
-                },
-              ].map((item, i) => (
-                <FadeIn key={i} delay={i * 0.1}>
-                  <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-7 flex flex-col h-full">
-                    <div className="flex items-center gap-4 mb-5">
-                      {item.photo ? (
-                        <div className="w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-gray-100">
-                          <img src={item.photo} alt={item.name} className="w-full h-full object-cover" />
-                        </div>
-                      ) : (
-                        <div className="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center shrink-0 border-2 border-dashed border-gray-300">
-                          <span className="text-gray-400 text-xs font-medium text-center leading-tight">Foto folgt</span>
-                        </div>
-                      )}
-                      <div>
-                        <div className="font-heading font-bold text-gray-900">{item.name}</div>
-                        <div className="text-gray-400 text-xs flex items-center gap-1">
-                          <Star className="w-3 h-3 text-[#009CDF] fill-[#009CDF]" />
-                          {item.since}
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-gray-600 text-sm leading-relaxed flex-1 italic">„{item.quote}"</p>
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── 6. ABLAUF DER BEWERBUNG ───────────────────────────────────── */}
         <section className="py-24 bg-white border-b border-gray-100">
           <div className="container mx-auto px-4 md:px-6">
             <FadeIn className="text-center mb-14">
               <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Bewerbungsprozess</p>
               <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">So läuft es ab.</h2>
-              <p className="text-gray-500 text-lg">Drei Schritte — kein Papierkram, keine lange Wartezeit.</p>
+              <p className="text-gray-500 text-lg">Vier Schritte — kein Papierkram, keine lange Wartezeit.</p>
             </FadeIn>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
               {[
-                { step: "01", icon: Send,           title: "Bewerbung in 60 Sek.",       desc: "Nur Name und Handynummer nötig — kein Anschreiben, kein Account, kein Pflicht-Upload." },
-                { step: "02", icon: Phone,           title: "Michael ruft an",            desc: "Innerhalb von 48 Stunden meldet sich Michael persönlich bei dir — unkompliziert und direkt." },
-                { step: "03", icon: MessageSquare,   title: "Kennenlerntag auf der Baustelle", desc: "Du schaust dir an, wie wir arbeiten — danach entscheiden wir beide in Ruhe." },
+                { step: "01", icon: Send,         title: "Bewerbung in 60 Sek.",        desc: "Nur Name und Handynummer nötig — kein Anschreiben, kein Account." },
+                { step: "02", icon: Phone,         title: "Wir rufen dich an",           desc: "Michael meldet sich innerhalb von 48 Stunden persönlich bei dir." },
+                { step: "03", icon: MessageSquare, title: "Kennenlerntag",               desc: "Du schaust dir an, wie wir arbeiten — auf einer unserer Baustellen." },
+                { step: "04", icon: CheckCircle,   title: "Probetag",                    desc: "Ein Tag mitarbeiten — danach entscheiden wir beide gemeinsam." },
               ].map((s, i) => (
                 <FadeIn key={i} delay={i * 0.15}>
                   <div className="relative flex flex-col items-center text-center">
