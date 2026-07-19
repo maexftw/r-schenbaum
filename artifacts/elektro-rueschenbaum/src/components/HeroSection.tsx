@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { ArrowRight, Sun, Car, Zap, Phone, Award, ChevronDown } from "lucide-react";
+import { ArrowRight, Phone, Award, ChevronDown } from "lucide-react";
 
 /* ── Circuit animation canvas ───────────────────────────────────────────── */
 function CircuitCanvas() {
@@ -199,42 +199,6 @@ function Typewriter({ words }: { words: string[] }) {
   );
 }
 
-/* ── Service pill ───────────────────────────────────────────────────────── */
-function ServicePill({
-  icon: Icon,
-  label,
-  sub,
-  delay,
-  href,
-}: {
-  icon: React.ElementType;
-  label: string;
-  sub: string;
-  delay: number;
-  href: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 32, scale: 0.92 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.65, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-    >
-      <Link
-        href={href}
-        className="group flex flex-col items-center gap-3 px-6 py-5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10 hover:border-[#009CDF]/50 hover:shadow-[0_0_24px_rgba(0,156,223,0.25)] transition-all duration-300 cursor-pointer min-w-[140px]"
-      >
-        <div className="w-12 h-12 rounded-xl bg-[#009CDF]/20 flex items-center justify-center group-hover:bg-[#009CDF]/35 transition-colors duration-300">
-          <Icon className="w-6 h-6 text-[#00c6ff]" />
-        </div>
-        <div className="text-center">
-          <div className="text-white font-heading font-bold text-sm leading-tight">{label}</div>
-          <div className="text-white/50 text-xs mt-0.5">{sub}</div>
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
-
 /* ── Main component ─────────────────────────────────────────────────────── */
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -246,9 +210,22 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden"
-      style={{ background: "linear-gradient(135deg, #04111f 0%, #072038 40%, #0a2d4a 70%, #061828 100%)" }}
     >
-      {/* Circuit board animation */}
+      {/* Background photo */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/img-hero-new.jpg')" }}
+      />
+      {/* Dark gradient overlay — keeps text readable, creates electric-night feel */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(4,17,31,0.88) 0%, rgba(7,32,56,0.82) 40%, rgba(10,45,74,0.78) 70%, rgba(6,24,40,0.90) 100%)",
+        }}
+      />
+
+      {/* Circuit board animation on top of photo */}
       <CircuitCanvas />
 
       {/* Glow orbs */}
@@ -325,12 +302,6 @@ export function HeroSection() {
           </Link>
         </motion.div>
 
-        {/* Service pills */}
-        <div className="flex flex-wrap justify-center gap-4">
-          <ServicePill icon={Sun}  label="Photovoltaik"     sub="Planung & Montage"  delay={0.6} href="/leistungen/privatkunden/pv" />
-          <ServicePill icon={Car}  label="Wallbox"          sub="11/22 kW · Smart"   delay={0.72} href="/leistungen/privatkunden/wallbox" />
-          <ServicePill icon={Zap}  label="Zähleranlage"     sub="Smart Meter ready"  delay={0.84} href="/leistungen/privatkunden/zaehler" />
-        </div>
       </motion.div>
 
       {/* Scroll hint */}

@@ -274,7 +274,7 @@ export function Home() {
           </FadeIn>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
-            {/* Animated connector line */}
+            {/* Animated connector line — desktop only */}
             <div className="hidden md:block absolute top-8 left-[12%] right-[12%] h-px bg-border overflow-hidden">
               <motion.div
                 className="h-full bg-primary origin-left"
@@ -284,22 +284,20 @@ export function Home() {
                 transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.3 }}
               />
             </div>
-            <StaggerContainer className="contents" staggerDelay={0.15}>
-              {[
-                { n: 1, title: "Anfrage", desc: "Rufen Sie uns an oder schreiben Sie uns — wir melden uns innerhalb von 24 h." },
-                { n: 2, title: "Vor-Ort-Termin", desc: "Wir kommen zu Ihnen, schauen uns die Situation an und beraten Sie persönlich." },
-                { n: 3, title: "Transparentes Angebot", desc: "Sie erhalten ein verbindliches Angebot ohne versteckte Kosten." },
-                { n: 4, title: "Montage & Übergabe", desc: "Fachgerechte Ausführung, sorgfältige Übergabe und vollständige Dokumentation." },
-              ].map((step) => (
-                <StaggerItem key={step.n} className="flex flex-col items-center text-center">
-                  <div className="w-16 h-16 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center text-xl font-heading font-bold mb-5 shadow-[0_0_0_6px_hsl(var(--background))] relative z-10">
-                    {step.n}
-                  </div>
-                  <h3 className="text-lg font-heading font-bold mb-2">{step.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
+            {[
+              { n: 1, title: "Anfrage", desc: "Rufen Sie uns an oder schreiben Sie uns — wir melden uns innerhalb von 24 h." },
+              { n: 2, title: "Vor-Ort-Termin", desc: "Wir kommen zu Ihnen, schauen uns die Situation an und beraten Sie persönlich." },
+              { n: 3, title: "Transparentes Angebot", desc: "Sie erhalten ein verbindliches Angebot ohne versteckte Kosten." },
+              { n: 4, title: "Montage & Übergabe", desc: "Fachgerechte Ausführung, sorgfältige Übergabe und vollständige Dokumentation." },
+            ].map((step, i) => (
+              <FadeIn key={step.n} delay={i * 0.15} className="flex flex-col items-center text-center">
+                <div className="w-16 h-16 rounded-full bg-white border-2 border-primary text-primary flex items-center justify-center text-xl font-heading font-bold mb-5 shadow-[0_0_0_6px_hsl(var(--background))] relative z-10">
+                  {step.n}
+                </div>
+                <h3 className="text-lg font-heading font-bold mb-2">{step.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
+              </FadeIn>
+            ))}
           </div>
         </div>
       </section>
