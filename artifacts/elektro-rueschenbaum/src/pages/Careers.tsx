@@ -608,11 +608,7 @@ export function Careers() {
                 <div className="flex-1">
                   <h3 className="font-heading font-bold text-gray-900 text-xl mb-1">Kollegen empfehlen &amp; Prämie kassieren</h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    Kennst du jemanden, der zu uns passt? Empfiehl ihn oder sie — und du erhältst{" "}
-                    <strong>X € Werbeprämie</strong>{" "}
-                    nach bestandener Probezeit.{" "}
-                    {/* Betrag eintragen sobald intern festgelegt */}
-                    Einfach Michael kurz Bescheid geben.
+                    Kennst du jemanden, der zu uns passt? Empfiehl ihn oder sie — und du erhältst nach bestandener Probezeit eine Prämie. Einfach Michael kurz Bescheid geben.
                   </p>
                 </div>
                 <a
