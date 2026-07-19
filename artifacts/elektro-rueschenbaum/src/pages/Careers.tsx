@@ -598,50 +598,83 @@ export function Careers() {
         </section>
 
         {/* ── 6. ABLAUF DER BEWERBUNG ───────────────────────────────────── */}
-        <section className="py-24 bg-[#04111f]">
-          <div className="container mx-auto px-4 md:px-6">
+        <section className="py-24 bg-white border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+
             <FadeIn className="text-center mb-16">
               <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Bewerbungsprozess</p>
-              <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-4">So läuft es ab.</h2>
-              <p className="text-white/50 text-lg">Vier Schritte — kein Papierkram, keine lange Wartezeit.</p>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">So läuft es ab.</h2>
+              <p className="text-gray-500 text-lg">Vier Schritte — kein Papierkram, keine lange Wartezeit.</p>
             </FadeIn>
 
-            {/* Desktop: horizontal with connecting line | Mobile: vertical */}
-            <div className="relative max-w-5xl mx-auto">
-              {/* Connector line (desktop) */}
-              <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-[#009CDF]/40 to-transparent" />
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
-                {[
-                  { n: 1, icon: Send,          title: "60 Sek. bewerben",   desc: "Nur Name & Handynummer. Kein Anschreiben, kein Account, kein Pflicht-Upload." },
-                  { n: 2, icon: Phone,          title: "Wir rufen dich an",  desc: "Michael meldet sich innerhalb von 48 Stunden — direkt und persönlich." },
-                  { n: 3, icon: MessageSquare,  title: "Kennenlerntag",      desc: "Du schaust dir an, wie wir arbeiten — auf einer unserer Baustellen vor Ort." },
-                  { n: 4, icon: CheckCircle,    title: "Probetag",           desc: "Ein Tag mitarbeiten — danach entscheiden wir beide gemeinsam in Ruhe." },
-                ].map((s, i) => (
-                  <FadeIn key={i} delay={i * 0.12}>
-                    <div className="flex flex-col items-center text-center">
-                      {/* Number circle — large, clearly visible */}
-                      <div className="relative mb-6 z-10">
-                        <div className="w-20 h-20 rounded-full bg-[#009CDF] shadow-[0_0_32px_rgba(0,156,223,0.55)] flex items-center justify-center">
-                          <span className="text-3xl font-heading font-black text-white leading-none">{s.n}</span>
-                        </div>
+            <div className="space-y-4">
+              {([
+                {
+                  icon: Send,
+                  title: "In 60 Sekunden bewerben",
+                  desc: "Nur Name und Handynummer — kein Anschreiben, kein Konto, kein Pflicht-Upload. Formular unten ausfüllen, abschicken, fertig.",
+                  badge: "60 Sek.",
+                  bg: "bg-[#009CDF]",
+                },
+                {
+                  icon: Phone,
+                  title: "Wir rufen dich an",
+                  desc: "Michael meldet sich persönlich — innerhalb von 48 Stunden. Kurzes Gespräch, keine Prüfung, einfach kennenlernen.",
+                  badge: "innerhalb 48 Std.",
+                  bg: "bg-[#04111f]",
+                },
+                {
+                  icon: MessageSquare,
+                  title: "Kennenlerntag",
+                  desc: "Du kommst einen Tag zu uns auf die Baustelle, schaust dir an wie wir arbeiten — ohne Erwartungsdruck.",
+                  badge: "1 Tag",
+                  bg: "bg-[#009CDF]",
+                },
+                {
+                  icon: CheckCircle,
+                  title: "Probetag & Entscheidung",
+                  desc: "Ein Arbeitstag bei uns — danach entscheiden wir beide gemeinsam. Kein Druck auf beiden Seiten.",
+                  badge: "1 Tag",
+                  bg: "bg-[#04111f]",
+                },
+              ] as const).map((s, i) => (
+                <FadeIn key={i} delay={i * 0.1}>
+                  <motion.div
+                    whileHover={{ x: 4 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-300"
+                  >
+                    {/* Left panel — colored block */}
+                    <div className={`${s.bg} w-24 md:w-36 shrink-0 flex flex-col items-center justify-center gap-3 py-8 px-4`}>
+                      <span className="text-4xl md:text-6xl font-heading font-black text-white/20 leading-none select-none">
+                        {i + 1}
+                      </span>
+                      <div className="w-9 h-9 md:w-11 md:h-11 rounded-xl bg-white/15 flex items-center justify-center">
+                        <s.icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
                       </div>
-                      {/* Icon pill */}
-                      <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center mb-5">
-                        <s.icon className="w-6 h-6 text-[#009CDF]" />
-                      </div>
-                      <h3 className="font-heading font-bold text-white text-lg mb-2">{s.title}</h3>
-                      <p className="text-white/50 text-sm leading-relaxed max-w-[180px]">{s.desc}</p>
                     </div>
-                  </FadeIn>
-                ))}
-              </div>
+
+                    {/* Right panel — content */}
+                    <div className="flex-1 bg-white px-6 md:px-8 py-6 flex items-center justify-between gap-4">
+                      <div>
+                        <h3 className="font-heading font-bold text-gray-900 text-lg md:text-xl mb-1.5">
+                          {s.title}
+                        </h3>
+                        <p className="text-gray-500 text-sm leading-relaxed max-w-lg">{s.desc}</p>
+                      </div>
+                      <span className="shrink-0 hidden sm:flex items-center justify-center text-xs font-bold px-4 py-2 rounded-full bg-gray-50 border border-gray-200 text-gray-600 whitespace-nowrap">
+                        {s.badge}
+                      </span>
+                    </div>
+                  </motion.div>
+                </FadeIn>
+              ))}
             </div>
 
-            <FadeIn delay={0.5} className="text-center mt-14">
+            <FadeIn delay={0.5} className="text-center mt-12">
               <button
                 onClick={() => scrollTo("bewerbungsformular")}
-                className="inline-flex items-center gap-2 bg-[#009CDF] text-white px-10 py-4 rounded-full font-bold text-lg shadow-[0_0_32px_rgba(0,156,223,0.45)] hover:shadow-[0_0_48px_rgba(0,156,223,0.65)] hover:-translate-y-0.5 transition-all duration-300"
+                className="inline-flex items-center gap-2 bg-[#009CDF] text-white px-10 py-4 rounded-full font-bold text-lg shadow-[0_0_32px_rgba(0,156,223,0.3)] hover:shadow-[0_0_48px_rgba(0,156,223,0.5)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <Send className="w-5 h-5" />
                 Jetzt starten — in 60 Sekunden
