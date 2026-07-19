@@ -12,6 +12,7 @@ import { ServicesCommercial } from './pages/ServicesCommercial';
 import { ServiceDetailPrivate, ServiceDetailCommercial } from '@/pages/ServiceDetail';
 import { About } from './pages/About';
 import { Careers } from './pages/Careers';
+import { Ausbildung } from './pages/Ausbildung';
 import { Legal } from './pages/Legal';
 import { Contact } from './pages/Contact';
 
@@ -29,6 +30,7 @@ function Router() {
         <Route path="/leistungen/gewerbe/:service" component={ServiceDetailCommercial} />
         <Route path="/ueber-uns" component={About} />
         <Route path="/karriere" component={Careers} />
+        <Route path="/karriere/ausbildung" component={Ausbildung} />
         <Route path="/impressum" component={Legal} />
         <Route path="/kontakt" component={Contact} />
         <Route component={NotFound} />
