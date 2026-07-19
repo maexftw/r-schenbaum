@@ -1,33 +1,22 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/animations";
 import {
   Phone, ArrowRight, Home as HomeIcon, Building2, Sun,
-  Leaf, ShieldCheck, TrendingDown,
+  ShieldCheck,
   Car, Zap, ClipboardCheck, Wifi, Star, Award, Clock, Users, Lightbulb,
-  Factory, WrenchIcon, Network
+  Factory, Network
 } from "lucide-react";
 import { BuildingTech } from "@/components/BuildingTech";
+import { HeroSection } from "@/components/HeroSection";
 
 export function Home() {
   const [activeTab, setActiveTab] = useState<"privat" | "gewerbe">("privat");
 
   // ── Scroll tracking ──────────────────────────────────────
-  const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress: pageProgress } = useScroll();
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  // Scroll-progress bar (top of page)
   const scaleX = useSpring(pageProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
-
-  // Hero parallax
-  const videoY     = useTransform(heroProgress, [0, 1], ["0%", "28%"]);
-  const heroOpacity = useTransform(heroProgress, [0, 0.75], [1, 0]);
-  const heroTextY   = useTransform(heroProgress, [0, 1], ["0%", "15%"]);
 
   const reviews = [
     { name: "Stefan Graf", text: "Der Monteur hat einwandfrei gearbeitet, war sehr sachkundig und umsichtig. Es wurde alles zur vollsten Zufriedenheit und schnell erledigt.", rating: 5 },
@@ -63,92 +52,7 @@ export function Home() {
       />
 
       {/* ── SECTION 1: HERO ────────────────────────────────── */}
-      <section ref={heroRef} className="relative min-h-[100dvh] flex items-center overflow-hidden">
-        {/* Background video — parallax */}
-        <motion.video
-          className="absolute inset-0 z-0 w-full h-full object-cover"
-          style={{ y: videoY }}
-          src="/hero-gebaeudetechnik.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="/img-hero-home.jpg"
-        />
-        {/* Gradient: strong white on left, fades to semi-transparent on right */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-background via-background/85 to-background/30" />
-        {/* Bottom fade */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-background/50 via-transparent to-transparent" />
-        {/* Subtle top vignette */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-background/40 via-transparent to-transparent" />
-
-        <motion.div
-          style={{ opacity: heroOpacity, y: heroTextY }}
-          className="container mx-auto px-4 md:px-6 relative z-10 w-full pt-28 pb-20"
-        >
-          <div className="max-w-2xl">
-            <FadeIn delay={0.05}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-semibold mb-6">
-                <Award className="w-4 h-4" /> Meisterbetrieb · Dortmund & Umgebung
-              </div>
-            </FadeIn>
-
-            <FadeIn delay={0.1}>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight text-foreground leading-[1.1] mb-5">
-                Ihr Elektriker<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-500">
-                  für Dortmund.
-                </span>
-              </h1>
-            </FadeIn>
-
-            <FadeIn delay={0.2}>
-              <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
-                Wallbox, PV-Anlage, Gebäudesteuerung, Alarmanlage — maßgeschneiderte Elektrolösungen für Ihr Zuhause und Ihren Betrieb. Sauber. Zuverlässig. Persönlich.
-              </p>
-            </FadeIn>
-
-            <FadeIn delay={0.25} className="flex flex-wrap items-center gap-6 mb-10">
-              {[
-                { value: "50+", label: "Jahre Erfahrung" },
-                { value: "seit 1974", label: "Familienunternehmen" },
-              ].map(({ value, label }, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  {i > 0 && <div className="w-px h-7 bg-border hidden sm:block" />}
-                  <span className="text-2xl font-heading font-bold text-primary">{value}</span>
-                  <span className="text-sm text-muted-foreground">{label}</span>
-                </div>
-              ))}
-            </FadeIn>
-
-            <FadeIn delay={0.3} className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/kontakt"
-                className="group flex items-center justify-center gap-2 bg-primary text-white px-8 py-4 rounded-full font-bold shadow-[0_4px_24px_rgba(0,156,223,0.35)] hover:shadow-[0_4px_32px_rgba(0,156,223,0.55)] hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <ArrowRight className="w-5 h-5" />
-                Jetzt anfragen
-              </Link>
-              <Link
-                href="/leistungen"
-                className="group flex items-center justify-center gap-2 bg-white border border-border text-foreground px-8 py-4 rounded-full font-bold hover:border-primary/40 hover:shadow-md transition-all duration-300"
-              >
-                Leistungen entdecken
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </FadeIn>
-          </div>
-        </motion.div>
-
-        {/* Floating phone button */}
-        <a
-          href="tel:023048499"
-          className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-primary text-white shadow-[0_4px_20px_rgba(0,156,223,0.5)] hover:scale-110 transition-transform"
-        >
-          <div className="absolute inset-0 rounded-full border-2 border-primary animate-pulse-ring pointer-events-none" />
-          <Phone className="w-5 h-5" />
-        </a>
-      </section>
+      <HeroSection />
 
       {/* ── SECTION 2: MARQUEE ─────────────────────────────── */}
       <section className="py-5 border-y border-border bg-white overflow-hidden relative shadow-sm">
