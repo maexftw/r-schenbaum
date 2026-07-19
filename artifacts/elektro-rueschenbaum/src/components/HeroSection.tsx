@@ -168,54 +168,36 @@ function CircuitCanvas() {
   );
 }
 
-/* ── Background slideshow ───────────────────────────────────────────────── */
-const SLIDES = [
-  { src: "/img-haus.jpg",       label: "Einfamilienhaus" },
-  { src: "/img-wallbox.jpg",    label: "Wallbox" },
-  { src: "/img-pv.jpg",         label: "Photovoltaik" },
-  { src: "/img-smarthome.jpg",  label: "Smart Home" },
-  { src: "/img-zaehler.jpg",    label: "Zähleranlage" },
-  { src: "/img-hero-home.jpg",  label: "Gebäudetechnik" },
+/* ── Shared data: words and matching images (same index = same theme) ────── */
+const ENTRIES = [
+  { word: "Wallboxen.",     src: "/img-wallbox.jpg",   kb: { ix: "2%",  iy: "1%",  ax: "0%",  ay: "0%",  is: 1.10 } },
+  { word: "PV-Anlagen.",    src: "/img-pv.jpg",        kb: { ix: "-2%", iy: "0%",  ax: "0%",  ay: "-1%", is: 1.10 } },
+  { word: "Zähleranlagen.", src: "/img-zaehler.jpg",   kb: { ix: "0%",  iy: "2%",  ax: "-1%", ay: "0%",  is: 1.08 } },
+  { word: "Smart Home.",    src: "/img-smarthome.jpg", kb: { ix: "1%",  iy: "-1%", ax: "-1%", ay: "1%",  is: 1.10 } },
+  { word: "Dortmund.",      src: "/img-haus.jpg",      kb: { ix: "-1%", iy: "1%",  ax: "1%",  ay: "0%",  is: 1.12 } },
 ];
 
-// Ken-Burns direction alternates per slide so movement feels varied
-const KB_VARIANTS = [
-  { initial: { scale: 1.12, x: "2%",  y: "1%" },  animate: { scale: 1,    x: "0%",  y: "0%" } },
-  { initial: { scale: 1.1,  x: "-2%", y: "0%" },  animate: { scale: 1.04, x: "0%",  y: "-1%" } },
-  { initial: { scale: 1.08, x: "0%",  y: "2%" },  animate: { scale: 1.02, x: "-1%", y: "0%" } },
-  { initial: { scale: 1.1,  x: "1%",  y: "-1%" }, animate: { scale: 1,    x: "-1%", y: "1%" } },
-  { initial: { scale: 1.12, x: "-1%", y: "1%" },  animate: { scale: 1.03, x: "1%",  y: "0%" } },
-  { initial: { scale: 1.08, x: "0%",  y: "-2%" }, animate: { scale: 1,    x: "0%",  y: "0%" } },
-];
-
-function HeroSlideshow() {
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => setCurrent((c) => (c + 1) % SLIDES.length), 5500);
-    return () => clearInterval(id);
-  }, []);
-
+/* ── Background slideshow (controlled by parent idx) ────────────────────── */
+function HeroSlideshow({ current }: { current: number }) {
   return (
     <>
-      {/* Slides */}
       <AnimatePresence mode="sync">
-        {SLIDES.map((slide, i) =>
+        {ENTRIES.map((entry, i) =>
           i === current ? (
             <motion.div
-              key={slide.src}
+              key={entry.src}
               className="absolute inset-0 overflow-hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.4, ease: "easeInOut" }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
             >
               <motion.div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: `url('${slide.src}')` }}
-                initial={KB_VARIANTS[i % KB_VARIANTS.length].initial}
-                animate={KB_VARIANTS[i % KB_VARIANTS.length].animate}
-                transition={{ duration: 6.5, ease: "easeOut" }}
+                style={{ backgroundImage: `url('${entry.src}')` }}
+                initial={{ scale: entry.kb.is, x: entry.kb.ix, y: entry.kb.iy }}
+                animate={{ scale: 1, x: entry.kb.ax, y: entry.kb.ay }}
+                transition={{ duration: 7, ease: "easeOut" }}
               />
             </motion.div>
           ) : null
@@ -227,51 +209,45 @@ function HeroSlideshow() {
         className="absolute inset-0 z-[1]"
         style={{
           background:
-            "linear-gradient(160deg, rgba(4,17,31,0.82) 0%, rgba(7,32,56,0.75) 40%, rgba(10,45,74,0.70) 70%, rgba(4,17,31,0.88) 100%)",
+            "linear-gradient(160deg, rgba(4,17,31,0.82) 0%, rgba(7,32,56,0.76) 40%, rgba(10,45,74,0.70) 70%, rgba(4,17,31,0.88) 100%)",
         }}
       />
-
-      {/* Slide indicator dots */}
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-        {SLIDES.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            className={`rounded-full transition-all duration-500 ${
-              i === current
-                ? "w-6 h-1.5 bg-[#009CDF]"
-                : "w-1.5 h-1.5 bg-white/30 hover:bg-white/50"
-            }`}
-            aria-label={`Slide ${i + 1}`}
-          />
-        ))}
-      </div>
     </>
   );
 }
 
-/* ── Typewriter effect ──────────────────────────────────────────────────── */
-function Typewriter({ words }: { words: string[] }) {
-  const [idx, setIdx] = useState(0);
+/* ── Typewriter effect (controlled: fires onWordChange when word cycles) ─── */
+function Typewriter({
+  idx,
+  onWordChange,
+}: {
+  idx: number;
+  onWordChange: (next: number) => void;
+}) {
   const [displayed, setDisplayed] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const word = ENTRIES[idx].word;
 
   useEffect(() => {
-    const target = words[idx];
+    // Reset when idx changes from outside
+    setDisplayed("");
+    setDeleting(false);
+  }, [idx]);
+
+  useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>;
 
-    if (!deleting && displayed.length < target.length) {
-      timeout = setTimeout(() => setDisplayed(target.slice(0, displayed.length + 1)), 55);
-    } else if (!deleting && displayed.length === target.length) {
-      timeout = setTimeout(() => setDeleting(true), 2200);
+    if (!deleting && displayed.length < word.length) {
+      timeout = setTimeout(() => setDisplayed(word.slice(0, displayed.length + 1)), 55);
+    } else if (!deleting && displayed.length === word.length) {
+      timeout = setTimeout(() => setDeleting(true), 2400);
     } else if (deleting && displayed.length > 0) {
       timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 28);
     } else if (deleting && displayed.length === 0) {
-      setDeleting(false);
-      setIdx((i) => (i + 1) % words.length);
+      onWordChange((idx + 1) % ENTRIES.length);
     }
     return () => clearTimeout(timeout);
-  }, [displayed, deleting, idx, words]);
+  }, [displayed, deleting, word, idx, onWordChange]);
 
   return (
     <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00c6ff] to-[#009CDF]">
@@ -288,13 +264,16 @@ export function HeroSection() {
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
+  // Shared index — drives both background image and typewriter word in lockstep
+  const [idx, setIdx] = useState(0);
+
   return (
     <section
       ref={sectionRef}
       className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden"
     >
-      {/* Crossfade background slideshow + overlay */}
-      <HeroSlideshow />
+      {/* Crossfade background slideshow — controlled by shared idx */}
+      <HeroSlideshow current={idx} />
 
       {/* Circuit board animation on top */}
       <CircuitCanvas />
@@ -335,7 +314,7 @@ export function HeroSection() {
           Ihr Elektriker
           <br />
           für&nbsp;
-          <Typewriter words={["Wallboxen.", "PV-Anlagen.", "Zähleranlagen.", "Smart Home.", "Dortmund."]} />
+          <Typewriter idx={idx} onWordChange={setIdx} />
         </motion.h1>
 
         {/* Sub */}
