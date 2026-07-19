@@ -193,7 +193,7 @@ export function Careers() {
         {/* Parallax background */}
         <motion.div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/img-karriere-hero.jpg')", y: heroY }}
+          style={{ backgroundImage: "url('/img-zaehler.jpg')", y: heroY }}
         />
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#04111f] via-[#04111f]/70 to-[#04111f]/20" />
@@ -251,10 +251,8 @@ export function Careers() {
 
           {/* Stats row */}
           <FadeIn delay={0.5}>
-            <div className="mt-16 pt-10 border-t border-white/15 grid grid-cols-3 gap-8 max-w-lg">
+            <div className="mt-16 pt-10 border-t border-white/15 inline-flex">
               <Counter to={50} suffix="+" label="Jahre Erfahrung" />
-              <Counter to={20} suffix="+" label="Mitarbeitende" />
-              <Counter to={98} suffix="%" label="Weiterempfehlung" />
             </div>
           </FadeIn>
         </motion.div>
