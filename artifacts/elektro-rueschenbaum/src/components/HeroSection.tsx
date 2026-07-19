@@ -168,6 +168,88 @@ function CircuitCanvas() {
   );
 }
 
+/* ── Background slideshow ───────────────────────────────────────────────── */
+const SLIDES = [
+  { src: "/img-haus.jpg",       label: "Einfamilienhaus" },
+  { src: "/img-wallbox.jpg",    label: "Wallbox" },
+  { src: "/img-pv.jpg",         label: "Photovoltaik" },
+  { src: "/img-smarthome.jpg",  label: "Smart Home" },
+  { src: "/img-zaehler.jpg",    label: "Zähleranlage" },
+  { src: "/img-hero-home.jpg",  label: "Gebäudetechnik" },
+];
+
+// Ken-Burns direction alternates per slide so movement feels varied
+const KB_VARIANTS = [
+  { initial: { scale: 1.12, x: "2%",  y: "1%" },  animate: { scale: 1,    x: "0%",  y: "0%" } },
+  { initial: { scale: 1.1,  x: "-2%", y: "0%" },  animate: { scale: 1.04, x: "0%",  y: "-1%" } },
+  { initial: { scale: 1.08, x: "0%",  y: "2%" },  animate: { scale: 1.02, x: "-1%", y: "0%" } },
+  { initial: { scale: 1.1,  x: "1%",  y: "-1%" }, animate: { scale: 1,    x: "-1%", y: "1%" } },
+  { initial: { scale: 1.12, x: "-1%", y: "1%" },  animate: { scale: 1.03, x: "1%",  y: "0%" } },
+  { initial: { scale: 1.08, x: "0%",  y: "-2%" }, animate: { scale: 1,    x: "0%",  y: "0%" } },
+];
+
+function HeroSlideshow() {
+  const [current, setCurrent] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setCurrent((c) => (c + 1) % SLIDES.length), 5500);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <>
+      {/* Slides */}
+      <AnimatePresence mode="sync">
+        {SLIDES.map((slide, i) =>
+          i === current ? (
+            <motion.div
+              key={slide.src}
+              className="absolute inset-0 overflow-hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.4, ease: "easeInOut" }}
+            >
+              <motion.div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{ backgroundImage: `url('${slide.src}')` }}
+                initial={KB_VARIANTS[i % KB_VARIANTS.length].initial}
+                animate={KB_VARIANTS[i % KB_VARIANTS.length].animate}
+                transition={{ duration: 6.5, ease: "easeOut" }}
+              />
+            </motion.div>
+          ) : null
+        )}
+      </AnimatePresence>
+
+      {/* Dark overlay */}
+      <div
+        className="absolute inset-0 z-[1]"
+        style={{
+          background:
+            "linear-gradient(160deg, rgba(4,17,31,0.82) 0%, rgba(7,32,56,0.75) 40%, rgba(10,45,74,0.70) 70%, rgba(4,17,31,0.88) 100%)",
+        }}
+      />
+
+      {/* Slide indicator dots */}
+      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+        {SLIDES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`rounded-full transition-all duration-500 ${
+              i === current
+                ? "w-6 h-1.5 bg-[#009CDF]"
+                : "w-1.5 h-1.5 bg-white/30 hover:bg-white/50"
+            }`}
+            aria-label={`Slide ${i + 1}`}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
 /* ── Typewriter effect ──────────────────────────────────────────────────── */
 function Typewriter({ words }: { words: string[] }) {
   const [idx, setIdx] = useState(0);
@@ -211,21 +293,10 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden"
     >
-      {/* Background photo */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/img-hero-new.jpg')" }}
-      />
-      {/* Dark gradient overlay — keeps text readable, creates electric-night feel */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(4,17,31,0.88) 0%, rgba(7,32,56,0.82) 40%, rgba(10,45,74,0.78) 70%, rgba(6,24,40,0.90) 100%)",
-        }}
-      />
+      {/* Crossfade background slideshow + overlay */}
+      <HeroSlideshow />
 
-      {/* Circuit board animation on top of photo */}
+      {/* Circuit board animation on top */}
       <CircuitCanvas />
 
       {/* Glow orbs */}
