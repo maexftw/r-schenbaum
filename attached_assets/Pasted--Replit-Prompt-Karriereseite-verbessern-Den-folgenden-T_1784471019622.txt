@@ -1,0 +1,75 @@
+# Replit-Prompt: Karriereseite verbessern
+
+## Den folgenden Text in Replit Agent einfügen:
+
+Überarbeite und erweitere die bestehende Karriereseite (/karriere). Behalte die vorhandenen Inhalte als Basis, verbessere Texte und Struktur und ergänze die unten beschriebenen Abschnitte. Design, Farben, Schriften und Effekte exakt wie auf den übrigen Seiten der Website (gleiche Navigation, gleicher Footer, gleiche Scroll-Reveal-Animationen). Sprache Deutsch; Bewerber werden geduzt, das wirkt im Handwerk nahbarer – falls die restliche Seite siezt, ist das auf der Karriereseite bewusst anders.
+
+ZIEL DER SEITE
+Die Seite hat genau ein Ziel: dass sich Elektroniker/innen für Energie- und Gebäudetechnik sowie Auszubildende in unter 60 Sekunden bewerben. Jeder Abschnitt endet gedanklich beim Bewerbungs-Button. Sticky Bewerbungs-Button auf Mobilgeräten am unteren Bildschirmrand.
+
+AUFBAU DER SEITE (in dieser Reihenfolge)
+
+1. HERO
+- Headline in Richtung: "Elektriker (m/w/d) in Dortmund – Feierabend zu Hause statt Montage." Subline: Zukunftstechnik (PV, Wallbox, Zählerschränke) beim Meisterbetrieb mit über 50 Jahren Geschichte.
+- Zwei Buttons: "In 60 Sekunden bewerben" (springt zum Formular) und "Team kennenlernen" (springt zum Team-Abschnitt).
+- Badge/Hinweis: "Wir melden uns innerhalb von 48 Stunden."
+
+2. BENEFITS — GENAU DIESE SECHS, als Kachel-Grid mit Icons (keine weiteren erfinden):
+- Feierabend zu Hause: regionale Baustellen in Dortmund und Umgebung, keine Montage quer durch Deutschland.
+- Betriebliche Altersvorsorge: mit Arbeitgeberzuschuss.
+- Top-Werkzeug und -Ausstattung: modernes Akku-System, hochwertige Arbeitskleidung, gut ausgestattete Firmenwagen.
+- Weiterbildung mit Ansage: Herstellerschulungen mit Zertifikat für Wechselrichter, Speicher und Wallboxen – du arbeitest an Zukunftstechnik, nicht nur an Altbau-Elektrik. (Wichtig: KEINE Meister-/Technikerförderung versprechen, nur Schulungen.)
+- Geburtstag frei: dein Geburtstag ist bei uns arbeitsfrei.
+- Freie Getränke: Kaffee, Wasser und Kaltgetränke gehen aufs Haus.
+
+3. SO ARBEITEN WIR — kurzer Kultur-Abschnitt, konkret statt floskelhaft:
+- Familiärer Betrieb mit kurzen Wegen: Der Chef ist selbst auf den Baustellen ansprechbar, Entscheidungen fallen schnell.
+- Transparenz und offenes Ohr: regelmäßige kurze Team-Runden, Probleme werden direkt angesprochen und gelöst.
+- Was wir machen: Photovoltaik, Wallboxen und Zählerschrank-Modernisierung als Schwerpunkte – dazu das klassische Elektrohandwerk.
+- "Ein typischer Tag bei uns" als kleine Zeitleiste: 7:30 Treffen am Betrieb und Materialausgabe → regionale Baustelle → gemeinsame Pause → 16:15 Feierabend, danach bist du zu Hause statt im Hotel.
+
+4. CHEF-STATEMENT
+- Abschnitt mit Foto-Platzhalter (klar beschriftet: "Foto: Michael Giesenkirchen") und 3–4 persönlichen Sätzen von Inhaber Michael Giesenkirchen: warum es den Betrieb seit über 50 Jahren gibt, wen er sucht, was ihm im Umgang wichtig ist. Ton: ehrlich, bodenständig, kein Marketing-Sprech.
+
+5. TEAM-STIMMEN
+- Zwei bis drei kurze Zitat-Karten von Mitarbeitern mit Foto-Platzhalter, Vorname und "dabei seit …". Als Platzhaltertexte realistische Beispiele einsetzen, deutlich als PLATZHALTER markieren (werden später durch echte Zitate ersetzt).
+
+6. ABLAUF DER BEWERBUNG — 3 Schritte als Zeitleiste:
+- Schritt 1: Bewerbung in 60 Sekunden (nur Name und Handynummer nötig).
+- Schritt 2: Michael ruft dich innerhalb von 48 Stunden an.
+- Schritt 3: Kennenlerntag auf einer unserer Baustellen – danach entscheiden beide Seiten.
+
+7. FAQ — aufklappbare Fragen (details/summary oder Accordion):
+- Muss ich auf Montage? (Nein, wir arbeiten regional in Dortmund und Umgebung.)
+- Wie sind die Arbeitszeiten? (Montag bis Freitag 7:30–16:15 Uhr, planbar und verlässlich – Wochenendarbeit nur in Ausnahmen.)
+- Ich habe keinen aktuellen Lebenslauf – kann ich mich trotzdem bewerben? (Ja, Name und Nummer reichen.)
+- Wie läuft die Probezeit?
+- Bildet ihr aus? (Ja – Hinweis auf Ausbildungsplatz Elektroniker/in für Energie- und Gebäudetechnik.)
+
+8. MITARBEITER-WERBEN-MITARBEITER
+- Kurzer Hinweis-Banner: Wer uns einen neuen Kollegen empfiehlt, erhält eine Prämie nach bestandener Probezeit. (Betrag als Platzhalter "X €" lassen.)
+
+9. BEWERBUNGSFORMULAR — das Herzstück:
+- Überschrift "In 60 Sekunden bewerben". Felder: Name*, Handynummer*, optional: Beruf/Qualifikation (Auswahl: Geselle / Meister / Azubi gesucht / Quereinsteiger), optionales Freitextfeld, optionaler Datei-Upload für Lebenslauf (ausdrücklich freiwillig), Datenschutz-Checkbox*.
+- Kein Anschreiben, kein Pflicht-Upload, kein Account.
+- Absenden per fetch() an einen Backend-Endpoint /api/bewerbung, der die Bewerbung per E-Mail an m.giesenkirchen@elektro-rueschenbaum.de sendet und lokal protokolliert. Honeypot-Feld gegen Spam. Erfolgsmeldung: "Danke! Michael meldet sich innerhalb von 48 Stunden bei dir."
+- Direkt unter dem Formular alternativ: "Lieber direkt anrufen? 02304 / 8499" als klickbarer tel:-Link und optional ein WhatsApp-Button (wa.me-Link, Nummer als Platzhalter, mit Kommentar im Code, wo sie eingetragen wird).
+
+SEO
+- Title und Meta-Description der Seite auf "Elektriker Jobs Dortmund" / "Elektroniker Energie- und Gebäudetechnik Dortmund Stellenangebot" optimieren.
+- Strukturierte Daten (JSON-LD, Schema.org JobPosting) für die Stelle Elektroniker/in für Energie- und Gebäudetechnik einbauen, damit die Anzeige bei Google Jobs erscheinen kann. Gehaltsangabe im Schema weglassen, solange keine Spanne definiert ist.
+
+WICHTIG
+- Keine Benefits erfinden, die oben nicht stehen. Keine Gehaltsangaben erfinden. Die 4-Tage-Woche NICHT erwähnen – falls sie irgendwo auf der bestehenden Karriereseite vorkommt, entfernen.
+- Alle Bild-Platzhalter klar beschriften, damit sie später leicht durch echte Fotos ersetzt werden können.
+- Seite responsiv testen (375 px und Desktop), Formular-Validierung mit verständlichen deutschen Fehlermeldungen.
+
+---
+
+## Später ergänzen (wenn entschieden)
+
+- Gehaltsspanne in Anzeige + JobPosting-Schema eintragen (bringt messbar mehr Bewerbungen).
+- Betrag der Werbeprämie festlegen und "X €" ersetzen.
+- Echte Fotos (Michael, Team, Baustellen) und echte Team-Zitate einsetzen.
+- WhatsApp-Nummer eintragen.
+- Sobald die 4-Tage-Woche eingeführt und im Pilot bewährt ist: als hervorgehobenes Top-Benefit ergänzen (dann wird sie dein stärkstes Recruiting-Argument).

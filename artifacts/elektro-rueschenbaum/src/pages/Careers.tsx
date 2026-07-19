@@ -2,60 +2,79 @@ import { useState, useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, AnimatePresence, useInView } from "framer-motion";
 import { FadeIn } from "@/components/ui/animations";
 import {
-  Phone, CheckCircle, Zap, UserPlus, Banknote, Car, Heart,
-  ArrowRight, GraduationCap, Star, MapPin, Clock, ChevronDown,
-  TrendingUp, Shield, Users, Send,
+  Phone, CheckCircle, Home, Shield, Wrench, GraduationCap, Gift, Coffee,
+  ArrowRight, ChevronDown, Send, Clock, MessageSquare, Star, Users,
 } from "lucide-react";
 
-/* ─── Counter ──────────────────────────────────────────────────────────── */
+/* ─── SEO helpers ──────────────────────────────────────────────────────── */
+const JOB_POSTING_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  title: "Elektroniker/in für Energie- und Gebäudetechnik (m/w/d)",
+  description:
+    "Elektrotechniker gesucht in Dortmund. Familienbetrieb seit 1974, keine Montagetätigkeit, regionale Baustellen. Schwerpunkte: Photovoltaik, Wallboxen, Zählerschrank-Modernisierung.",
+  datePosted: "2025-01-01",
+  employmentType: "FULL_TIME",
+  hiringOrganization: {
+    "@type": "Organization",
+    name: "Elektrotechnik Rüschenbaum",
+    sameAs: "https://www.elektro-rueschenbaum.de",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Dortmund",
+      addressRegion: "NRW",
+      addressCountry: "DE",
+    },
+  },
+  jobLocation: {
+    "@type": "Place",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Dortmund",
+      addressRegion: "NRW",
+      addressCountry: "DE",
+    },
+  },
+  occupationalCategory: "47-2111.00",
+  validThrough: "2025-12-31",
+});
 
+/* ─── Counter ──────────────────────────────────────────────────────────── */
 function Counter({ to, suffix = "", label }: { to: number; suffix?: string; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
   const [val, setVal] = useState(0);
-
   useEffect(() => {
     if (!inView) return;
-    let current = 0;
-    const duration = 1400;
-    const steps = 60;
-    const increment = to / steps;
-    const interval = duration / steps;
+    let cur = 0;
+    const inc = to / 60;
     const id = setInterval(() => {
-      current += increment;
-      if (current >= to) {
-        setVal(to);
-        clearInterval(id);
-      } else {
-        setVal(Math.floor(current));
-      }
-    }, interval);
+      cur += inc;
+      if (cur >= to) { setVal(to); clearInterval(id); }
+      else setVal(Math.floor(cur));
+    }, 1400 / 60);
     return () => clearInterval(id);
   }, [inView, to]);
-
   return (
     <div ref={ref} className="flex flex-col items-center">
-      <span className="text-5xl md:text-6xl font-heading font-bold text-white">
-        {val}{suffix}
-      </span>
+      <span className="text-5xl md:text-6xl font-heading font-bold text-white">{val}{suffix}</span>
       <span className="text-white/60 text-sm mt-1 text-center">{label}</span>
     </div>
   );
 }
 
 /* ─── Benefit tile ─────────────────────────────────────────────────────── */
-function BenefitTile({
-  icon: Icon, title, desc, color,
-}: { icon: React.ElementType; title: string; desc: string; color: string }) {
+function BenefitTile({ icon: Icon, title, desc, accent }: {
+  icon: React.ElementType; title: string; desc: string; accent: string;
+}) {
   return (
     <motion.div
       whileHover={{ y: -4, scale: 1.02 }}
-      transition={{ duration: 0.25 }}
-      className="group relative bg-white border border-gray-100 rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-[#009CDF]/30 transition-all duration-300 overflow-hidden"
+      transition={{ duration: 0.22 }}
+      className="relative bg-white border border-gray-100 rounded-3xl p-7 shadow-sm hover:shadow-xl hover:border-[#009CDF]/30 transition-all duration-300 overflow-hidden"
     >
-      <div className={`absolute top-0 left-0 w-full h-1 ${color} rounded-t-3xl`} />
-      <div className={`w-14 h-14 rounded-2xl ${color.replace("bg-", "bg-").replace("gradient-to-r", "gradient-to-br")} bg-opacity-10 flex items-center justify-center mb-5`}
-        style={{ background: "rgba(0,156,223,0.08)" }}>
+      <div className={`absolute top-0 left-0 w-full h-1 ${accent}`} />
+      <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5" style={{ background: "rgba(0,156,223,0.08)" }}>
         <Icon className="w-7 h-7 text-[#009CDF]" />
       </div>
       <h3 className="font-heading font-bold text-gray-900 text-lg mb-2">{title}</h3>
@@ -64,560 +83,656 @@ function BenefitTile({
   );
 }
 
-/* ─── Job card ─────────────────────────────────────────────────────────── */
-function JobCard({
-  icon: Icon,
-  badge,
-  badgeColor,
-  title,
-  type,
-  location,
-  bullets,
-  delay,
-  onApply,
-}: {
-  icon: React.ElementType;
-  badge?: string;
-  badgeColor?: string;
-  title: string;
-  type: string;
-  location: string;
-  bullets: string[];
-  delay: number;
-  onApply: () => void;
-}) {
+/* ─── FAQ accordion item ───────────────────────────────────────────────── */
+function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <FadeIn delay={delay}>
-      <div className="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg hover:border-[#009CDF]/30 transition-all duration-300">
-        {/* Top accent */}
-        <div className="h-1.5 bg-gradient-to-r from-[#009CDF] to-[#00c6ff]" />
-
-        <div className="p-7 md:p-8">
-          <div className="flex items-start justify-between gap-4 mb-5">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#009CDF]/10 flex items-center justify-center shrink-0">
-                <Icon className="w-7 h-7 text-[#009CDF]" />
-              </div>
-              <div>
-                {badge && (
-                  <span className={`inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full mb-1.5 ${badgeColor}`}>
-                    <Star className="w-3 h-3" /> {badge}
-                  </span>
-                )}
-                <h3 className="font-heading font-bold text-gray-900 text-xl leading-tight">{title}</h3>
-              </div>
-            </div>
-            <button
-              onClick={onApply}
-              className="hidden sm:flex shrink-0 items-center gap-2 bg-[#009CDF] text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-[#0089c7] hover:shadow-[0_0_20px_rgba(0,156,223,0.35)] transition-all"
-            >
-              Bewerben <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="flex flex-wrap gap-3 mb-5">
-            <span className="flex items-center gap-1.5 text-xs text-gray-500 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-100">
-              <Clock className="w-3.5 h-3.5" /> {type}
-            </span>
-            <span className="flex items-center gap-1.5 text-xs text-gray-500 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-100">
-              <MapPin className="w-3.5 h-3.5" /> {location}
-            </span>
-          </div>
-
-          {/* Collapsible bullets */}
-          <AnimatePresence initial={false}>
-            {open && (
-              <motion.ul
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-2.5 overflow-hidden mb-5"
-              >
-                {bullets.map((b, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-gray-600 text-sm">
-                    <CheckCircle className="w-4 h-4 text-[#009CDF] shrink-0 mt-0.5" />
-                    {b}
-                  </li>
-                ))}
-              </motion.ul>
-            )}
-          </AnimatePresence>
-
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2">
-            <button
-              onClick={() => setOpen((o) => !o)}
-              className="flex items-center gap-1.5 text-sm text-[#009CDF] font-semibold hover:underline"
-            >
-              {open ? "Weniger anzeigen" : "Details anzeigen"}
-              <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} />
-            </button>
-            <button
-              onClick={onApply}
-              className="sm:hidden w-full flex items-center justify-center gap-2 bg-[#009CDF] text-white px-5 py-3 rounded-full text-sm font-bold"
-            >
-              Jetzt bewerben <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </FadeIn>
+    <div className="border border-gray-200 rounded-2xl overflow-hidden">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-gray-800 hover:text-[#009CDF] transition-colors"
+      >
+        <span>{q}</span>
+        <ChevronDown className={`w-5 h-5 shrink-0 text-[#009CDF] transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28 }}
+            className="overflow-hidden"
+          >
+            <p className="px-6 pb-5 text-gray-600 leading-relaxed">{a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
+/* ─── Input / Textarea shared style ────────────────────────────────────── */
+const fieldCls = "w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#009CDF]/40 focus:border-[#009CDF] transition-all";
+
 /* ─── Main page ────────────────────────────────────────────────────────── */
 export function Careers() {
-  const [formStatus, setFormStatus] = useState<"idle" | "success">("idle");
-  const heroRef = useRef<HTMLElement>(null);
+  const heroRef  = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+  const heroY       = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-  const scrollToForm = (job?: string) => {
-    document.getElementById("bewerbungsformular")?.scrollIntoView({ behavior: "smooth" });
-    if (job) {
-      const el = document.getElementById("job") as HTMLSelectElement;
-      if (el) el.value = job;
+  /* Form state */
+  const [fields,    setFields]    = useState({ name: "", phone: "", qual: "", message: "", datenschutz: false, website: "" });
+  const [errors,    setErrors]    = useState<Record<string, string>>({});
+  const [formState, setFormState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [fileName,  setFileName]  = useState<string>("");
+
+  /* SEO */
+  useEffect(() => {
+    document.title = "Elektriker Jobs Dortmund | Elektrotechnik Rüschenbaum";
+    let meta = document.querySelector<HTMLMetaElement>("meta[name='description']");
+    if (!meta) { meta = document.createElement("meta"); meta.name = "description"; document.head.appendChild(meta); }
+    meta.content = "Elektroniker/in für Energie- und Gebäudetechnik (m/w/d) in Dortmund gesucht. Familienbetrieb seit 1974, keine Montage, Photovoltaik & Wallbox. Jetzt in 60 Sek. bewerben.";
+    // JSON-LD JobPosting
+    const id = "jobposting-ld";
+    if (!document.getElementById(id)) {
+      const s = document.createElement("script"); s.id = id; s.type = "application/ld+json";
+      s.text = JOB_POSTING_LD; document.head.appendChild(s);
+    }
+    return () => {
+      document.title = "Elektrotechnik Rüschenbaum";
+      document.getElementById(id)?.remove();
+    };
+  }, []);
+
+  const scrollTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+  const validate = () => {
+    const e: Record<string, string> = {};
+    if (!fields.name.trim())  e.name  = "Bitte gib deinen Namen ein.";
+    if (!fields.phone.trim()) e.phone = "Bitte gib deine Handynummer ein.";
+    if (!fields.datenschutz)  e.datenschutz = "Bitte stimme der Datenschutzerklärung zu.";
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
+    // Honeypot — silently discard bots
+    if (fields.website) { setFormState("success"); return; }
+    setFormState("loading");
+    try {
+      const res = await fetch("/api/bewerbung", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fields.name,
+          phone: fields.phone,
+          qual: fields.qual,
+          message: fields.message,
+          cv: fileName || null,
+        }),
+      });
+      setFormState(res.ok ? "success" : "error");
+    } catch {
+      setFormState("error");
     }
   };
 
+  const setField = (k: string, v: string | boolean) =>
+    setFields((f) => ({ ...f, [k]: v }));
+
+  /* ── Render ─────────────────────────────────────────────────────────── */
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-
-      {/* ── HERO ──────────────────────────────────────────────────────── */}
-      <section
-        ref={heroRef}
-        className="relative min-h-[92vh] flex items-end overflow-hidden"
-      >
-        {/* Parallax background */}
-        <motion.div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/img-zaehler.jpg')", y: heroY }}
-        />
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#04111f] via-[#04111f]/70 to-[#04111f]/20" />
-        {/* Blue glow bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-[#009CDF]/15 to-transparent" />
-
-        <motion.div
-          style={{ opacity: heroOpacity }}
-          className="relative z-10 w-full container mx-auto px-4 md:px-6 pb-20 pt-32"
+    <>
+      {/* Sticky mobile CTA */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden px-4 pb-4 pt-2 bg-gradient-to-t from-white/95 to-transparent pointer-events-none">
+        <button
+          onClick={() => scrollTo("bewerbungsformular")}
+          className="pointer-events-auto w-full flex items-center justify-center gap-2 bg-[#009CDF] text-white py-4 rounded-2xl font-bold text-base shadow-[0_4px_24px_rgba(0,156,223,0.4)]"
         >
-          <div className="max-w-3xl">
-            <FadeIn>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#009CDF]/40 bg-[#009CDF]/15 text-[#00c6ff] text-sm font-semibold mb-6 backdrop-blur-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00c6ff] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00c6ff]" />
-                </span>
-                Wir stellen ein — Dortmund & Umgebung
+          <Send className="w-4 h-4" />
+          In 60 Sek. bewerben
+        </button>
+      </div>
+
+      <div className="flex flex-col min-h-screen bg-gray-50">
+
+        {/* ── 1. HERO ───────────────────────────────────────────────────── */}
+        <section ref={heroRef} className="relative min-h-[92vh] flex items-end overflow-hidden">
+          <motion.div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: "url('/img-zaehler.jpg')", y: heroY }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#04111f] via-[#04111f]/70 to-[#04111f]/20" />
+          <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-[#009CDF]/15 to-transparent" />
+
+          <motion.div style={{ opacity: heroOpacity }} className="relative z-10 w-full container mx-auto px-4 md:px-6 pb-20 pt-32">
+            <div className="max-w-3xl">
+              <FadeIn>
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#009CDF]/40 bg-[#009CDF]/15 text-[#00c6ff] text-sm font-semibold mb-6 backdrop-blur-sm">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00c6ff] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00c6ff]" />
+                  </span>
+                  Wir melden uns innerhalb von 48 Stunden.
+                </div>
+              </FadeIn>
+
+              <FadeIn delay={0.1}>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-white leading-[1.08] mb-6">
+                  Elektriker (m/w/d) in Dortmund –<br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009CDF] to-[#00c6ff]">
+                    Feierabend zu Hause statt Montage.
+                  </span>
+                </h1>
+              </FadeIn>
+
+              <FadeIn delay={0.2}>
+                <p className="text-white/70 text-xl leading-relaxed mb-10 max-w-2xl">
+                  Zukunftstechnik (PV, Wallbox, Zählerschränke) beim Meisterbetrieb mit über 50 Jahren Geschichte.
+                </p>
+              </FadeIn>
+
+              <FadeIn delay={0.3}>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <button
+                    onClick={() => scrollTo("bewerbungsformular")}
+                    className="flex items-center justify-center gap-2 bg-[#009CDF] text-white px-9 py-4 rounded-full font-bold text-lg shadow-[0_0_32px_rgba(0,156,223,0.45)] hover:shadow-[0_0_48px_rgba(0,156,223,0.65)] hover:-translate-y-0.5 transition-all duration-300"
+                  >
+                    <Send className="w-5 h-5" />
+                    In 60 Sekunden bewerben
+                  </button>
+                  <button
+                    onClick={() => scrollTo("team")}
+                    className="flex items-center justify-center gap-2 border border-white/25 text-white/85 hover:text-white hover:border-white/50 px-9 py-4 rounded-full font-bold text-lg transition-all duration-300 backdrop-blur-sm"
+                  >
+                    <Users className="w-5 h-5" />
+                    Team kennenlernen
+                  </button>
+                </div>
+              </FadeIn>
+            </div>
+
+            <FadeIn delay={0.5}>
+              <div className="mt-16 pt-10 border-t border-white/15 inline-flex">
+                <Counter to={50} suffix="+" label="Jahre Erfahrung" />
               </div>
             </FadeIn>
+          </motion.div>
 
-            <FadeIn delay={0.1}>
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-heading font-bold text-white leading-[1.05] mb-6">
-                Deine Karriere<br />
-                bei <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#009CDF] to-[#00c6ff]">Rüschenbaum.</span>
-              </h1>
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }}
+            className="absolute bottom-6 right-8 z-10 flex flex-col items-center gap-1 text-white/30 text-xs"
+          >
+            <motion.div animate={{ y: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
+              <ChevronDown className="w-5 h-5" />
+            </motion.div>
+          </motion.div>
+        </section>
+
+        {/* ── 2. BENEFITS ───────────────────────────────────────────────── */}
+        <section className="py-24 bg-white border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6">
+            <FadeIn className="text-center mb-14">
+              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Was wir bieten</p>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">Warum Rüschenbaum?</h2>
+              <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+                Kein Papierkram-Versprechen — sondern das, was du am ersten Tag spürst.
+              </p>
             </FadeIn>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                { icon: Home,          accent: "bg-gradient-to-r from-[#009CDF] to-[#00c6ff]",     title: "Feierabend zu Hause",          desc: "Regionale Baustellen in Dortmund und Umgebung — keine Montagetätigkeit quer durch Deutschland. Abends schläfst du in deinem eigenen Bett." },
+                { icon: Shield,        accent: "bg-gradient-to-r from-cyan-400 to-sky-400",          title: "Betriebliche Altersvorsorge",   desc: "Wir unterstützen dich beim Aufbau deiner Altersvorsorge mit einem Arbeitgeberzuschuss." },
+                { icon: Wrench,        accent: "bg-gradient-to-r from-amber-400 to-orange-400",      title: "Top-Werkzeug & Ausstattung",    desc: "Modernes Akku-System, hochwertige Marken-Arbeitskleidung und gut ausgestattete Firmenwagen — du arbeitest mit dem besten Equipment." },
+                { icon: GraduationCap, accent: "bg-gradient-to-r from-violet-400 to-purple-400",     title: "Weiterbildung mit Ansage",      desc: "Herstellerschulungen mit Zertifikat für Wechselrichter, Speicher und Wallboxen. Du arbeitest an Zukunftstechnik — nicht nur an Altbau-Elektrik." },
+                { icon: Gift,          accent: "bg-gradient-to-r from-rose-400 to-pink-400",         title: "Geburtstag frei",              desc: "Dein Geburtstag ist bei uns arbeitsfrei. Einfach so — weil er dir gehört." },
+                { icon: Coffee,        accent: "bg-gradient-to-r from-emerald-400 to-teal-400",      title: "Freie Getränke",               desc: "Kaffee, Wasser und Kaltgetränke gehen aufs Haus. Jeden Tag, ohne Wenn und Aber." },
+              ].map((b, i) => (
+                <FadeIn key={i} delay={i * 0.07}>
+                  <BenefitTile {...b} />
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
 
-            <FadeIn delay={0.2}>
-              <p className="text-white/70 text-xl leading-relaxed mb-10 max-w-2xl">
-                Familienbetrieb seit 1974 — kein Konzern, kein Durchlauferhitzer.
-                Hier kennt man deinen Namen, schätzt deine Arbeit und bietet echte Perspektiven.
+        {/* ── 3. SO ARBEITEN WIR ────────────────────────────────────────── */}
+        <section className="py-24 bg-gray-50 border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6">
+            <FadeIn className="text-center mb-14">
+              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Einblick</p>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">So arbeiten wir.</h2>
+              <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+                Konkret statt floskelhaft — was dich bei uns erwartet.
               </p>
             </FadeIn>
 
-            <FadeIn delay={0.3}>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button
-                  onClick={() => scrollToForm()}
-                  className="flex items-center justify-center gap-2 bg-[#009CDF] text-white px-9 py-4 rounded-full font-bold text-lg shadow-[0_0_32px_rgba(0,156,223,0.45)] hover:shadow-[0_0_48px_rgba(0,156,223,0.65)] hover:-translate-y-0.5 transition-all duration-300"
-                >
-                  <Send className="w-5 h-5" />
-                  Jetzt in 60 Sek. bewerben
-                </button>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+              {/* Culture points */}
+              <div className="space-y-6">
+                {[
+                  { title: "Familiärer Betrieb, kurze Wege", text: "Der Chef ist selbst auf den Baustellen ansprechbar. Entscheidungen fallen schnell — kein Konzernprozess, der dich bremst." },
+                  { title: "Transparenz & offenes Ohr",       text: "Regelmäßige kurze Team-Runden. Probleme werden direkt angesprochen und gelöst — nicht weitergereicht." },
+                  { title: "Was wir machen",                  text: "Photovoltaik, Wallboxen und Zählerschrank-Modernisierung als Schwerpunkte — dazu das klassische Elektrohandwerk." },
+                ].map((item, i) => (
+                  <FadeIn key={i} delay={i * 0.1}>
+                    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex gap-5">
+                      <div className="w-10 h-10 rounded-xl bg-[#009CDF]/10 flex items-center justify-center shrink-0 mt-0.5">
+                        <CheckCircle className="w-5 h-5 text-[#009CDF]" />
+                      </div>
+                      <div>
+                        <h3 className="font-heading font-bold text-gray-900 mb-1">{item.title}</h3>
+                        <p className="text-gray-500 text-sm leading-relaxed">{item.text}</p>
+                      </div>
+                    </div>
+                  </FadeIn>
+                ))}
+              </div>
+
+              {/* Day timeline */}
+              <FadeIn delay={0.2}>
+                <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-8">
+                  <p className="text-[#009CDF] font-semibold text-xs uppercase tracking-widest mb-6">Ein typischer Tag bei uns</p>
+                  <div className="space-y-0">
+                    {[
+                      { time: "7:30", label: "Treffen am Betrieb",          desc: "Materialausgabe, kurze Besprechung des Tages." },
+                      { time: "8:00", label: "Fahrt zur Baustelle",          desc: "Regional — Dortmund und Umgebung. Kein Hotelzimmer." },
+                      { time: "12:00", label: "Gemeinsame Pause",            desc: "Mittagspause mit dem Team." },
+                      { time: "16:15", label: "Feierabend",                  desc: "Danach bist du zu Hause — nicht im Hotel." },
+                    ].map((step, i, arr) => (
+                      <div key={i} className="flex gap-5">
+                        <div className="flex flex-col items-center">
+                          <div className="w-10 h-10 rounded-full bg-[#009CDF] flex items-center justify-center shrink-0 z-10">
+                            <Clock className="w-4 h-4 text-white" />
+                          </div>
+                          {i < arr.length - 1 && <div className="w-0.5 bg-[#009CDF]/20 flex-1 my-1" />}
+                        </div>
+                        <div className={`pb-6 ${i === arr.length - 1 ? "" : ""}`}>
+                          <div className="text-xs font-bold text-[#009CDF] mb-0.5">{step.time} Uhr</div>
+                          <div className="font-semibold text-gray-900 text-sm">{step.label}</div>
+                          <div className="text-gray-500 text-xs mt-0.5 leading-relaxed">{step.desc}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 4. CHEF-STATEMENT ─────────────────────────────────────────── */}
+        <section className="py-24 bg-white border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+
+              <FadeIn direction="left">
+                <div className="relative">
+                  <div className="aspect-[3/4] max-w-sm rounded-3xl overflow-hidden shadow-2xl mx-auto lg:mx-0">
+                    {/* Foto: Michael Giesenkirchen */}
+                    <img
+                      src="/img-team-michael.webp"
+                      alt="Inhaber Michael Giesenkirchen — Elektrotechnik Rüschenbaum"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="absolute -bottom-5 -right-4 lg:-right-8 bg-[#009CDF] rounded-2xl shadow-xl px-5 py-3">
+                    <div className="text-white font-heading font-bold text-sm leading-tight">Michael Giesenkirchen</div>
+                    <div className="text-white/75 text-xs">Inhaber & Meister</div>
+                  </div>
+                </div>
+              </FadeIn>
+
+              <FadeIn direction="right" delay={0.15}>
+                <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-4">Vom Chef persönlich</p>
+                <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-8 leading-tight">
+                  Warum unser Betrieb<br />seit über 50 Jahren läuft.
+                </h2>
+                <blockquote className="border-l-4 border-[#009CDF] pl-6 space-y-4 text-gray-700 text-lg leading-relaxed italic">
+                  <p>
+                    „Mein Vater hat diesen Betrieb 1974 gegründet, weil er glaubte, dass gute Arbeit und ein gutes Miteinander
+                    keine Gegensätze sind. Daran hat sich nichts geändert."
+                  </p>
+                  <p>
+                    „Ich suche keine Leute, die einfach ihre Stunden ableisten. Ich suche jemanden, der mit anpackt,
+                    der mitdenkt und dem seine Arbeit etwas bedeutet."
+                  </p>
+                  <p>
+                    „Bei uns weißt du, mit wem du arbeitest. Du kannst mich jederzeit ansprechen — auf der Baustelle,
+                    am Telefon oder bei einem Kaffee im Büro."
+                  </p>
+                </blockquote>
+                <div className="mt-8">
+                  <button
+                    onClick={() => scrollTo("bewerbungsformular")}
+                    className="flex items-center gap-2 bg-[#009CDF] text-white px-8 py-4 rounded-full font-bold shadow-[0_0_24px_rgba(0,156,223,0.3)] hover:shadow-[0_0_36px_rgba(0,156,223,0.5)] hover:-translate-y-0.5 transition-all duration-300"
+                  >
+                    <Send className="w-5 h-5" />
+                    Jetzt bewerben
+                  </button>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 5. TEAM-STIMMEN ───────────────────────────────────────────── */}
+        <section id="team" className="py-24 bg-gray-50 border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6">
+            <FadeIn className="text-center mb-14">
+              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Das Team</p>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">Was Kollegen sagen.</h2>
+              <p className="text-gray-500 text-lg">
+                {/* PLATZHALTER — werden durch echte Zitate ersetzt, sobald verfügbar */}
+                Echte Stimmen aus dem Team. <span className="text-amber-500 font-semibold text-sm">[Platzhalter — werden durch echte Zitate ersetzt]</span>
+              </p>
+            </FadeIn>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                {
+                  photo: "/img-team-voss.webp",  // Foto: Mitarbeiterin Voss
+                  name: "Sandra V.",
+                  since: "dabei seit 2018",
+                  quote: "Hier kennt man seinen Namen — und das meine ich ernst. Wenn ich ein Problem habe, rede ich direkt mit Michael, nicht mit irgendeiner Hotline.", // PLATZHALTER
+                },
+                {
+                  photo: null, // PLATZHALTER — echtes Foto folgt
+                  name: "Thomas K.",
+                  since: "dabei seit 2020",
+                  quote: "Nach dem letzten Job dachte ich, Handwerk geht immer so: lange Wege, kein Gehör. Hier ist das anders. Ich bin pünktlich zu Hause und werde fair bezahlt.", // PLATZHALTER
+                },
+                {
+                  photo: null, // PLATZHALTER — echtes Foto folgt
+                  name: "Azubi-Team",
+                  since: "Ausbildung läuft",
+                  quote: "Ich lerne hier nicht nur Theorie — ich bin von Anfang an auf echten Baustellen dabei. PV-Anlage, Wallbox, Zählerschrank: das sind keine Schulfächer, das ist mein Alltag.", // PLATZHALTER
+                },
+              ].map((item, i) => (
+                <FadeIn key={i} delay={i * 0.1}>
+                  <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-7 flex flex-col h-full">
+                    <div className="flex items-center gap-4 mb-5">
+                      {item.photo ? (
+                        <div className="w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-gray-100">
+                          <img src={item.photo} alt={item.name} className="w-full h-full object-cover" />
+                        </div>
+                      ) : (
+                        <div className="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center shrink-0 border-2 border-dashed border-gray-300">
+                          <span className="text-gray-400 text-xs font-medium text-center leading-tight">Foto folgt</span>
+                        </div>
+                      )}
+                      <div>
+                        <div className="font-heading font-bold text-gray-900">{item.name}</div>
+                        <div className="text-gray-400 text-xs flex items-center gap-1">
+                          <Star className="w-3 h-3 text-[#009CDF] fill-[#009CDF]" />
+                          {item.since}
+                        </div>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed flex-1 italic">„{item.quote}"</p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 6. ABLAUF DER BEWERBUNG ───────────────────────────────────── */}
+        <section className="py-24 bg-white border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6">
+            <FadeIn className="text-center mb-14">
+              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Bewerbungsprozess</p>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">So läuft es ab.</h2>
+              <p className="text-gray-500 text-lg">Drei Schritte — kein Papierkram, keine lange Wartezeit.</p>
+            </FadeIn>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              {[
+                { step: "01", icon: Send,           title: "Bewerbung in 60 Sek.",       desc: "Nur Name und Handynummer nötig — kein Anschreiben, kein Account, kein Pflicht-Upload." },
+                { step: "02", icon: Phone,           title: "Michael ruft an",            desc: "Innerhalb von 48 Stunden meldet sich Michael persönlich bei dir — unkompliziert und direkt." },
+                { step: "03", icon: MessageSquare,   title: "Kennenlerntag auf der Baustelle", desc: "Du schaust dir an, wie wir arbeiten — danach entscheiden wir beide in Ruhe." },
+              ].map((s, i) => (
+                <FadeIn key={i} delay={i * 0.15}>
+                  <div className="relative flex flex-col items-center text-center">
+                    <div className="w-20 h-20 rounded-3xl bg-[#009CDF] flex items-center justify-center mb-5 shadow-[0_0_32px_rgba(0,156,223,0.35)]">
+                      <s.icon className="w-9 h-9 text-white" />
+                    </div>
+                    <div className="absolute top-0 right-0 md:right-auto md:left-14 text-5xl font-heading font-black text-gray-100 select-none -z-0 leading-none">
+                      {s.step}
+                    </div>
+                    <h3 className="font-heading font-bold text-gray-900 text-lg mb-2 relative z-10">{s.title}</h3>
+                    <p className="text-gray-500 text-sm leading-relaxed relative z-10">{s.desc}</p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 7. FAQ ────────────────────────────────────────────────────── */}
+        <section className="py-24 bg-gray-50 border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+            <FadeIn className="text-center mb-12">
+              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Häufige Fragen</p>
+              <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-900">Alles auf einen Blick.</h2>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <div className="space-y-3">
+                <FaqItem
+                  q="Muss ich auf Montage?"
+                  a="Nein. Wir arbeiten ausschließlich regional in Dortmund und Umgebung. Du bist jeden Abend zu Hause."
+                />
+                <FaqItem
+                  q="Wie sind die Arbeitszeiten?"
+                  a="Montag bis Freitag, 7:30 bis 16:15 Uhr — planbar und verlässlich. Wochenendarbeit gibt es nur in echten Ausnahmefällen."
+                />
+                <FaqItem
+                  q="Ich habe keinen aktuellen Lebenslauf — kann ich mich trotzdem bewerben?"
+                  a="Ja, selbstverständlich. Name und Handynummer reichen völlig aus. Michael ruft an und ihr redet einfach miteinander."
+                />
+                <FaqItem
+                  q="Wie läuft die Probezeit?"
+                  a="Standardmäßig sechs Monate — aber wir begleiten dich aktiv durch diese Zeit. Kein Abtauchen, sondern regelmäßiges Feedback."
+                />
+                <FaqItem
+                  q="Bildet ihr aus?"
+                  a="Ja. Wir bilden Elektroniker/innen für Energie- und Gebäudetechnik aus. Ausbildungsstart ist im August/September. Meldet euch einfach — auch wenn ihr noch in der Schule seid."
+                />
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* ── 8. MITARBEITER WERBEN MITARBEITER ─────────────────────────── */}
+        <section className="py-14 bg-white border-b border-gray-100">
+          <div className="container mx-auto px-4 md:px-6">
+            <FadeIn>
+              <div className="bg-gradient-to-r from-[#009CDF]/8 to-[#009CDF]/4 border border-[#009CDF]/20 rounded-3xl px-8 py-8 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
+                <div className="w-14 h-14 rounded-2xl bg-[#009CDF] flex items-center justify-center shrink-0">
+                  <Users className="w-7 h-7 text-white" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-heading font-bold text-gray-900 text-xl mb-1">Kollegen empfehlen &amp; Prämie kassieren</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    Kennst du jemanden, der zu uns passt? Empfiehl ihn oder sie — und du erhältst{" "}
+                    <strong>X € Werbeprämie</strong>{" "}
+                    nach bestandener Probezeit.{" "}
+                    {/* Betrag eintragen sobald intern festgelegt */}
+                    Einfach Michael kurz Bescheid geben.
+                  </p>
+                </div>
                 <a
                   href="tel:023048499"
-                  className="flex items-center justify-center gap-2 border border-white/25 text-white/85 hover:text-white hover:border-white/50 px-9 py-4 rounded-full font-bold text-lg transition-all duration-300 backdrop-blur-sm"
+                  className="shrink-0 flex items-center gap-2 bg-[#009CDF] text-white px-7 py-3.5 rounded-full font-bold text-sm hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
                 >
-                  <Phone className="w-5 h-5" />
+                  <Phone className="w-4 h-4" />
                   02304 / 8499
                 </a>
               </div>
             </FadeIn>
           </div>
+        </section>
 
-          {/* Stats row */}
-          <FadeIn delay={0.5}>
-            <div className="mt-16 pt-10 border-t border-white/15 inline-flex">
-              <Counter to={50} suffix="+" label="Jahre Erfahrung" />
-            </div>
-          </FadeIn>
-        </motion.div>
-
-        {/* Scroll cue */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.8 }}
-          className="absolute bottom-6 right-8 z-10 flex flex-col items-center gap-1 text-white/30 text-xs"
-        >
-          <motion.div animate={{ y: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>
-            <ChevronDown className="w-5 h-5" />
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* ── BENEFITS ──────────────────────────────────────────────────── */}
-      <section className="py-24 bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4 md:px-6">
-          <FadeIn className="text-center mb-14">
-            <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Was wir bieten</p>
-            <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">Warum Rüschenbaum?</h2>
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-              Kein Papierkram-Versprechen — sondern das, was du am ersten Tag spürst.
-            </p>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              { icon: Banknote,   title: "Übertarifliche Bezahlung",     desc: "Deine Leistung wird fair vergütet — plus Urlaubs- und Weihnachtsgeld sowie Überstundenzuschläge.", color: "bg-gradient-to-r from-[#009CDF] to-[#00c6ff]" },
-              { icon: Car,        title: "Firmenfahrzeug",                desc: "Für Fachkräfte steht ein Firmenfahrzeug bereit — du kommst entspannt zur Baustelle.", color: "bg-gradient-to-r from-emerald-400 to-teal-400" },
-              { icon: TrendingUp, title: "Weiterbildung & Aufstieg",      desc: "Schulungen, Herstellerzertifikate, KNX-Ausbildung — wir investieren in deine Zukunft.", color: "bg-gradient-to-r from-violet-400 to-purple-400" },
-              { icon: Heart,      title: "Echtes Teamgefühl",             desc: "Kein Durchlauferhitzer. Kurze Wege, offene Türen, Chefs die noch selbst auf der Baustelle stehen.", color: "bg-gradient-to-r from-rose-400 to-pink-400" },
-              { icon: Shield,     title: "Berufsbekleidung & Werkzeug",   desc: "Komplette Ausstattung von Kopf bis Fuß — qualitatives Werkzeug und Markenkleidung inklusive.", color: "bg-gradient-to-r from-amber-400 to-orange-400" },
-              { icon: Users,      title: "Betriebliche Altersvorsorge",   desc: "Wir unterstützen dich dabei, fürs Alter vorzusorgen — mit attraktiven Zuschüssen.", color: "bg-gradient-to-r from-cyan-400 to-sky-400" },
-            ].map((b, i) => (
-              <FadeIn key={i} delay={i * 0.07}>
-                <BenefitTile {...b} />
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── TEAM EINBLICK ─────────────────────────────────────────────── */}
-      <section className="py-24 bg-gray-50 border-b border-gray-100">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-
-            <FadeIn direction="left">
-              <div className="relative">
-                <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
-                  <img
-                    src="/img-team-group.jpg"
-                    alt="Team Rüschenbaum"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                {/* Badge on photo */}
-                <div className="absolute -bottom-5 -right-5 bg-white rounded-2xl shadow-xl p-5 flex items-center gap-3 border border-gray-100">
-                  <div className="w-12 h-12 rounded-xl bg-[#009CDF]/10 flex items-center justify-center">
-                    <Star className="w-6 h-6 text-[#009CDF] fill-[#009CDF]" />
-                  </div>
-                  <div>
-                    <div className="font-heading font-bold text-gray-900 text-lg leading-none">Familienbetrieb</div>
-                    <div className="text-gray-500 text-sm">seit 1974</div>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-
-            <FadeIn direction="right" delay={0.15}>
-              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Unser Team</p>
-              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-6 leading-tight">
-                Menschen, nicht<br />Nummern.
+        {/* ── 9. BEWERBUNGSFORMULAR ─────────────────────────────────────── */}
+        <section id="bewerbungsformular" className="py-24 bg-gray-50">
+          <div className="container mx-auto px-4 md:px-6 max-w-2xl">
+            <FadeIn className="text-center mb-12">
+              <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Bewerbung</p>
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">
+                In 60 Sekunden bewerben.
               </h2>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">
-                Bei Rüschenbaum arbeitest du nicht für einen anonymen Konzern.
-                Du bist Teil einer Mannschaft, in der jeder gebraucht wird und
-                jeder weiß, woran der andere gerade arbeitet.
-              </p>
-
-              {/* Quote */}
-              <blockquote className="border-l-4 border-[#009CDF] pl-6 mb-8">
-                <p className="text-gray-700 italic text-lg leading-relaxed">
-                  „Wir suchen keine Aushilfen — wir suchen Kollegen, die langfristig
-                  mit uns wachsen wollen. Bei uns bist du vom ersten Tag an dabei."
-                </p>
-                <footer className="mt-3 text-sm font-semibold text-gray-900">
-                  Michael Giesenkirchen · Inhaber
-                </footer>
-              </blockquote>
-
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button
-                  onClick={() => scrollToForm()}
-                  className="flex items-center justify-center gap-2 bg-[#009CDF] text-white px-8 py-4 rounded-full font-bold shadow-[0_0_24px_rgba(0,156,223,0.3)] hover:shadow-[0_0_36px_rgba(0,156,223,0.5)] hover:-translate-y-0.5 transition-all duration-300"
-                >
-                  <Send className="w-5 h-5" />
-                  Jetzt bewerben
-                </button>
-                <a
-                  href="/ueber-uns"
-                  className="flex items-center justify-center gap-2 border border-gray-200 text-gray-700 hover:border-[#009CDF] hover:text-[#009CDF] px-8 py-4 rounded-full font-bold transition-all duration-300"
-                >
-                  Über uns <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
+              <p className="text-gray-500 text-lg">Kein Anschreiben, kein Account. Einfach absenden — wir melden uns.</p>
             </FadeIn>
-          </div>
-        </div>
-      </section>
 
-      {/* ── STELLENANGEBOTE ───────────────────────────────────────────── */}
-      <section className="py-24 bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4 md:px-6">
-          <FadeIn className="text-center mb-14">
-            <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Offene Stellen</p>
-            <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">Dein Platz im Team</h2>
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-              Drei Einstiegswege — von der Ausbildung bis zur Fachkraft.
-            </p>
-          </FadeIn>
+            {formState === "success" ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="bg-white border border-[#009CDF]/20 p-14 rounded-3xl text-center shadow-xl"
+              >
+                <div className="w-20 h-20 bg-[#009CDF]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <CheckCircle className="w-10 h-10 text-[#009CDF]" />
+                </div>
+                <h3 className="text-2xl font-heading font-bold text-gray-900 mb-3">Danke!</h3>
+                <p className="text-gray-600 text-lg">Michael meldet sich innerhalb von 48 Stunden bei dir.</p>
+              </motion.div>
+            ) : (
+              <FadeIn>
+                <form onSubmit={handleSubmit} className="bg-white border border-gray-100 p-8 md:p-10 rounded-3xl shadow-xl space-y-6" noValidate>
+                  {/* Honeypot — unsichtbar für Menschen, fängt Bots */}
+                  <input
+                    type="text" name="website" value={fields.website} tabIndex={-1}
+                    onChange={(e) => setField("website", e.target.value)}
+                    className="absolute opacity-0 pointer-events-none" aria-hidden="true"
+                  />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-            <JobCard
-              icon={Zap}
-              badge="Sofort gesucht"
-              badgeColor="bg-[#009CDF]/10 text-[#009CDF]"
-              title="Elektrotechniker / -Installateur (m/w/d)"
-              type="Vollzeit · unbefristet"
-              location="Dortmund & Umgebung"
-              delay={0.1}
-              onApply={() => scrollToForm("techniker")}
-              bullets={[
-                "Abgeschlossene Fachausbildung im Elektrobereich",
-                "Mehrjährige Berufserfahrung erwünscht (auch KNX/SPS willkommen)",
-                "Führerschein Klasse B",
-                "Teamfähig, belastbar, motiviert",
-                "Gebäude-Elektroinstallation Neu- und Altbau",
-                "Übertarifliche Vergütung + Firmenfahrzeug",
-              ]}
-            />
-            <JobCard
-              icon={UserPlus}
-              title="Elektrohelfer / Quereinsteiger (m/w/d)"
-              type="Vollzeit · unbefristet"
-              location="Dortmund & Umgebung"
-              delay={0.2}
-              onApply={() => scrollToForm("helfer")}
-              bullets={[
-                "Technisches Interesse oder erste Erfahrung im Handwerk",
-                "Handwerkliches Geschick",
-                "Zuverlässigkeit und Lernbereitschaft",
-                "Unterstützung der Fachkräfte bei Installationsarbeiten",
-                "Faire Bezahlung, Einarbeitung garantiert",
-              ]}
-            />
-          </div>
-
-          {/* Ausbildung — full width */}
-          <FadeIn delay={0.3}>
-            <div className="bg-gradient-to-br from-[#04111f] to-[#0a2d4a] rounded-3xl overflow-hidden shadow-xl">
-              <div className="h-1.5 bg-gradient-to-r from-[#009CDF] via-[#00c6ff] to-[#009CDF]" />
-              <div className="p-8 md:p-10 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-start">
-
-                <div>
-                  <div className="inline-flex items-center gap-1.5 bg-[#009CDF]/20 text-[#00c6ff] text-xs font-bold px-3 py-1.5 rounded-full mb-5">
-                    <GraduationCap className="w-3.5 h-3.5" /> Ausbildungsplatz 2025
-                  </div>
-                  <h3 className="text-2xl md:text-3xl font-heading font-bold text-white mb-4">
-                    Elektroniker für Energie- und Gebäudetechnik (m/w/d)
-                  </h3>
-                  <p className="text-white/60 mb-8 leading-relaxed">
-                    3,5 Jahre — von klassischer Elektroinstallation bis PV-Anlagen und Smart Home.
-                    Persönliche Betreuung, sehr gute Übernahmechancen.
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3 mb-8">
-                    {[
-                      "Hauptschul- oder Realschulabschluss",
-                      "Interesse an Elektrotechnik und Handwerk",
-                      "Teamgeist und Lernbereitschaft",
-                      "Handwerkliches Geschick",
-                    ].map((b, i) => (
-                      <div key={i} className="flex items-start gap-2.5 text-white/75 text-sm">
-                        <CheckCircle className="w-4 h-4 text-[#009CDF] shrink-0 mt-0.5" />
-                        {b}
-                      </div>
-                    ))}
+                  {/* Name */}
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">Dein Name *</label>
+                    <input
+                      id="name" type="text" placeholder="Max Mustermann"
+                      value={fields.name} onChange={(e) => setField("name", e.target.value)}
+                      className={`${fieldCls} ${errors.name ? "border-red-400 ring-2 ring-red-200" : ""}`}
+                    />
+                    {errors.name && <p className="text-red-500 text-xs mt-1.5">{errors.name}</p>}
                   </div>
 
+                  {/* Handynummer */}
+                  <div>
+                    <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">Deine Handynummer *</label>
+                    <input
+                      id="phone" type="tel" placeholder="0151 12345678"
+                      value={fields.phone} onChange={(e) => setField("phone", e.target.value)}
+                      className={`${fieldCls} ${errors.phone ? "border-red-400 ring-2 ring-red-200" : ""}`}
+                    />
+                    {errors.phone && <p className="text-red-500 text-xs mt-1.5">{errors.phone}</p>}
+                  </div>
+
+                  {/* Qualifikation */}
+                  <div>
+                    <label htmlFor="qual" className="block text-sm font-semibold text-gray-700 mb-2">
+                      Ich bin … <span className="text-gray-400 font-normal">(optional)</span>
+                    </label>
+                    <select
+                      id="qual" value={fields.qual}
+                      onChange={(e) => setField("qual", e.target.value)}
+                      className={`${fieldCls} appearance-none`}
+                    >
+                      <option value="">Bitte wählen (optional)…</option>
+                      <option value="geselle">Geselle</option>
+                      <option value="meister">Meister</option>
+                      <option value="azubi">Azubi gesucht</option>
+                      <option value="quereinsteiger">Quereinsteiger</option>
+                    </select>
+                  </div>
+
+                  {/* Freitext */}
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
+                      Kurze Vorstellung <span className="text-gray-400 font-normal">(optional)</span>
+                    </label>
+                    <textarea
+                      id="message" rows={3} placeholder="Ein paar Worte zu dir — oder einfach leer lassen."
+                      value={fields.message} onChange={(e) => setField("message", e.target.value)}
+                      className={`${fieldCls} resize-none`}
+                    />
+                  </div>
+
+                  {/* CV Upload */}
+                  <div>
+                    <label htmlFor="cv" className="block text-sm font-semibold text-gray-700 mb-2">
+                      Lebenslauf <span className="text-gray-400 font-normal">(komplett freiwillig — PDF, DOC)</span>
+                    </label>
+                    <input
+                      id="cv" type="file" accept=".pdf,.doc,.docx"
+                      onChange={(e) => setFileName(e.target.files?.[0]?.name ?? "")}
+                      className={`${fieldCls} file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#009CDF]/10 file:text-[#009CDF] hover:file:bg-[#009CDF]/20 text-gray-400`}
+                    />
+                    <p className="text-gray-400 text-xs mt-1.5">Kein Lebenslauf? Kein Problem — Name und Nummer reichen.</p>
+                  </div>
+
+                  {/* Datenschutz */}
+                  <div className={`flex items-start gap-3 p-4 rounded-xl ${errors.datenschutz ? "bg-red-50 border border-red-200" : "bg-gray-50 border border-gray-100"}`}>
+                    <input
+                      id="datenschutz" type="checkbox" checked={fields.datenschutz}
+                      onChange={(e) => setField("datenschutz", e.target.checked)}
+                      className="mt-1 w-4 h-4 accent-[#009CDF] shrink-0"
+                    />
+                    <label htmlFor="datenschutz" className="text-sm text-gray-600 leading-relaxed cursor-pointer">
+                      Ich habe die{" "}
+                      <a href="/datenschutz" className="text-[#009CDF] hover:underline font-semibold">Datenschutzerklärung</a>{" "}
+                      gelesen und bin mit der Verarbeitung meiner Daten zur Bearbeitung meiner Bewerbung einverstanden. *
+                    </label>
+                  </div>
+                  {errors.datenschutz && <p className="text-red-500 text-xs -mt-3">{errors.datenschutz}</p>}
+
+                  {/* Submit */}
                   <button
-                    onClick={() => scrollToForm("ausbildung")}
-                    className="flex items-center gap-2 bg-[#009CDF] text-white px-8 py-4 rounded-full font-bold shadow-[0_0_24px_rgba(0,156,223,0.4)] hover:shadow-[0_0_40px_rgba(0,156,223,0.6)] hover:-translate-y-0.5 transition-all duration-300"
+                    type="submit" disabled={formState === "loading"}
+                    className="w-full bg-[#009CDF] text-white font-bold text-lg py-4 rounded-xl shadow-[0_0_24px_rgba(0,156,223,0.25)] hover:shadow-[0_0_36px_rgba(0,156,223,0.45)] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <Send className="w-5 h-5" />
-                    Ausbildungsplatz sichern
+                    {formState === "loading" ? (
+                      <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }} className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full" />
+                    ) : (
+                      <><Send className="w-5 h-5" /> Bewerbung absenden</>
+                    )}
                   </button>
-                </div>
 
-                {/* Info tiles */}
-                <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:w-52">
-                  {[
-                    { label: "Dauer",             value: "3,5 Jahre" },
-                    { label: "Ausbildungsstart",  value: "Aug / Sep" },
-                    { label: "Berufsschule",      value: "Dortmund" },
-                    { label: "Übernahme",         value: "Sehr gut" },
-                  ].map(({ label, value }) => (
-                    <div key={label} className="bg-white/8 border border-white/10 rounded-2xl px-4 py-3 backdrop-blur-sm">
-                      <div className="text-white/45 text-xs mb-0.5">{label}</div>
-                      <div className="font-heading font-bold text-white text-sm">{value}</div>
-                    </div>
-                  ))}
-                </div>
+                  {formState === "error" && (
+                    <p className="text-center text-red-500 text-sm">Etwas ist schiefgelaufen. Ruf uns bitte direkt an: <a href="tel:023048499" className="font-bold underline">02304 / 8499</a></p>
+                  )}
 
-              </div>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* ── QUICK CONTACT STRIP ───────────────────────────────────────── */}
-      <section className="py-14 bg-[#009CDF]">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="text-center md:text-left">
-              <p className="text-white/80 text-sm font-semibold uppercase tracking-widest mb-1">Lieber direkt reden?</p>
-              <p className="text-white text-2xl font-heading font-bold">Ruf einfach an — kein Vorstellungsgespräch nötig.</p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <a
-                href="tel:023048499"
-                className="flex items-center justify-center gap-2 bg-white text-[#009CDF] px-8 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <Phone className="w-5 h-5" />
-                02304 / 8499
-              </a>
-              <button
-                onClick={() => scrollToForm()}
-                className="flex items-center justify-center gap-2 border-2 border-white/40 text-white hover:border-white hover:bg-white/10 px-8 py-4 rounded-full font-bold text-lg transition-all duration-300"
-              >
-                Online bewerben
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
+                  {/* Alternativkontakt */}
+                  <div className="pt-2 border-t border-gray-100 flex flex-col sm:flex-row gap-3 justify-center">
+                    <a
+                      href="tel:023048499"
+                      className="flex items-center justify-center gap-2 border border-gray-200 text-gray-700 hover:border-[#009CDF] hover:text-[#009CDF] px-6 py-3 rounded-full font-semibold text-sm transition-all"
+                    >
+                      <Phone className="w-4 h-4" />
+                      Lieber direkt anrufen: 02304 / 8499
+                    </a>
+                    {/* WhatsApp — Nummer hier eintragen: wa.me/<NUMMER_OHNE_+> */}
+                    <a
+                      href="https://wa.me/49XXXXXXXXXX?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Stelle%20bei%20Elektrotechnik%20R%C3%BCschenbaum."
+                      target="_blank" rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 border border-gray-200 text-gray-700 hover:border-green-500 hover:text-green-600 px-6 py-3 rounded-full font-semibold text-sm transition-all"
+                    >
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.523 5.854L0 24l6.29-1.488A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.944 0-3.753-.536-5.296-1.466l-.379-.226-3.932.929.975-3.83-.247-.394A9.812 9.812 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+                      WhatsApp
+                    </a>
+                  </div>
+                </form>
+              </FadeIn>
+            )}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── APPLICATION FORM ──────────────────────────────────────────── */}
-      <section id="bewerbungsformular" className="py-24 bg-gray-50">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <FadeIn className="text-center mb-12">
-            <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Bewerbung</p>
-            <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">
-              In 60 Sekunden bewerben.
-            </h2>
-            <p className="text-gray-500 text-lg">Kein Anschreiben nötig. Einfach ausfüllen, wir melden uns.</p>
-          </FadeIn>
-
-          {formStatus === "success" ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="bg-white border border-[#009CDF]/20 p-14 rounded-3xl text-center shadow-xl"
-            >
-              <div className="w-20 h-20 bg-[#009CDF]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle className="w-10 h-10 text-[#009CDF]" />
-              </div>
-              <h3 className="text-2xl font-heading font-bold text-gray-900 mb-2">Vielen Dank!</h3>
-              <p className="text-gray-500">Wir haben deine Bewerbung erhalten und melden uns bald bei dir.</p>
-            </motion.div>
-          ) : (
-            <FadeIn>
-              <form
-                onSubmit={(e) => { e.preventDefault(); setFormStatus("success"); }}
-                className="bg-white border border-gray-100 p-8 md:p-10 rounded-3xl shadow-xl space-y-6"
-              >
-                {/* Position */}
-                <div>
-                  <label htmlFor="job" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Ich bewerbe mich als *
-                  </label>
-                  <select
-                    id="job"
-                    required
-                    defaultValue=""
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#009CDF]/40 focus:border-[#009CDF] transition-all appearance-none"
-                  >
-                    <option value="" disabled>Bitte wählen...</option>
-                    <option value="techniker">Elektrotechniker / -Installateur</option>
-                    <option value="helfer">Elektrohelfer / Quereinsteiger</option>
-                    <option value="ausbildung">Ausbildung: Elektroniker Energie- & Gebäudetechnik</option>
-                  </select>
-                </div>
-
-                {/* Name + Telefon */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">Name *</label>
-                    <input
-                      type="text" id="name" required placeholder="Max Mustermann"
-                      className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#009CDF]/40 focus:border-[#009CDF] transition-all"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-semibold text-gray-700 mb-2">Telefon *</label>
-                    <input
-                      type="tel" id="phone" required placeholder="0123 456789"
-                      className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#009CDF]/40 focus:border-[#009CDF] transition-all"
-                    />
-                  </div>
-                </div>
-
-                {/* E-Mail */}
-                <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">E-Mail *</label>
-                  <input
-                    type="email" id="email" required placeholder="deine@email.de"
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#009CDF]/40 focus:border-[#009CDF] transition-all"
-                  />
-                </div>
-
-                {/* Nachricht */}
-                <div>
-                  <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Kurze Vorstellung <span className="text-gray-400 font-normal">(optional)</span>
-                  </label>
-                  <textarea
-                    id="message" rows={4}
-                    placeholder="Ein paar Worte zu deiner Erfahrung oder Motivation..."
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#009CDF]/40 focus:border-[#009CDF] transition-all resize-none"
-                  />
-                </div>
-
-                {/* CV */}
-                <div>
-                  <label htmlFor="cv" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Lebenslauf <span className="text-gray-400 font-normal">(optional · PDF)</span>
-                  </label>
-                  <input
-                    type="file" id="cv" accept=".pdf,.doc,.docx"
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#009CDF]/40 focus:border-[#009CDF] transition-all file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#009CDF]/10 file:text-[#009CDF] hover:file:bg-[#009CDF]/20"
-                  />
-                </div>
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  className="w-full bg-[#009CDF] text-white font-bold text-lg py-4 rounded-xl shadow-[0_0_24px_rgba(0,156,223,0.25)] hover:shadow-[0_0_36px_rgba(0,156,223,0.45)] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
-                >
-                  <Send className="w-5 h-5" />
-                  Bewerbung absenden
-                </button>
-
-                <p className="text-center text-sm text-gray-400">
-                  Oder direkt: <a href="tel:023048499" className="text-[#009CDF] font-semibold hover:underline">02304 / 8499</a>
-                </p>
-              </form>
-            </FadeIn>
-          )}
-        </div>
-      </section>
-    </div>
+      </div>
+    </>
   );
 }
