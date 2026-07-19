@@ -504,8 +504,7 @@ export function Careers() {
                 </h2>
                 <blockquote className="border-l-4 border-[#009CDF] pl-6 space-y-4 text-gray-700 text-lg leading-relaxed italic">
                   <p>
-                    „Mein Vater hat diesen Betrieb 1974 gegründet, weil er glaubte, dass gute Arbeit und ein gutes Miteinander
-                    keine Gegensätze sind. Daran hat sich nichts geändert."
+                    „Ich habe diesen Betrieb übernommen, weil mir wichtig ist, was hier seit 1974 gewachsen ist: dass gute Arbeit und ein gutes Miteinander keine Gegensätze sind. Daran ändere ich nichts."
                   </p>
                   <p>
                     „Ich suche keine Leute, die einfach ihre Stunden ableisten. Ich suche jemanden, der mit anpackt,
