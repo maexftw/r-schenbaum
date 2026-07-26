@@ -6,3 +6,9 @@ id = "E9bdEve9OQkaQBotM70Eu"
 uri = "file://elektrotechnik-rueschenbaum.pdf"
 type = "pdf"
 title = "Elektrotechnik Rüschenbaum – Komplette Website als PDF"
+
+[[outputs]]
+id = "DaEC64GdbXu7QdnCJMOoW"
+uri = "file://elektrotechnik-rueschenbaum-desktop.pdf"
+type = "pdf"
+title = "Elektrotechnik Rüschenbaum – Desktop-Ansicht PDF"
