@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "E9bdEve9OQkaQBotM70Eu"
+uri = "file://elektrotechnik-rueschenbaum.pdf"
+type = "pdf"
+title = "Elektrotechnik Rüschenbaum – Komplette Website als PDF"
