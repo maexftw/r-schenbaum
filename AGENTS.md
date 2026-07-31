@@ -10,25 +10,29 @@ Das Repository ist als **pnpm Monorepo** strukturiert:
 
 ```mermaid
 graph TD
-    User[Web-Besucher] -->|HTTP / HTTPS| CF[Cloudflare Pages]
-    CF -->|Hosts Static Assets| Dist[artifacts/elektro-rueschenbaum/dist/public]
+    Dev[Developer / KI-Agent] -->|git push main| GH[GitHub: maexftw/r-schenbaum]
     
-    subgraph Repository ["GitHub: maexftw/r-schenbaum"]
+    subgraph CI_CD ["Deployment Pipeline"]
+        GH -->|Webhook Trigger| CFB[Cloudflare Pages Build Engine]
+        CFB -->|Run Build: pnpm --filter @workspace/elektro-rueschenbaum run build| Output[dist/public]
+        Output -->|Deploy to Edge CDN| CF[Cloudflare Pages Global CDN]
+    end
+
+    subgraph Monorepo ["Monorepo Structure (pnpm)"]
         subgraph Frontends ["Frontends / SPAs"]
             App["artifacts/elektro-rueschenbaum (React 19 + Vite 7 + Tailwind 4)"]
             Sandbox["artifacts/mockup-sandbox (Vite Sandbox)"]
         end
         
-        subgraph Backend ["Backend & Libraries (Optional)"]
+        subgraph Backend ["Backend & Shared Libraries"]
             API["artifacts/api-server (Express 5)"]
             DB["lib/db (Drizzle ORM + Postgres Schema)"]
-            Spec["lib/api-spec (OpenAPI)"]
-            Zod["lib/api-zod & lib/api-client-react"]
+            Spec["lib/api-spec (OpenAPI & Zod)"]
         end
     end
 
-    App -->|Build Output| Dist
-    App -.->|Formular API Calls| API
+    App -->|Produces| Output
+    User[Web-Besucher / Endnutzer] -->|HTTPS Requests| CF
 ```
 
 ---
