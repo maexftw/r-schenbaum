@@ -60,6 +60,16 @@ export function Legal() {
                 Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung unzumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.
               </p>
 
+              <h2>Erklärung zur Barrierefreiheit (BFSG & WCAG 2.1 AA)</h2>
+              <p>
+                Elektrotechnik Rüschenbaum ist bestrebt, diesen Webauftritt im Einklang mit dem Barrierefreiheitsstärkungsgesetz (BFSG) sowie den Web Content Accessibility Guidelines (WCAG 2.1 Level AA) barrierefrei zugänglich zu machen. Die Website ist für Tastaturnavigation, hohe Kontraste und moderne Screenreader optimiert. Sollten Sie dennoch Barrieren feststellen, kontaktieren Sie uns bitte per E-Mail unter <a href="mailto:m.giesenkirchen@elektro-rueschenbaum.de" className="text-primary hover:underline">m.giesenkirchen@elektro-rueschenbaum.de</a>.
+              </p>
+
+              <h2>Datenschutz & Cookies (§ 25 TDDDG / DSGVO)</h2>
+              <p>
+                Diese Website wird als rein funktionale, statische Webanwendung betrieben. Wir setzen <strong>keine Tracking-Cookies, Analysedienste (wie Google Analytics) oder Marketing-Pixel Dritter</strong> ein. Aus diesem Grund ist gemäß § 25 Abs. 2 TDDDG kein störendes Cookie-Einwilligungs-Banner erforderlich.
+              </p>
+
               <h2>Urheberrecht</h2>
               <p>
                 Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.

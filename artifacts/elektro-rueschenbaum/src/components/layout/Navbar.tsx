@@ -223,7 +223,9 @@ export function Navbar() {
             02304 / 8499
           </a>
           <button
-            className="lg:hidden p-2 text-foreground hover:text-primary transition-colors"
+            aria-label={isMobileMenuOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-expanded={isMobileMenuOpen}
+            className="lg:hidden p-2 text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
             onClick={() => setIsMobileMenuOpen(v => !v)}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
