@@ -1,6 +1,7 @@
 import { ReactNode, useEffect } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { CookieBanner } from "../CookieBanner";
 import { useLocation } from "wouter";
 
 export function SharedLayout({ children }: { children: ReactNode }) {
@@ -18,6 +19,7 @@ export function SharedLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <CookieBanner />
     </div>
   );
 }

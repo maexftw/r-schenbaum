@@ -32,6 +32,7 @@ function Router() {
         <Route path="/karriere" component={Careers} />
         <Route path="/karriere/ausbildung" component={Ausbildung} />
         <Route path="/impressum" component={Legal} />
+        <Route path="/datenschutz" component={Legal} />
         <Route path="/kontakt" component={Contact} />
         <Route component={NotFound} />
       </Switch>

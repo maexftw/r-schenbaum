@@ -81,9 +81,17 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/impressum" className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2">
+                <Link href="/datenschutz" className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary/50" /> Datenschutz
                 </Link>
+              </li>
+              <li>
+                <button
+                  onClick={() => window.dispatchEvent(new Event("open_cookie_settings"))}
+                  className="text-sm text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-2 text-left"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary/50" /> Cookie-Einstellungen
+                </button>
               </li>
             </ul>
           </div>
