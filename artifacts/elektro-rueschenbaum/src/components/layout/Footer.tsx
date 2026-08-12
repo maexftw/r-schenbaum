@@ -39,8 +39,8 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3 text-sm">
                 <Mail className="w-5 h-5 text-primary shrink-0" />
-                <a href="mailto:m.giesenkirchen@elektro-rueschenbaum.de" className="text-muted-foreground hover:text-primary transition-colors">
-                  m.giesenkirchen@elektro-rueschenbaum.de
+                <a href="mailto:info@elektro-rueschenbaum.de" className="text-muted-foreground hover:text-primary transition-colors">
+                  info@elektro-rueschenbaum.de
                 </a>
               </div>
             </div>

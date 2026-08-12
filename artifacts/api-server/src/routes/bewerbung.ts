@@ -46,7 +46,7 @@ router.post("/bewerbung", (req, res) => {
     }
 
     /*
-     * E-Mail-Versand an m.giesenkirchen@elektro-rueschenbaum.de
+     * E-Mail-Versand an info@elektro-rueschenbaum.de
      * ─────────────────────────────────────────────────────────
      * Sobald ein Mailer konfiguriert ist (z.B. Nodemailer + SMTP oder
      * SendGrid), hier eintragen. Die Bewerbungsdaten liegen in `entry`.
@@ -54,7 +54,7 @@ router.post("/bewerbung", (req, res) => {
      * Beispiel (Nodemailer):
      *   await transporter.sendMail({
      *     from: '"Karriere-Formular" <noreply@elektro-rueschenbaum.de>',
-     *     to:   "m.giesenkirchen@elektro-rueschenbaum.de",
+     *     to:   "info@elektro-rueschenbaum.de",
      *     subject: `Neue Bewerbung von ${entry.name}`,
      *     text: `Name: ${entry.name}\nTel: ${entry.phone}\n...`
      *   });

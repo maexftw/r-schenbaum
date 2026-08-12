@@ -7,9 +7,9 @@ export const commercialServices: ServiceEntry[] = [
     heroImg: "/img-alarmanlagen.jpg",
     tagline: "Professioneller Einbruchschutz und Videoüberwachung für Ihren Gewerbebetrieb.",
     description:
-      "Gewerbliche Objekte sind besonders attraktive Einbruchsziele. Eine professionelle Einbruchmeldeanlage (EMA) nach VdS-Richtlinien, kombiniert mit einer strukturierten Videoüberwachung, schützt Ihr Eigentum rund um die Uhr. Wir installieren und warten Komplettlösungen für Einzelhandel, Büros, Produktionshallen und Mehrfamilienhäuser — inklusive Aufschaltung auf eine 24/7-Leitstelle und vollständiger Dokumentation für Versicherungen.",
+      "Gewerbliche Objekte sind besonders attraktive Einbruchsziele. Eine professionelle Einbruchmeldeanlage (EMA) nach aktuellen Sicherheitsstandards, kombiniert mit einer strukturierten Videoüberwachung, schützt Ihr Eigentum rund um die Uhr. Wir installieren und warten Komplettlösungen für Einzelhandel, Büros, Produktionshallen und Mehrfamilienhäuser — inklusive Aufschaltung auf eine 24/7-Leitstelle und vollständiger Dokumentation für Versicherungen.",
     benefits: [
-      "VdS-zertifizierte Einbruchmeldeanlagen für Gewerbe",
+      "Professionelle Einbruchmeldeanlagen für Gewerbe",
       "IP-Videoüberwachung mit 4K-Kameras und Nachtsicht",
       "Aufschaltung auf 24/7-Leitstelle möglich",
       "Zugangskontrollsysteme und Kartenleser",
@@ -19,7 +19,7 @@ export const commercialServices: ServiceEntry[] = [
     details: [
       {
         heading: "Einbruchmeldeanlage Gewerbe",
-        text: "Normgerechte EMA nach VdS 2311 für Versicherungsschutz — mit Sabotageschutz, Linien- und Flächensicherung.",
+        text: "Normgerechte EMA für zuverlässigen Schutz — mit Sabotageschutz, Linien- und Flächensicherung.",
       },
       {
         heading: "Videoüberwachung & NVR",
@@ -31,7 +31,7 @@ export const commercialServices: ServiceEntry[] = [
       },
       {
         heading: "Wartung & Service",
-        text: "Regelmäßige VdS-konforme Wartung, Funktionstest und Prüfprotokolle — wichtig für Ihren Versicherungsschutz.",
+        text: "Regelmäßige fachgerechte Wartung, Funktionstest und Prüfprotokolle — wichtig für Ihren Versicherungsschutz.",
       },
     ],
     faq: [
@@ -41,7 +41,7 @@ export const commercialServices: ServiceEntry[] = [
       },
       {
         q: "Muss die Anlage regelmäßig gewartet werden?",
-        a: "Ja. Für VdS-konforme Anlagen ist eine jährliche Wartung vorgeschrieben — und Bedingung für den Versicherungsschutz. Wir bieten Wartungsverträge mit festen Pauschalpreisen.",
+        a: "Ja. Für gewerbliche Alarmanlagen empfehlen wir eine regelmäßige Wartung — oft ist diese auch Bedingung für den Versicherungsschutz. Wir bieten Wartungsverträge mit festen Pauschalpreisen.",
       },
       {
         q: "Kann die Anlage mit unserer Gebäudeautomation verbunden werden?",

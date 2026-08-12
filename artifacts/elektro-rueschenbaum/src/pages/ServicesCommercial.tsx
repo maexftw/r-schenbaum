@@ -84,8 +84,8 @@ export function ServicesCommercial() {
       isTop: true,
       img: "/img-alarmanlagen.jpg",
       title: "Alarmanlagen & Videoüberwachung",
-      desc: "VdS-zertifizierte Einbruchmeldeanlagen, IP-Videoüberwachung und Zugangskontrollsysteme für Gewerbe und Industrie — inklusive Leitstellenaufschaltung und Wartungsvertrag.",
-      benefits: ["VdS-zertifizierte EMA", "4K-IP-Videoüberwachung", "24/7-Leitstellenaufschaltung möglich"]
+      desc: "Professionelle Einbruchmeldeanlagen, IP-Videoüberwachung und Zugangskontrollsysteme für Gewerbe und Industrie — inklusive Leitstellenaufschaltung und Wartungsvertrag.",
+      benefits: ["Moderne Einbruchmeldeanlagen (EMA)", "4K-IP-Videoüberwachung", "24/7-Leitstellenaufschaltung möglich"]
     }
   ];
 

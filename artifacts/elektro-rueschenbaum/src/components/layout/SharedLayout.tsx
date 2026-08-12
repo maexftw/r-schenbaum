@@ -15,7 +15,7 @@ export function SharedLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary selection:text-primary-foreground font-sans">
       <Navbar />
-      <main className="flex-1 w-full pt-[88px] md:pt-[104px]">
+      <main className="flex-1 w-full pt-[116px] md:pt-[132px]">
         {children}
       </main>
       <Footer />

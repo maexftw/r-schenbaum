@@ -93,8 +93,8 @@ export function ServicesPrivate() {
       isTop: true,
       img: "/img-alarmanlagen.jpg",
       title: "Alarmanlagen & Kameras",
-      desc: "VdS-zertifizierte Einbruchmeldeanlagen, HD-IP-Kameras und Zugangskontrolle — professionell installiert, App-gesteuert, versicherungsgerecht dokumentiert.",
-      benefits: ["VdS-zertifizierte EMA", "HD-IP-Kameras innen & außen", "App-Fernsteuerung & Live-Bild"]
+      desc: "Professionelle Einbruchmeldeanlagen, HD-IP-Kameras und Zugangskontrolle — fachgerecht installiert, App-gesteuert, versicherungsgerecht dokumentiert.",
+      benefits: ["Moderne Einbruchmeldeanlagen (EMA)", "HD-IP-Kameras innen & außen", "App-Fernsteuerung & Live-Bild"]
     }
   ];
 

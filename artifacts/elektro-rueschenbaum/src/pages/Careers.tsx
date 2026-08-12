@@ -275,7 +275,7 @@ export function Careers() {
               <p className="text-[#009CDF] font-semibold text-sm uppercase tracking-widest mb-3">Was wir bieten</p>
               <h2 className="text-3xl md:text-5xl font-heading font-bold text-gray-900 mb-4">Warum Rüschenbaum?</h2>
               <p className="text-gray-500 text-lg max-w-2xl mx-auto">
-                Kein Papierkram-Versprechen — sondern das, was du am ersten Tag spürst.
+                Echte Wertschätzung, beste Werkzeuge und ein Team, auf das du dich jeden Tag verlassen kannst.
               </p>
             </FadeIn>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

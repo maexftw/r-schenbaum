@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FadeIn } from "@/components/ui/animations";
-import { ShieldCheck, FileText, Lock, Globe, Server, Cookie, HelpCircle } from "lucide-react";
+import { ShieldCheck, FileText, Lock, Globe, Server, Cookie, Check, HelpCircle } from "lucide-react";
 
 export function Legal() {
   const [activeTab, setActiveTab] = useState<"impressum" | "datenschutz" | "barrierefreiheit">("impressum");
@@ -85,7 +85,7 @@ export function Legal() {
                     <h3 className="text-xl font-heading font-bold text-foreground mb-2">Kontakt</h3>
                     <p className="text-base leading-relaxed">
                       Telefon: <a href="tel:023048499" className="text-primary hover:underline font-medium">02304 / 8499</a><br />
-                      E-Mail: <a href="mailto:m.giesenkirchen@elektro-rueschenbaum.de" className="text-primary hover:underline font-medium">m.giesenkirchen@elektro-rueschenbaum.de</a><br />
+                      E-Mail: <a href="mailto:info@elektro-rueschenbaum.de" className="text-primary hover:underline font-medium">info@elektro-rueschenbaum.de</a><br />
                       Website: <a href="https://elektro-rueschenbaum.de" className="text-primary hover:underline font-medium">www.elektro-rueschenbaum.de</a>
                     </p>
                   </div>
@@ -137,7 +137,7 @@ export function Legal() {
                       Michael Giesenkirchen<br />
                       Kreistr. 39, 44267 Dortmund<br />
                       Telefon: 02304 / 8499<br />
-                      E-Mail: m.giesenkirchen@elektro-rueschenbaum.de
+                      E-Mail: info@elektro-rueschenbaum.de
                     </p>
                   </div>
 
@@ -270,7 +270,7 @@ export function Legal() {
                     <h3 className="text-xl font-heading font-bold text-foreground mb-2">Feedback &amp; Kontakt</h3>
                     <p className="text-base leading-relaxed">
                       Sollten Ihnen Mängel in Bezug auf die barrierefreie Gestaltung auffallen, freuen wir uns über Ihren Hinweis:<br />
-                      E-Mail: <a href="mailto:m.giesenkirchen@elektro-rueschenbaum.de" className="text-primary hover:underline font-bold">m.giesenkirchen@elektro-rueschenbaum.de</a><br />
+                      E-Mail: <a href="mailto:info@elektro-rueschenbaum.de" className="text-primary hover:underline font-bold">info@elektro-rueschenbaum.de</a><br />
                       Telefon: 02304 / 8499
                     </p>
                   </div>

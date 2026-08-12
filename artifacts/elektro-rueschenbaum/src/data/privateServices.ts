@@ -162,9 +162,9 @@ export const privateServices: ServiceEntry[] = [
     heroImg: "/img-alarmanlagen.jpg",
     tagline: "Professioneller Einbruchschutz und Videoüberwachung — installiert von Ihrem Meisterbetrieb.",
     description:
-      "Ein Einbruch in vier Minuten — so lange braucht ein ungesichertes Haus. Mit einer professionell installierten Einbruchmeldeanlage (EMA) und Videoüberwachung erhöhen Sie die Hemmschwelle drastisch und sichern sich rechtlich ab. Wir installieren VdS-zertifizierte Alarmsysteme, IP-Kameras (innen und außen), Bewegungsmelder und vernetzte Türkommunikation — abgestimmt auf Ihr Gebäude und Ihren Schutzbedarf. Alle Systeme lassen sich per App überwachen und sind mit Ihrer Versicherung kompatibel.",
+      "Ein Einbruch in vier Minuten — so lange braucht ein ungesichertes Haus. Mit einer professionell installierten Einbruchmeldeanlage (EMA) und Videoüberwachung erhöhen Sie die Hemmschwelle drastisch und sichern sich rechtlich ab. Wir installieren moderne Alarmsysteme, IP-Kameras (innen und außen), Bewegungsmelder und vernetzte Türkommunikation — abgestimmt auf Ihr Gebäude und Ihren Schutzbedarf. Alle Systeme lassen sich per App überwachen und sind mit Ihrer Versicherung kompatibel.",
     benefits: [
-      "VdS-zertifizierte Einbruchmeldeanlagen (EMA)",
+      "Moderne Einbruchmeldeanlagen (EMA)",
       "HD-IP-Kameras innen und außen — nacht- und wetterfest",
       "Bewegungsmelder und Glasbruchsensoren",
       "App-Steuerung und Live-Monitoring via Smartphone",
@@ -174,7 +174,7 @@ export const privateServices: ServiceEntry[] = [
     details: [
       {
         heading: "Einbruchmeldeanlage (EMA)",
-        text: "VdS-zertifizierte Systeme mit Sirene, Magnetkontakten, Bewegungsmeldern und optionaler Aufschaltung auf eine 24/7-Leitstelle.",
+        text: "Professionelle Alarmsysteme mit Sirene, Magnetkontakten, Bewegungsmeldern und optionaler Aufschaltung auf eine 24/7-Leitstelle.",
       },
       {
         heading: "Videoüberwachung",

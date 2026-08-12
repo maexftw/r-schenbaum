@@ -41,11 +41,9 @@ export function CookieBanner() {
 
   useEffect(() => {
     const existing = getStoredConsent();
-    if (!existing) {
-      // Delay prompt slightly for better initial page render UX
-      const timer = setTimeout(() => setIsOpen(true), 600);
-      return () => clearTimeout(timer);
-    }
+    if (existing) return;
+    const timer = setTimeout(() => setIsOpen(true), 600);
+    return () => clearTimeout(timer);
   }, []);
 
   // Listen for manual trigger (e.g. from footer link)

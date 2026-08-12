@@ -202,15 +202,15 @@ export function Ausbildung() {
               <div className="h-1.5 bg-gradient-to-r from-[#009CDF] to-[#00c6ff]" />
               <div className="divide-y divide-gray-100">
                 {[
-                  { year: "1. Lehrjahr", amount: "620 €", note: "pro Monat brutto" },
-                  { year: "2. Lehrjahr", amount: "735 €", note: "pro Monat brutto" },
-                  { year: "3. Lehrjahr", amount: "845 €", note: "pro Monat brutto" },
-                  { year: "3. Lehrjahr (2. Hälfte)", amount: "880 €", note: "pro Monat brutto" },
+                  { year: "1. Lehrjahr", amount: "ab ca. 620 €", note: "pro Monat brutto" },
+                  { year: "2. Lehrjahr", amount: "ab ca. 735 €", note: "pro Monat brutto" },
+                  { year: "3. Lehrjahr", amount: "ab ca. 845 €", note: "pro Monat brutto" },
+                  { year: "3. Lehrjahr (2. Hälfte)", amount: "ab ca. 880 €", note: "pro Monat brutto" },
                 ].map((row, i) => (
                   <div key={i} className="flex items-center justify-between px-8 py-5">
                     <div className="font-semibold text-gray-800">{row.year}</div>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-2xl font-heading font-black text-[#009CDF]">{row.amount}</span>
+                      <span className="text-xl md:text-2xl font-heading font-black text-[#009CDF]">{row.amount}</span>
                       <span className="text-gray-400 text-sm">{row.note}</span>
                     </div>
                   </div>
@@ -218,7 +218,7 @@ export function Ausbildung() {
               </div>
               <div className="bg-gray-50 px-8 py-4 border-t border-gray-100">
                 <p className="text-gray-400 text-xs">
-                  Richtwerte nach aktuellem Tarifvertrag des Elektrohandwerks NRW (ZVEH). Genaue Konditionen auf Anfrage bei Michael.
+                  * Alle Angaben sind Orientierungswerte (ab ca. brutto/Monat) auf Basis des aktuellen Tarifvertrags des Elektrohandwerks NRW (ZVEH). Genaue Konditionen und Zulagen im persönlichen Gespräch.
                 </p>
               </div>
             </div>
