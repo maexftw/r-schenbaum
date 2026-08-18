@@ -5,6 +5,8 @@ import { FadeIn } from "@/components/ui/animations";
 import { privateServices } from "@/data/privateServices";
 import { commercialServices } from "@/data/commercialServices";
 import type { ServiceEntry } from "@/data/privateServices";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getServiceSchema, getFaqSchema, getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 interface ServiceDetailProps {
   services: ServiceEntry[];
@@ -20,6 +22,11 @@ function ServiceDetail({ services, basePath }: ServiceDetailProps) {
   if (!service) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
+        <SeoHead
+          title="Leistung nicht gefunden | Elektrotechnik Rüschenbaum"
+          description="Die angeforderte Leistungsseite konnte nicht gefunden werden."
+          robots="noindex, follow"
+        />
         <h1 className="text-4xl font-heading font-bold mb-4">Leistung nicht gefunden</h1>
         <p className="text-muted-foreground mb-8">Diese Seite existiert nicht oder wurde verschoben.</p>
         <Link href={basePath} className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-semibold">
@@ -30,9 +37,30 @@ function ServiceDetail({ services, basePath }: ServiceDetailProps) {
   }
 
   const otherServices = services.filter((s) => s.id !== service.id).slice(0, 5);
+  const currentPath = `${basePath}/${service.id}`;
+  const categoryName = basePath.includes("privatkunden") ? "Privatkunden" : "Gewerbe & Industrie";
+
+  const schemas = [
+    getServiceSchema(service.title, service.description, currentPath),
+    getFaqSchema(service.faq),
+    getBreadcrumbSchema([
+      { name: "Home", url: "/" },
+      { name: "Leistungen", url: "/leistungen" },
+      { name: categoryName, url: basePath },
+      { name: service.title, url: currentPath }
+    ])
+  ];
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <SeoHead
+        title={`${service.title} Schwerte & Dortmund | Elektrotechnik Rüschenbaum`}
+        description={service.description.length > 155 ? `${service.description.slice(0, 152)}...` : service.description}
+        canonicalPath={currentPath}
+        ogImage={service.heroImg}
+        schema={schemas}
+      />
+
       {/* HERO */}
       <section
         className="relative flex items-end justify-start overflow-hidden"

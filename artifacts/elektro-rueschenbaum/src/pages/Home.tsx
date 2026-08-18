@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { BuildingTech } from "@/components/BuildingTech";
 import { HeroSection } from "@/components/HeroSection";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getElectricianSchema } from "@/lib/seo-schemas";
 
 export function Home() {
   const [activeTab, setActiveTab] = useState<"privat" | "gewerbe">("privat");
@@ -44,6 +46,13 @@ export function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <SeoHead
+        title="Elektrotechnik Rüschenbaum | Meisterbetrieb Schwerte & Dortmund"
+        description="Ihr Meisterbetrieb für Photovoltaik, Elektroinstallation, Wallboxen, Smart Home und Zähleranlagen in Schwerte, Dortmund & Umgebung. Zuverlässig & kompetent."
+        canonicalPath="/"
+        schema={getElectricianSchema()}
+      />
+
 
       {/* ── SCROLL PROGRESS BAR ────────────────────────────── */}
       <motion.div

@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { FadeIn } from "@/components/ui/animations";
 import { CheckCircle2, Phone, ArrowRight, Info } from "lucide-react";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 export function ServicesPrivate() {
   const [location] = useLocation();
@@ -112,6 +114,16 @@ export function ServicesPrivate() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <SeoHead
+        title="Elektroinstallation für Privatkunden Schwerte & Dortmund | Rüschenbaum"
+        description="Elektro-Leistungen für Privathaushalte: Wallboxen, Photovoltaik, Smart Home, Zähleranlagen und Altbausanierung vom Meisterbetrieb in Schwerte & Dortmund."
+        canonicalPath="/leistungen/privatkunden"
+        schema={getBreadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Leistungen", url: "/leistungen" },
+          { name: "Privatkunden", url: "/leistungen/privatkunden" }
+        ])}
+      />
       {/* HEADER */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div 

@@ -1,12 +1,25 @@
 import { useState } from "react";
 import { FadeIn } from "@/components/ui/animations";
 import { ShieldCheck, FileText, Lock, Globe, Server, Cookie, Check, HelpCircle } from "lucide-react";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 export function Legal() {
   const [activeTab, setActiveTab] = useState<"impressum" | "datenschutz" | "barrierefreiheit">("impressum");
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <SeoHead
+        title="Impressum & Datenschutz | Elektrotechnik Rüschenbaum"
+        description="Gesetzliche Anbieterkennzeichnung, Datenschutzerklärung und Informationen zur Barrierefreiheit von Elektrotechnik Rüschenbaum, Dortmund & Schwerte."
+        canonicalPath="/impressum"
+        robots="noindex, follow"
+        schema={getBreadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Impressum & Datenschutz", url: "/impressum" }
+        ])}
+      />
+
       {/* HEADER */}
       <section className="relative pt-28 pb-12 border-b border-border bg-card/40">
         <div className="container mx-auto px-4 md:px-6">

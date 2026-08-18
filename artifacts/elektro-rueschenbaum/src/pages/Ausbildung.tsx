@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import { FadeIn } from "@/components/ui/animations";
@@ -6,17 +5,11 @@ import {
   CheckCircle, GraduationCap, Zap, Home, Cpu, Sun, ArrowRight,
   ChevronRight, Clock, Calendar, MapPin, TrendingUp, Users, Send,
 } from "lucide-react";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getJobPostingSchema, getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 export function Ausbildung() {
   const [, navigate] = useLocation();
-
-  useEffect(() => {
-    document.title = "Ausbildung Elektroniker Energie- und Gebäudetechnik | Rüschenbaum Dortmund";
-    let meta = document.querySelector<HTMLMetaElement>("meta[name='description']");
-    if (!meta) { meta = document.createElement("meta"); meta.name = "description"; document.head.appendChild(meta); }
-    meta.content = "Ausbildung zum Elektroniker für Energie- und Gebäudetechnik in Dortmund. Start 01.08.2027 bei Elektrotechnik Rüschenbaum. Alles über Inhalte, Vergütung und Ablauf.";
-    return () => { document.title = "Elektrotechnik Rüschenbaum"; };
-  }, []);
 
   const scrollToForm = () =>
     document.getElementById("bewerbungsformular")
@@ -25,6 +18,25 @@ export function Ausbildung() {
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
+      <SeoHead
+        title="Ausbildung zum Elektroniker (m/w/d) Dortmund & Schwerte | Rüschenbaum"
+        description="Starte deine Ausbildung zum Elektroniker für Energie- & Gebäudetechnik bei Elektrotechnik Rüschenbaum in Dortmund & Schwerte. Alle Infos zu Ablauf & Gehalt."
+        canonicalPath="/karriere/ausbildung"
+        schema={[
+          getJobPostingSchema({
+            title: "Ausbildung Elektroniker für Energie- und Gebäudetechnik (m/w/d)",
+            description: "Ausbildung zum Elektroniker für Energie- und Gebäudetechnik in Dortmund & Schwerte. 3,5 Jahre Ausbildung beim Meisterbetrieb. Schwerpunkte: Photovoltaik, Wallboxen, Gebäudetechnik.",
+            datePosted: "2025-01-01",
+            employmentType: "FULL_TIME"
+          }),
+          getBreadcrumbSchema([
+            { name: "Home", url: "/" },
+            { name: "Karriere", url: "/karriere" },
+            { name: "Ausbildung", url: "/karriere/ausbildung" }
+          ])
+        ]}
+      />
+
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#04111f] via-[#0a2d4a] to-[#04111f] py-28 md:py-36">

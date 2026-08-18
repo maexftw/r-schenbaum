@@ -2,10 +2,22 @@ import { Link } from "wouter";
 import { FadeIn, StaggerContainer, StaggerItem, StatCounter } from "@/components/ui/animations";
 import { ReviewCard, reviews } from "@/components/ui/review-card";
 import { ArrowRight } from "lucide-react";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 export function About() {
   return (
     <div className="flex flex-col min-h-screen">
+      <SeoHead
+        title="Über uns & Meister-Team | Elektrotechnik Rüschenbaum Schwerte & Dortmund"
+        description="Über 50 Jahre Erfahrung im Elektrohandwerk: Lernen Sie das Team und die Meisterqualität von Elektrotechnik Rüschenbaum in Schwerte & Dortmund kennen."
+        canonicalPath="/ueber-uns"
+        schema={getBreadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Über uns", url: "/ueber-uns" }
+        ])}
+      />
+
       {/* HEADER */}
       <section className="relative pt-24 pb-10 md:pt-32 md:pb-20 border-b border-border bg-card/30 overflow-hidden">
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 blur-[120px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />

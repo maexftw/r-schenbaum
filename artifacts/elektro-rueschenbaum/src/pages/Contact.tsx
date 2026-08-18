@@ -4,6 +4,8 @@ import { FadeIn } from "@/components/ui/animations";
 import {
   Phone, Mail, MapPin, Clock, CheckCircle2, Send, ChevronDown
 } from "lucide-react";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getElectricianSchema, getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 const topics = [
   "Wallbox-Installation",
@@ -53,6 +55,19 @@ export function Contact() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background pt-24">
+      <SeoHead
+        title="Kontakt & Meisterberatung Schwerte & Dortmund | Rüschenbaum"
+        description="Kontaktieren Sie Elektrotechnik Rüschenbaum. Schnelle Beratung & Vor-Ort-Termine in Schwerte, Dortmund & Umgebung. Rufen Sie an: 02304 / 8499."
+        canonicalPath="/kontakt"
+        schema={[
+          getElectricianSchema(),
+          getBreadcrumbSchema([
+            { name: "Home", url: "/" },
+            { name: "Kontakt", url: "/kontakt" }
+          ])
+        ]}
+      />
+
 
       {/* ── HERO BAND ── */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary/6 via-background to-background border-b border-border py-16 md:py-20">

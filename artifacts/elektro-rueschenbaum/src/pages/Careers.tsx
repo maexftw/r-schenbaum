@@ -6,41 +6,11 @@ import {
   ArrowRight, ChevronDown, Send, Clock, MessageSquare, Star, Users,
   Zap, UserPlus, MapPin, TrendingUp, Sparkles,
 } from "lucide-react";
-
-/* ─── SEO helpers ──────────────────────────────────────────────────────── */
-const JOB_POSTING_LD = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "JobPosting",
-  title: "Elektroniker/in für Energie- und Gebäudetechnik (m/w/d)",
-  description:
-    "Elektrotechniker gesucht in Dortmund. Familienbetrieb seit 1974, keine Montagetätigkeit, regionale Baustellen. Schwerpunkte: Photovoltaik, Wallboxen, Zählerschrank-Modernisierung.",
-  datePosted: "2025-01-01",
-  employmentType: "FULL_TIME",
-  hiringOrganization: {
-    "@type": "Organization",
-    name: "Elektrotechnik Rüschenbaum",
-    sameAs: "https://www.elektro-rueschenbaum.de",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Dortmund",
-      addressRegion: "NRW",
-      addressCountry: "DE",
-    },
-  },
-  jobLocation: {
-    "@type": "Place",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Dortmund",
-      addressRegion: "NRW",
-      addressCountry: "DE",
-    },
-  },
-  occupationalCategory: "47-2111.00",
-  validThrough: "2025-12-31",
-});
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getJobPostingSchema, getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 /* ─── Counter ──────────────────────────────────────────────────────────── */
+
 function Counter({ to, suffix = "", label }: { to: number; suffix?: string; label: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true });
@@ -129,26 +99,9 @@ export function Careers() {
   const [formState, setFormState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [fileName,  setFileName]  = useState<string>("");
 
-  /* SEO */
-  useEffect(() => {
-    document.title = "Elektriker Jobs Dortmund | Elektrotechnik Rüschenbaum";
-    let meta = document.querySelector<HTMLMetaElement>("meta[name='description']");
-    if (!meta) { meta = document.createElement("meta"); meta.name = "description"; document.head.appendChild(meta); }
-    meta.content = "Elektroniker/in für Energie- und Gebäudetechnik (m/w/d) in Dortmund gesucht. Familienbetrieb seit 1974, keine Montage, Photovoltaik & Wallbox. Jetzt in 60 Sek. bewerben.";
-    // JSON-LD JobPosting
-    const id = "jobposting-ld";
-    if (!document.getElementById(id)) {
-      const s = document.createElement("script"); s.id = id; s.type = "application/ld+json";
-      s.text = JOB_POSTING_LD; document.head.appendChild(s);
-    }
-    return () => {
-      document.title = "Elektrotechnik Rüschenbaum";
-      document.getElementById(id)?.remove();
-    };
-  }, []);
-
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -189,6 +142,24 @@ export function Careers() {
   /* ── Render ─────────────────────────────────────────────────────────── */
   return (
     <>
+      <SeoHead
+        title="Jobs als Elektroniker (m/w/d) Schwerte & Dortmund | Rüschenbaum"
+        description="Elektriker / Elektroniker für Energie- & Gebäudetechnik gesucht in Dortmund & Schwerte. Regionale Einsätze, familiäres Meisterbetrieb-Team & faire Bezahlung."
+        canonicalPath="/karriere"
+        schema={[
+          getJobPostingSchema({
+            title: "Elektroniker für Energie- und Gebäudetechnik (m/w/d)",
+            description: "Elektrotechniker gesucht in Dortmund & Schwerte. Familienbetrieb seit 1974, keine Montagetätigkeit, regionale Baustellen. Schwerpunkte: Photovoltaik, Wallboxen, Zählerschrank-Modernisierung.",
+            datePosted: "2025-01-01",
+            employmentType: "FULL_TIME"
+          }),
+          getBreadcrumbSchema([
+            { name: "Home", url: "/" },
+            { name: "Karriere", url: "/karriere" }
+          ])
+        ]}
+      />
+
       {/* Sticky mobile CTA */}
       <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden px-4 pb-4 pt-2 bg-gradient-to-t from-white/95 to-transparent pointer-events-none">
         <button
@@ -201,6 +172,7 @@ export function Careers() {
       </div>
 
       <div className="flex flex-col min-h-screen bg-gray-50">
+
 
         {/* ── 1. HERO ───────────────────────────────────────────────────── */}
         <section ref={heroRef} className="relative min-h-[92vh] flex items-end overflow-hidden">

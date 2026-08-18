@@ -1,9 +1,16 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { AlertCircle } from 'lucide-react';
+import { SeoHead } from '@/components/seo/SeoHead';
 
 export default function NotFound() {
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
+      <SeoHead
+        title="404 - Seite nicht gefunden | Elektrotechnik Rüschenbaum"
+        description="Die gewünschte Seite existiert leider nicht."
+        robots="noindex, nofollow"
+      />
+
       <Card className="w-full max-w-md mx-4">
         <CardContent className="pt-6">
           <div className="flex mb-4 gap-2">

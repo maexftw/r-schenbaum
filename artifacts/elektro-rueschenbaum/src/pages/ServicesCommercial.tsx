@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { useLocation, Link } from "wouter";
 import { FadeIn } from "@/components/ui/animations";
 import { CheckCircle2, Phone, ArrowRight } from "lucide-react";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 export function ServicesCommercial() {
   const [location] = useLocation();
@@ -103,6 +105,17 @@ export function ServicesCommercial() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <SeoHead
+        title="Gewerbe-Elektroinstallation & DGUV V3 Prüfung Schwerte | Rüschenbaum"
+        description="Elektroservice für Gewerbe & Hausverwaltungen: Industrieinstallation, Objektbetreuung, DGUV V3 E-Check, Baustrom und Netzwerktechnik im Ruhrgebiet."
+        canonicalPath="/leistungen/gewerbe"
+        schema={getBreadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Leistungen", url: "/leistungen" },
+          { name: "Gewerbe & Industrie", url: "/leistungen/gewerbe" }
+        ])}
+      />
+
       {/* HEADER */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div 

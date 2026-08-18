@@ -5,6 +5,8 @@ import {
   ShieldCheck, Sun, Hammer, Zap, Lightbulb, Factory, Wrench, ThermometerSun, 
   Settings, Network, ArrowRight, TrendingDown
 } from "lucide-react";
+import { SeoHead } from "@/components/seo/SeoHead";
+import { getBreadcrumbSchema } from "@/lib/seo-schemas";
 
 export function ServicesOverview() {
   const privateServices = [
@@ -36,6 +38,16 @@ export function ServicesOverview() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
+      <SeoHead
+        title="Elektro-Leistungen Schwerte & Dortmund | Meisterbetrieb Rüschenbaum"
+        description="Alle Elektrodienstleistungen aus einer Hand: Photovoltaik, Wallbox, Smart Home, E-Check, Zähleranlagen und Industrieinstallation in Schwerte und Dortmund."
+        canonicalPath="/leistungen"
+        schema={getBreadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Leistungen", url: "/leistungen" }
+        ])}
+      />
+
       {/* HEADER */}
       <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
         <div 
