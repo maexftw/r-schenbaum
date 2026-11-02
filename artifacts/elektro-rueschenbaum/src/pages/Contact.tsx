@@ -5,7 +5,10 @@ import {
   Phone, Mail, MapPin, Clock, CheckCircle2, Send, ChevronDown
 } from "lucide-react";
 import { SeoHead } from "@/components/seo/SeoHead";
+import { Turnstile } from "@/components/Turnstile";
 import { getElectricianSchema, getBreadcrumbSchema } from "@/lib/seo-schemas";
+
+const GENERIC_ERROR = "Die Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut oder rufen Sie uns an: 02304 / 8499.";
 
 const topics = [
   "Wallbox-Installation",
@@ -25,6 +28,10 @@ export function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending]     = useState(false);
   const [errors, setErrors]       = useState<Record<string, string>>({});
+  const [serverError, setServerError] = useState("");
+  const [hp, setHp]               = useState(""); // Honeypot
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [tsReset, setTsReset]     = useState(0);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -36,13 +43,34 @@ export function Contact() {
     return e;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     const v = validate();
     if (Object.keys(v).length) { setErrors(v); return; }
+    if (!turnstileToken) { setServerError("Die Sicherheitsprüfung läuft noch. Bitte einen Moment warten und erneut absenden."); return; }
     setSending(true);
-    // Simulate send — replace with real backend/email later
-    setTimeout(() => { setSending(false); setSubmitted(true); }, 1200);
+    setServerError("");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, website: hp, "cf-turnstile-response": turnstileToken }),
+        signal: ctrl.signal,
+      });
+      const data = await res.json().catch(() => null);
+      if (res.status === 200 && data?.ok === true) setSubmitted(true);
+      else setServerError(GENERIC_ERROR);
+    } catch {
+      setServerError(GENERIC_ERROR);
+    } finally {
+      clearTimeout(timer);
+      setSending(false);
+      setTurnstileToken(null);
+      setTsReset(k => k + 1); // Token ist einmalig
+    }
   };
 
   const field = (key: keyof typeof form, val: string) => {
@@ -211,6 +239,19 @@ export function Contact() {
                     </div>
 
                     {/* Privacy note + Submit */}
+                    {/* Honeypot — für Menschen unsichtbar */}
+                    <input
+                      type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                      value={hp} onChange={e => setHp(e.target.value)}
+                      className="absolute opacity-0 pointer-events-none h-0 w-0"
+                    />
+
+                    <Turnstile onToken={setTurnstileToken} resetKey={tsReset} />
+
+                    {serverError && (
+                      <p role="alert" className="text-sm text-red-500">{serverError}</p>
+                    )}
+
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
                       <button
                         type="submit"
