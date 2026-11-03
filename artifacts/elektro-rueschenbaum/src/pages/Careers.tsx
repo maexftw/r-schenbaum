@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { SeoHead } from "@/components/seo/SeoHead";
 import { getJobPostingSchema, getBreadcrumbSchema } from "@/lib/seo-schemas";
+import { Turnstile } from "@/components/Turnstile";
 
 /* ─── Counter ──────────────────────────────────────────────────────────── */
 
@@ -98,6 +99,8 @@ export function Careers() {
   const [errors,    setErrors]    = useState<Record<string, string>>({});
   const [formState, setFormState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [fileName,  setFileName]  = useState<string>("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [tsReset, setTsReset] = useState(0);
 
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -115,9 +118,10 @@ export function Careers() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    // Honeypot — silently discard bots
-    if (fields.website) { setFormState("success"); return; }
+    if (!turnstileToken) { setFormState("error"); return; }
     setFormState("loading");
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
     try {
       const res = await fetch("/api/bewerbung", {
         method: "POST",
@@ -127,12 +131,21 @@ export function Careers() {
           phone: fields.phone,
           qual: fields.qual,
           message: fields.message,
-          cv: fileName || null,
+          cv: fileName || "",
+          datenschutz: fields.datenschutz,
+          website: fields.website,
+          "cf-turnstile-response": turnstileToken,
         }),
+        signal: ctrl.signal,
       });
-      setFormState(res.ok ? "success" : "error");
+      const data = await res.json().catch(() => null);
+      setFormState(res.status === 200 && data?.ok === true ? "success" : "error");
     } catch {
       setFormState("error");
+    } finally {
+      clearTimeout(timer);
+      setTurnstileToken(null);
+      setTsReset((k) => k + 1); // Token ist einmalig
     }
   };
 
@@ -777,6 +790,8 @@ export function Careers() {
                     </label>
                   </div>
                   {errors.datenschutz && <p className="text-red-500 text-xs -mt-3">{errors.datenschutz}</p>}
+
+                  <Turnstile onToken={setTurnstileToken} resetKey={tsReset} />
 
                   {/* Submit */}
                   <button
