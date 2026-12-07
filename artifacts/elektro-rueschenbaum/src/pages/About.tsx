@@ -59,7 +59,7 @@ export function About() {
             <FadeIn direction="right">
               <div className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-xl bg-slate-100">
                 <img
-                  src="/img-team-group.jpg"
+                  src="/img-team-group.jpg?v=e362bf5f04f6"
                   alt="Das Team von Elektrotechnik Rüschenbaum"
                   className="w-full object-contain"
                 />
